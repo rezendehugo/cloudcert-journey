@@ -130,3 +130,29 @@ describe("upstream credits", () => {
     });
   });
 });
+
+describe("Solutions Architect language notice", () => {
+  it("never displays the English availability notice in a Portuguese session", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".jump-back-grid").contains("button", /simulation/i).click();
+    cy.contains("button", /Begin .*minute simulation/).click();
+    cy.get(".session-header select.language-switch").select("pt-BR");
+    cy.get(".question-panel").should("be.visible");
+    cy.get(".session-locale-notice").should("not.exist");
+    cy.contains("As questões SAA-C03 estão disponíveis em inglês.").should("not.exist");
+    cy.reload();
+    cy.contains("button", "Retomar").click();
+    cy.get(".question-panel").should("be.visible");
+    cy.get(".session-locale-notice").should("not.exist");
+  });
+
+  it("keeps the corresponding notice off the Portuguese lessons screen", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get("nav button[aria-label='Aprender']").click({ force: true });
+    cy.get("[role=tablist]").should("be.visible");
+    cy.contains("As lições e questões SAA-C03 estão disponíveis em inglês.").should("not.exist");
+  });
+});
