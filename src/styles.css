@@ -20,7 +20,7 @@
 .button.primary:not(:disabled):hover { box-shadow: 0 10px 20px rgba(23, 50, 77, .24), 0 0 0 4px rgba(180, 225, 226, .34); transform: translateY(-2px); }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+body { margin: 0; min-width: 0; min-height: 100vh; }
 button, input, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -820,3 +820,41 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .main-toolbar .atmosphere-toggle { align-self: center; width: 44px; height: 44px; flex-basis: 44px; border-radius: 10px; }
 .session-header .language-control { color: #24796b; }
 .language-switch:focus-visible, .certification-selector select:focus-visible, .atmosphere-toggle:focus-visible { outline: 2px solid #24796b; outline-offset: 3px; }
+
+/* Touch layouts keep navigation available without hover. */
+.about-dialog { max-height: min(90dvh, 850px); overflow-y: auto; width: min(100%, 580px); }
+.about-close { min-height: 44px; min-width: 44px; }
+@media (max-width: 1050px) {
+  .app-shell, .app-shell:has(.sidebar:hover), .app-shell:has(.sidebar:focus-within) { display: block; }
+  .sidebar, .sidebar:hover, .sidebar:focus-within {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px;
+    height: auto; width: auto; padding: 10px 20px; position: static; overflow: visible; box-shadow: none;
+  }
+  .sidebar .brand { min-width: 0; padding: 0; }
+  .sidebar .brand-copy, .sidebar .nav-label { opacity: 1; transform: none; visibility: visible; }
+  .sidebar nav { grid-column: 1 / -1; min-width: 0; }
+  .sidebar .primary-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; overflow: visible; }
+  .sidebar .nav-item { min-width: 0; min-height: 44px; justify-content: center; padding: 8px; }
+  .sidebar-note, .support-nav, .mobile-more { display: none; }
+  .main-toolbar { padding-inline: 24px; }
+  .certification-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page { padding-inline: 24px; }
+}
+@media (max-width: 600px) {
+  .sidebar, .sidebar:hover, .sidebar:focus-within { padding: 10px 12px; }
+  .sidebar .primary-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sidebar .nav-item { font-size: 12px; gap: 4px; }
+  .main-toolbar { flex-wrap: wrap; padding: 12px 12px 0; gap: 6px; }
+  .page { padding-inline: 12px; }
+  .certification-grid { grid-template-columns: 1fr; }
+  .session-header, .session-status, .session-progress-inner { flex-wrap: wrap; }
+  .session-header > div:first-child { width: 100%; }
+  .session-status { gap: 8px; }
+  .session-progress-inner .question-scrubber { flex: 1 1 70px; }
+  .question-panel { overflow-wrap: anywhere; }
+  .question-actions, .question-tools { gap: 8px; }
+  .question-actions .button, .question-tools .button, .map-trigger { min-height: 44px; }
+  .about-backdrop { padding: 12px; }
+  .about-dialog { padding: 20px 16px; }
+  .about-dialog > div:first-child { padding-right: 40px; }
+}

@@ -92,3 +92,29 @@ describe("Solutions Architect icon", () => {
     cy.get(".certification-selector [data-certification-icon='saa-c03']").should("be.visible");
   });
 });
+
+describe("responsive study layouts", () => {
+  for (const width of [1440, 1024, 768, 375, 320]) {
+    it(`keeps the home and session usable at ${width}px`, () => {
+      cy.viewport(width, 850);
+      cy.visit(Cypress.config("baseUrl") as string);
+      cy.document().then((doc) => {
+        expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1);
+      });
+      cy.get(".main-toolbar select").should("have.length", 2);
+      cy.get(".certification-card").should("have.length", 4);
+      cy.contains("button", "About & licenses").click();
+      cy.get(".about-dialog").should("be.visible");
+      cy.get(".about-close").click();
+      cy.get(".jump-back-grid").contains("button", /simulation/i).click();
+      cy.contains("button", /Begin .*minute simulation/).click();
+      cy.get(".question-panel").should("be.visible");
+      cy.document().then((doc) => {
+        expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1);
+      });
+      cy.get(".map-trigger").click();
+      cy.get(".question-map-drawer").should("be.visible");
+      cy.get(".map-close").click();
+    });
+  }
+});
