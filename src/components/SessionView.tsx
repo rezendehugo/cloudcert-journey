@@ -325,7 +325,7 @@ export function SessionView({
         </div>
       </header>
 
-      {locale === "pt-BR" && <p className="locale-preview-notice session-locale-notice" lang="pt-BR" role="status">{attempt.certificationId === "saa-c03" ? "As questões SAA-C03 estão disponíveis em inglês." : copy.preview}</p>}
+      {locale === "pt-BR" && attempt.certificationId !== "saa-c03" && <p className="locale-preview-notice session-locale-notice" lang="pt-BR" role="status">{copy.preview}</p>}
       <div className="session-body">
         <SessionProgress answered={answered} questionCount={attempt.questionCount} position={position}
           locale={locale} mapOpen={mapOpen} onNavigate={setPosition} onOpenMap={() => setMapOpen(true)} />
