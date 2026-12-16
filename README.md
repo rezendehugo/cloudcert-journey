@@ -33,9 +33,9 @@ credential badges.
 - English and optional Portuguese study resources
 - Browser-local progress without an account or backend
 
-![Illustration of the study interface](docs/overview.svg)
+![CloudCert Journey certification selection screen](docs/overview.png)
 
-*Illustrated preview of the study interface.*
+*Study home screen, captured from a clean automated browser session.*
 
 ## Get started
 
