@@ -1,0 +1,73 @@
+name: Dependabot merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: dependabot-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Only the trusted base revision is checked out. No PR code is executed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+        id: metadata
+      - name: Check update eligibility
+        id: policy
+        env:
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          MAINTAINER_CHANGES: ${{ steps.metadata.outputs.maintainer-changes }}
+        run: |
+          if node .github/scripts/dependabot-eligibility.mjs; then
+            echo "eligible=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            echo "Manual review required."
+          fi
+      - name: Merge the verified revision after quality passes
+        if: steps.policy.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for attempt in $(seq 1 90); do
+            current=$(gh pr view "$PR_NUMBER" --json headRefOid --jq '.headRefOid')
+            if [ "$current" != "$HEAD_SHA" ]; then
+              echo "PR revision changed; a new run will evaluate it."
+              exit 0
+            fi
+            result=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/check-runs?check_name=quality&per_page=100" --jq '[.check_runs[] | select(.name == "quality" and .app.slug == "github-actions")] | sort_by(.id) | last | if . == null then "pending" elif .status != "completed" then "pending" else .conclusion end')
+            case "$result" in
+              success)
+                gh pr merge "$PR_NUMBER" --squash --match-head-commit "$HEAD_SHA"
+                # GITHUB_TOKEN merges do not trigger push workflows.
+                gh workflow run quality.yml --ref main
+                exit 0
+                ;;
+              pending) sleep 15 ;;
+              *) echo "Quality check did not pass: $result"; exit 1 ;;
+            esac
+          done
+          echo "Timed out waiting for quality checks."
+          exit 1

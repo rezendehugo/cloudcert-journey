@@ -14,3 +14,15 @@ real exam questions, private notes, credentials or purchased course materials.
 
 Pull requests run the quality gate. Deployment runs only after checks pass on
 `main`.
+
+## Dependency updates
+
+Dependabot checks npm and GitHub Actions every Monday. Compatible patch and
+minor updates are grouped. Security updates are enabled through GitHub's
+repository security settings.
+
+Verified patch and minor pull requests are squash-merged after the required
+quality check passes. Major, unverified or maintainer-modified updates need
+manual review. The merge workflow evaluates trusted base-branch code and
+never executes code from the dependency pull request. After merging, it
+dispatches the quality and Pages workflow on `main`.
