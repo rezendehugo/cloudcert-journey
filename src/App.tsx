@@ -23,12 +23,12 @@ type Atmosphere = "day" | "dusk" | "night";
 
 const APP_COPY = {
   en: {
-    title: "CloudCert Journey", loadFailed: "Could not load the app", startFailed: "Could not start session",
+    title: "CloudCert Journey | AWS Certification Practice Exams", loadFailed: "Could not load the app", startFailed: "Could not start session",
     saveFailed: "Could not save your answer", checkFailed: "Could not check your answer", submitFailed: "Could not submit your session",
     resultFailed: "Could not load result", fatal: "Study Lab could not start.", retry: "Try again", loading: "Preparing your study lab…", dismiss: "Dismiss",
   },
   "pt-BR": {
-    title: "CloudCert Journey | Português", loadFailed: "Não foi possível carregar o aplicativo", startFailed: "Não foi possível iniciar a sessão",
+    title: "CloudCert Journey | Estudos para certificações AWS", loadFailed: "Não foi possível carregar o aplicativo", startFailed: "Não foi possível iniciar a sessão",
     saveFailed: "Não foi possível salvar sua resposta", checkFailed: "Não foi possível conferir sua resposta", submitFailed: "Não foi possível entregar sua sessão",
     resultFailed: "Não foi possível carregar o resultado", fatal: "Não foi possível iniciar o Study Lab.", retry: "Tentar novamente", loading: "Preparando seu ambiente de estudo…", dismiss: "Fechar",
   },
