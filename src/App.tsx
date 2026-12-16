@@ -39,6 +39,11 @@ function savedAtmosphere(): Atmosphere {
   return value === "dusk" || value === "night" ? value : "day";
 }
 
+function savedCertification(): CertificationId {
+  const value = window.localStorage.getItem("cloud-certification-lab:certification");
+  return value === "clf-c02" || value === "aib-c01" || value === "saa-c03" ? value : "aif-c01";
+}
+
 export function App() {
   const [localePreference, setLocalePreference] = useState(() =>
     readLocalePreference(window.localStorage, window.location.href),
@@ -54,10 +59,14 @@ export function App() {
   const historyRevision = useRef(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [certificationId, setCertificationId] = useState<CertificationId>("aif-c01");
+  const [certificationId, setCertificationId] = useState<CertificationId>(savedCertification);
   const [learnDomainId, setLearnDomainId] = useState<DomainId | undefined>();
   const [practiceDomainIds, setPracticeDomainIds] = useState<DomainId[] | undefined>();
   const [atmosphere, setAtmosphere] = useState<Atmosphere>(savedAtmosphere);
+
+  useEffect(() => {
+    window.localStorage.setItem("cloud-certification-lab:certification", certificationId);
+  }, [certificationId]);
 
   useEffect(() => {
     window.localStorage.setItem("cloud-certification-lab:atmosphere", atmosphere);
