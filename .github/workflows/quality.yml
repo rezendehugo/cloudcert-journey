@@ -33,6 +33,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run e2e:static
+      - name: Upload interface preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: interface-preview
+          path: cypress/screenshots-static/**/cloudcert-home.png
+          if-no-files-found: error
       - name: Upload Cypress failure screenshots
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -24,6 +24,7 @@ describe("static learner experience", () => {
   });
 
   it("saves answers and notes across reload, then scores a practice session", () => {
+    cy.screenshot("cloudcert-home");
     cy.get(".jump-back-grid").contains("button", "Practice").click();
     cy.contains("button", "Start practice").click();
     answerCurrentQuestion();
@@ -36,7 +37,7 @@ describe("static learner experience", () => {
     cy.get(".session-progress-summary").should("contain.text", "1/");
     cy.get(".question-footer .note-toggle").click();
     cy.get("#question-note").should("have.value", "Review this topic");
-    cy.contains("button", "Submit session").filter(":visible").first().click();
+    cy.get(".session-header").contains("button", /^Submit$/).click();
     cy.contains("button", "Submit now").click();
     cy.contains("Practice complete").should("be.visible");
     cy.reload();
