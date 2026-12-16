@@ -26,8 +26,10 @@ describe("static learner experience", () => {
   it("saves answers and notes across reload, then scores a practice session", () => {
     cy.visit(Cypress.config("baseUrl") as string);
     cy.get(".jump-back-grid").should("be.visible");
+    cy.viewport(1200, 680);
     cy.scrollTo("topLeft", { duration: 0 });
     cy.screenshot("cloudcert-home", { capture: "viewport" });
+    cy.viewport(1440, 900);
     cy.get(".jump-back-grid").contains("button", "Practice").click();
     cy.contains("button", "Start practice").click();
     answerCurrentQuestion();
