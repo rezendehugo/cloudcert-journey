@@ -57,6 +57,18 @@ Progress stays in the current browser’s IndexedDB. Clearing browser data remov
 it. Question answers are included in the public build. The app reports raw
 practice scores and cannot predict an official AWS result.
 
+## Question bank credits
+
+Thank you to the independent projects that share their practice banks under MIT licenses.
+
+| Project | Used for | Links |
+| --- | --- | --- |
+| CloudCertPrep by Alex Santonastaso | CLF-C02, AIF-C01 | [Repository](https://github.com/nastaso/cloudcertprep) · [Practice site](https://www.cloudcertprep.io) |
+| AI Business Strategist by zghanw | AIB-C01 | [Repository](https://github.com/zghanw/aws-ai-business-strategist) · [Practice site](https://zghanw.github.io/aws-ai-business-strategist/) |
+| Solutions Architect Associate by zghanw | SAA-C03 | [Repository](https://github.com/zghanw/aws-solutions-architect-associate) · [Practice site](https://zghanw.github.io/aws-solutions-architect-associate/) |
+
+See [content licensing](docs/CONTENT-LICENSING.md) for source references and notices.
+
 ## Awesome resources
 
 Start with the [official AWS exam guides](https://docs.aws.amazon.com/aws-certification/latest/examguides/).
