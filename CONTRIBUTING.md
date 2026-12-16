@@ -23,6 +23,6 @@ repository security settings.
 
 Verified patch and minor pull requests are squash-merged after the required
 quality check passes. Major, unverified or maintainer-modified updates need
-manual review. The merge workflow evaluates trusted base-branch code and
-never executes code from the dependency pull request. After merging, it
+manual review. The merge workflow verifies signed Dependabot commits using trusted
+default-branch code and never executes code from the dependency pull request. After merging, it
 dispatches the quality and Pages workflow on `main`.
