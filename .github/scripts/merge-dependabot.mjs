@@ -43,6 +43,11 @@ if (!runs.length || runs[0].status !== "completed" || runs[0].conclusion !== "su
   console.log("Quality workflow has not passed for this revision.");
   process.exit(0);
 }
+const mergeState = gh(["pr", "view", String(number), "--json", "mergeStateStatus", "--jq", ".mergeStateStatus"]);
+if (mergeState !== "CLEAN") {
+  console.log(`Merge state is ${mergeState}; waiting for an up-to-date, verified revision.`);
+  process.exit(0);
+}
 gh(["pr", "merge", String(number), "--squash", "--match-head-commit", sha]);
 // Token-triggered merges do not trigger push workflows.
 gh(["workflow", "run", "quality.yml", "--ref", "main"]);
