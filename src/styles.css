@@ -805,3 +805,18 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .note-toggle svg { width: 20px; height: 20px; }
 .note-toggle[aria-expanded="true"] { background: #e3f1e9; border-color: var(--green); }
 .note-indicator { position: absolute; right: 4px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+/* Compact toolbar controls */
+.language-control { display: inline-flex; align-items: center; position: relative; color: var(--green); }
+.language-control > svg { position: absolute; left: 12px; width: 18px; height: 18px; pointer-events: none; }
+.language-control .language-switch, .certification-selector select {
+  appearance: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--ink); font-size: 14px; font-weight: 700; min-height: 44px; padding: 8px 10px 8px 38px;
+}
+.certification-selector { position: relative; color: var(--green); }
+.certification-selector > .certification-icon { position: absolute; left: 9px; width: 22px; height: 22px; pointer-events: none; }
+.certification-selector select { padding-left: 38px; }
+.main-toolbar { align-items: center; gap: 8px; }
+.main-toolbar .atmosphere-toggle { align-self: center; width: 44px; height: 44px; flex-basis: 44px; border-radius: 10px; }
+.session-header .language-control { color: #24796b; }
+.language-switch:focus-visible, .certification-selector select:focus-visible, .atmosphere-toggle:focus-visible { outline: 2px solid #24796b; outline-offset: 3px; }

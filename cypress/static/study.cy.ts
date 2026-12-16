@@ -63,11 +63,23 @@ describe("static learner experience", () => {
   });
 
   it("preserves Portuguese and resolves license links under the project path", () => {
-    cy.get(".language-switch").first().click();
+    cy.get("select.language-switch").first().select("pt-BR");
+    cy.get("select.language-switch").first().should("have.value", "pt-BR");
     cy.reload();
     cy.get("html").should("have.attr", "lang", "pt-BR");
     cy.contains("button", "Sobre e licenças").click();
     const base = new URL(Cypress.config("baseUrl") as string);
     cy.contains("a", "CloudCertPrep MIT License").should("have.attr", "href", `${base.pathname.replace(/\/$/, "")}/licenses/cloudcertprep-mit.txt`);
+  });
+});
+
+describe("compact study toolbar", () => {
+  it("persists certification and atmosphere alongside language", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".main-toolbar .atmosphere-toggle").click();
+    cy.reload();
+    cy.get(".main-toolbar select[aria-label='Certification']").should("have.value", "saa-c03");
+    cy.get(".main-toolbar .atmosphere-toggle").should("have.attr", "aria-label").and("contain", "Dusk");
   });
 });
