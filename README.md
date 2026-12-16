@@ -1,4 +1,4 @@
-# CloudCert Journey
+# CloudCert Journey — AWS Certification Practice Exams
 
 [![Quality gate](https://github.com/rezendehugo/cloudcert-journey/actions/workflows/quality.yml/badge.svg)](https://github.com/rezendehugo/cloudcert-journey/actions/workflows/quality.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -12,7 +12,7 @@ on their journey too. Contributions and corrections are welcome.
 [Open the study app](https://rezendehugo.github.io/cloudcert-journey/) ·
 [Contribute](CONTRIBUTING.md) · [Explore resources](docs/RESOURCES.md)
 
-## Study tracks
+## AWS certification study tracks
 
 | Track | Official certification |
 | --- | --- |
@@ -24,7 +24,7 @@ on their journey too. Contributions and corrections are welcome.
 The icons identify study topics. They are original illustrations, not AWS
 credential badges.
 
-## What’s inside
+## Practice exams and study tools
 
 - Domain-based lessons and source references
 - Practice questions with explanations and review flags
