@@ -83,3 +83,12 @@ describe("compact study toolbar", () => {
     cy.get(".main-toolbar .atmosphere-toggle").should("have.attr", "aria-label").and("contain", "Dusk");
   });
 });
+
+describe("Solutions Architect icon", () => {
+  it("uses the drafting compass in cards and the selector", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.contains("button.certification-card", "SAA-C03").find("[data-icon-shape='drafting-compass']").should("exist");
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".certification-selector [data-certification-icon='saa-c03']").should("be.visible");
+  });
+});
