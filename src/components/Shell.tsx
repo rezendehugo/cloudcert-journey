@@ -180,6 +180,14 @@ export function Shell({
           </div>
           <p>{copy.awsDisclosure}</p>
           <p>{copy.licenseBody}</p>
+          <section className="bank-credits" aria-labelledby="bank-credits-title">
+            <h3 id="bank-credits-title">{locale === "pt-BR" ? "Créditos dos bancos de questões" : "Question bank credits"}</h3>
+            <ul>
+              <li>CloudCertPrep · CLF-C02 / AIF-C01 — <a href="https://github.com/nastaso/cloudcertprep" target="_blank" rel="noreferrer">CloudCertPrep repository</a> · <a href="https://www.cloudcertprep.io" target="_blank" rel="noreferrer">CloudCertPrep practice</a></li>
+              <li>AI Business Strategist · AIB-C01 — <a href="https://github.com/zghanw/aws-ai-business-strategist" target="_blank" rel="noreferrer">AI Business Strategist repository</a> · <a href="https://zghanw.github.io/aws-ai-business-strategist/" target="_blank" rel="noreferrer">AI Business Strategist practice</a></li>
+              <li>Solutions Architect · SAA-C03 — <a href="https://github.com/zghanw/aws-solutions-architect-associate" target="_blank" rel="noreferrer">Solutions Architect repository</a> · <a href="https://zghanw.github.io/aws-solutions-architect-associate/" target="_blank" rel="noreferrer">Solutions Architect practice</a></li>
+            </ul>
+          </section>
           <p><a href={publicAsset("licenses/aib-c01-source-attribution.txt")} target="_blank" rel="noreferrer">{copy.readLicense}</a> · <a href={publicAsset("licenses/zghanw-aib-mit.txt")} target="_blank" rel="noreferrer">zghanw MIT License</a> · <a href={publicAsset("licenses/saa-source-attribution.txt")} target="_blank" rel="noreferrer">SAA-C03 source and license</a> · <a href={publicAsset("licenses/cloudcertprep-mit.txt")} target="_blank" rel="noreferrer">CloudCertPrep MIT License</a></p>
         </section>
       </div>}

@@ -858,3 +858,7 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
   .about-dialog { padding: 20px 16px; }
   .about-dialog > div:first-child { padding-right: 40px; }
 }
+
+.bank-credits h3 { margin: 0 0 8px; font-size: 18px; }
+.bank-credits ul { margin: 0; padding-left: 20px; color: #4f5c62; line-height: 1.6; }
+.bank-credits li + li { margin-top: 6px; }

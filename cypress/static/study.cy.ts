@@ -118,3 +118,15 @@ describe("responsive study layouts", () => {
     });
   }
 });
+
+describe("upstream credits", () => {
+  it("links to the original banks and their practice sites", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.contains("button", "About & licenses").click();
+    cy.get(".about-dialog").within(() => {
+      cy.contains("a", "CloudCertPrep repository").should("have.attr", "href", "https://github.com/nastaso/cloudcertprep");
+      cy.contains("a", "AI Business Strategist practice").should("have.attr", "href", "https://zghanw.github.io/aws-ai-business-strategist/");
+      cy.contains("a", "Solutions Architect practice").should("have.attr", "href", "https://zghanw.github.io/aws-solutions-architect-associate/");
+    });
+  });
+});
