@@ -58,7 +58,6 @@ export function LearnView({
           ? `${certification.id === "aif-c01" ? copy.aifSubtitle : certification.id === "aib-c01" ? copy.aibSubtitle : certification.id === "saa-c03" ? copy.saaSubtitle : copy.clfSubtitle} para a certificação ${certification.shortName}.`
           : `${certification.id === "aif-c01" ? copy.aifSubtitle : certification.id === "aib-c01" ? copy.aibSubtitle : certification.id === "saa-c03" ? copy.saaSubtitle : copy.clfSubtitle} organized for ${certification.shortName} preparation.`}</p>
       </header>
-      {locale === "pt-BR" && certification.id === "saa-c03" && <p className="locale-preview-notice" lang="pt-BR">As lições e questões SAA-C03 estão disponíveis em inglês.</p>}
       <div className="domain-tabs" role="tablist" aria-label={copy.domains}>
         {certification.domains.map((item) => {
           const title = locale === "pt-BR" ? localizedDomainName(certification.id, item.id, item.title) : item.title;
