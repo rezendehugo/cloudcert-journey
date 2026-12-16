@@ -1,0 +1,8 @@
+SAA-C03 question bank source attribution
+
+200 questions from https://github.com/zghanw/aws-solutions-architect-associate
+Pinned source commit: 68976650414b8465af0383ef51fc88d5618310ae
+Source files: data/d1.js, data/d2.js, data/d3.js, data/d4.js
+Copyright © 2026 zghanw. Distributed under the MIT License; see saa-zghanw-mit.txt.
+
+This study app and the upstream repository are independent and are not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS is a trademark of Amazon.com, Inc. or its affiliates.

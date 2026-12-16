@@ -1,0 +1,1068 @@
+{
+  "repository": "https://github.com/zghanw/aws-solutions-architect-associate",
+  "commit": "68976650414b8465af0383ef51fc88d5618310ae",
+  "domainId": 2,
+  "sourcePath": "data/d2.js",
+  "verifiedAt": "2026-12-15",
+  "questions": [
+    {
+      "id": "d2-01",
+      "d": 2,
+      "q": "An online retailer has a web tier and a fulfillment tier that both run on Amazon EC2. During flash sales, the web tier sends orders straight to the fulfillment tier faster than the fulfillment tier can process them, and some orders are lost. No order may be lost during a spike, and the fulfillment tier must grow and shrink with the amount of pending work.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Send orders to an Amazon SQS queue. Run the fulfillment tier in an Auto Scaling group that scales on the queue backlog for each instance.",
+        "Send orders to an Amazon SNS topic. Subscribe each fulfillment instance to the topic through an HTTP endpoint.",
+        "Send orders to an Amazon SQS queue. Run a fixed fleet of fulfillment instances that is sized for the largest flash sale on record.",
+        "Place an Application Load Balancer before the fulfillment tier. Scale the fulfillment instances on their average CPU utilization."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The queue stores every order durably until a worker deletes it, so a spike builds a backlog instead of losing orders. Scaling on the backlog for each instance adds workers as pending work grows and removes them as it shrinks.",
+        "SNS pushes each message to endpoints and does not hold a backlog for busy subscribers. Overloaded instances would still miss orders.",
+        "The queue prevents lost orders, but a fixed fleet does not grow or shrink with the pending work and sits idle between sales.",
+        "A load balancer spreads requests but does not buffer them. When every instance is busy, requests still fail during the spike."
+      ]
+    },
+    {
+      "id": "d2-02",
+      "d": 2,
+      "q": "When a customer uploads a document, a company's application must notify three separate services: one that scans for malware, one that extracts text, and one that updates a search index. Each service must receive every upload event and process it at its own pace. Events must be kept for retry if a service is offline for several hours.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Publish each event to an Amazon SNS topic. Subscribe one Amazon SQS queue for each service to the topic.",
+        "Publish each event to one Amazon SQS standard queue. Have all three services poll that same queue for new events.",
+        "Publish each event to an Amazon SNS topic. Subscribe the HTTPS endpoint of each service to the topic directly.",
+        "Write each event to an Amazon DynamoDB table. Have each service scan the table every minute to find new events."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "This is the fanout pattern. SNS copies each event to every subscribed queue, and each queue holds the events until its own service processes them, even after hours offline.",
+        "Consumers of one queue compete for messages, so each event would reach only one of the three services.",
+        "SNS retries HTTPS deliveries for a limited time only. A service that is offline for hours would miss events.",
+        "Scanning a table every minute is slow and costly, and each service would have to track what it has already processed."
+      ]
+    },
+    {
+      "id": "d2-03",
+      "d": 2,
+      "q": "A bank's application sends account transactions to a queue for processing. Transactions for the same account must be processed in the exact order in which they were sent, and each one must be processed only once. Transactions for different accounts can be processed in parallel to keep throughput high. The bank has about 50,000 active accounts.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use an Amazon SQS FIFO queue, with the account number as the message group ID of each message.",
+        "Use an Amazon SQS FIFO queue, with the same message group ID on every message in the queue.",
+        "Use an Amazon SQS standard queue. Add a sequence number to each message and sort the messages in the consumer.",
+        "Use an Amazon SNS standard topic with one Amazon SQS standard queue subscribed for each account."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "FIFO queues keep order and remove duplicates within each message group. One group for each account keeps that account in order while different accounts are processed in parallel.",
+        "One message group for everything forces all transactions through in a single sequence, which removes the parallelism.",
+        "Standard queues can deliver a message more than once and out of order, so sorting in the consumer cannot guarantee single processing.",
+        "Standard topics and queues do not guarantee order, and a queue for every account does not scale."
+      ]
+    },
+    {
+      "id": "d2-04",
+      "d": 2,
+      "q": "A video service uses an Amazon SQS standard queue to send transcoding jobs to workers on Amazon EC2. Each job takes 4 to 6 minutes to finish, and the queue still uses its default settings. The team notices that many videos are transcoded two or three times, although each job is sent to the queue only once.\n\nWhat is the MOST likely cause of this issue?",
+      "o": [
+        "The SQS visibility timeout is shorter than the processing time, so messages become visible again before the workers delete them.",
+        "The SQS message retention period is too short, so the queue removes messages before the workers finish processing them.",
+        "The SQS queue uses short polling, so each receive request returns the same message to several workers at the same time.",
+        "The SQS queue has no dead-letter queue, so the failed messages return to the queue again and again."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The default visibility timeout is 30 seconds. A job that takes minutes becomes visible again while it is still running, so another worker picks it up and processes it again.",
+        "The default retention period is 4 days. Removing messages early would cause lost jobs, not repeated ones.",
+        "Short polling can return empty responses, but a received message is hidden from other consumers for the visibility timeout.",
+        "A dead-letter queue catches messages that fail repeatedly. These jobs do not fail; they are picked up again while they run."
+      ]
+    },
+    {
+      "id": "d2-05",
+      "d": 2,
+      "q": "An order service reads messages from an Amazon SQS queue. A few malformed messages fail every time, return to the queue, and keep workers busy with them for hours. The team must move these messages aside after a few failed attempts and be alerted when that happens. The messages must not be lost.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Configure a dead-letter queue with a redrive policy that sets maxReceiveCount to 3.",
+        "Create an Amazon CloudWatch alarm on the number of visible messages in the dead-letter queue.",
+        "Lower the message retention period of the queue to 1 hour to clear the bad messages.",
+        "Increase the visibility timeout of the queue to 12 hours, the maximum value.",
+        "Change the workers to delete any message that fails on its first processing attempt."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "After three failed receives, SQS moves the message to the dead-letter queue, where it waits for review instead of blocking workers.",
+        "An alarm on the dead-letter queue depth tells the team when a message has been moved aside.",
+        "Messages would expire after an hour and be lost, which the company does not allow.",
+        "A longer timeout only spaces out the retries. The messages still come back and are never moved aside.",
+        "Deleting failed messages loses them, and messages that failed for a temporary reason would also be lost."
+      ]
+    },
+    {
+      "id": "d2-06",
+      "d": 2,
+      "q": "A lender's loan approval process has six steps that run as AWS Lambda functions. Some steps must retry on errors with backoff, two credit checks can run at the same time, and a loan officer must approve large loans before the final step, which can take days. Today the functions call each other directly, and failures are hard to trace.\n\nWhich solution will meet these requirements in the MOST operationally efficient way?",
+      "o": [
+        "Model the process as an AWS Step Functions state machine. Use Retry fields, a Parallel state, and a task token to wait for the approval.",
+        "Chain the functions through Amazon SQS queues. Add retry logic and approval checks to the code of each function.",
+        "Have one coordinating Lambda function call the six steps in order. Store the progress in an Amazon DynamoDB table between calls.",
+        "Model the process as an AWS Step Functions Express Workflow. Use Retry fields, a Parallel state, and a task token for the approval."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Step Functions provides retries with backoff, parallel branches, and a callback with a task token that can wait for days. Each run is visible step by step, which makes failures easy to trace.",
+        "Queues decouple the steps, but every function would carry its own retry and approval code, and there is no single view of a loan's progress.",
+        "A Lambda function can run for at most 15 minutes, so it cannot wait days for an approval, and the team would build its own state tracking.",
+        "Express Workflows run for at most 5 minutes and do not support the callback pattern with a task token, so they cannot wait days for an approval."
+      ]
+    },
+    {
+      "id": "d2-07",
+      "d": 2,
+      "q": "A retail company is splitting a monolith into microservices. When an order's status changes, several services must react, and new services will subscribe often. Each service needs only some events, such as orders over a certain amount or orders from one country. The service that publishes the events must not change when subscribers are added.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Publish order events to an Amazon EventBridge event bus. Create a rule with an event pattern for each subscribing service.",
+        "Publish order events to one Amazon SQS queue. Have each new service read from the queue and discard the events that it does not need.",
+        "Publish order events to an Amazon EventBridge event bus. Create one rule that sends every event to all of the subscribing services.",
+        "Publish order events to an Amazon SNS topic. Have each subscribing service filter the events in its own code after delivery."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "EventBridge rules match events by content and route them to each target. New services add their own rules, and the publisher never changes.",
+        "Consumers of one queue compete for messages, so each event would reach only one service.",
+        "Each service would receive every event instead of only the events that it needs, and the shared rule would need a new target for every new service.",
+        "Fanout through SNS works, but filtering in each service's code means every service receives and pays for events that it throws away."
+      ]
+    },
+    {
+      "id": "d2-08",
+      "d": 2,
+      "q": "A startup is building a mobile backend with a few dozen REST endpoints. Traffic is very low at night and can grow 50 times during marketing campaigns. The team has no operations staff and must not manage servers or capacity. The backend must limit the request rate of each client app.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Build the endpoints with Amazon API Gateway and AWS Lambda. Use API Gateway usage plans with an API key for each client.",
+        "Run the endpoints on Amazon EC2 instances that an Auto Scaling group manages, with an Application Load Balancer. Throttle clients in code.",
+        "Run the endpoints as containers on Amazon ECS with the EC2 launch type. Throttle each client with an AWS WAF rate-based rule.",
+        "Build the endpoints with Amazon API Gateway and AWS Lambda. Set the reserved concurrency of each function to throttle each client."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "API Gateway and Lambda scale with traffic and need no servers. Usage plans apply a rate limit and a quota to each API key, which limits each client.",
+        "The team would manage the instances, scaling, and patching, which it must not do.",
+        "The EC2 launch type means the team manages the container instances.",
+        "Reserved concurrency limits a whole function, not each client, so one busy client could use up the limit for everyone."
+      ]
+    },
+    {
+      "id": "d2-09",
+      "d": 2,
+      "q": "A company runs a fleet of Amazon EC2 instances that poll an Amazon SQS queue and process each message in less than 30 seconds. The queue is empty for most of the day, but the instances run all the time. The company wants processing to scale automatically with the number of messages and to stop paying for idle compute.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Move the processing code to an AWS Lambda function, with the queue as the function's event source.",
+        "Move the processing code to an AWS Lambda function. Invoke the function every minute from an Amazon EventBridge schedule to read the queue.",
+        "Keep the instances. Add scheduled actions that stop them at night and start them in the morning.",
+        "Move the processing code to an Amazon ECS service on AWS Fargate that keeps two tasks running at all times."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "With an event source mapping, Lambda polls the queue, scales the number of concurrent batches with the backlog, and charges only when it runs.",
+        "One invocation each minute does not scale with a burst of messages, and the code would manage the polling itself.",
+        "Messages can still arrive at night, and the fleet still does not scale with the queue during the day.",
+        "Two tasks that always run still cost money when the queue is empty, and the service does not scale with the queue as described."
+      ]
+    },
+    {
+      "id": "d2-10",
+      "d": 2,
+      "q": "A company has containerized a Java web application with Docker. It wants to run the containers on AWS behind a load balancer and to scale the number of containers with traffic. The company does not want to patch, scale, or otherwise manage any servers or clusters of virtual machines. Traffic is highest on weekday mornings.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Run the containers as an Amazon ECS service on AWS Fargate behind an Application Load Balancer, with service auto scaling.",
+        "Run the containers as an Amazon ECS service on Amazon EC2 container instances behind an Application Load Balancer, with service auto scaling.",
+        "Install Docker on the Amazon EC2 instances of an Auto Scaling group and start the containers from user data.",
+        "Run the containers on Amazon EKS with self-managed node groups behind a Network Load Balancer."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Fargate runs each task without servers for the company to manage, and ECS service auto scaling changes the task count with traffic.",
+        "The company would patch and scale the EC2 container instances.",
+        "The company would manage the instances and Docker itself, with no container orchestration.",
+        "Self-managed node groups are EC2 instances that the company patches and scales."
+      ]
+    },
+    {
+      "id": "d2-11",
+      "d": 2,
+      "q": "A company runs dozens of services on a self-managed Kubernetes cluster in its data center. The teams deploy with Helm charts and Kubernetes manifests that they want to keep. The company wants AWS to run the Kubernetes control plane across multiple Availability Zones. The teams must keep their deployment tooling after the move.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Migrate the services to Amazon EKS and deploy them with the existing Helm charts and manifests. Use managed node groups for the worker nodes.",
+        "Migrate the services to Amazon ECS and rewrite the manifests as ECS task definitions. Run the tasks on AWS Fargate.",
+        "Install Kubernetes on Amazon EC2 instances in three Availability Zones and apply the existing manifests. Run the control plane nodes in an Auto Scaling group.",
+        "Run the services on Amazon EKS Anywhere on the company's own servers in its data center."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Amazon EKS runs a managed Kubernetes control plane across multiple Availability Zones, and standard Helm charts and manifests work on it.",
+        "ECS is not Kubernetes, so the teams would rewrite their deployments.",
+        "The company would still install, run, and upgrade the control plane itself.",
+        "EKS Anywhere runs Kubernetes on the company's own infrastructure, so AWS would not run the control plane across Availability Zones."
+      ]
+    },
+    {
+      "id": "d2-12",
+      "d": 2,
+      "q": "Users of a shopping website reach Amazon EC2 instances through an Application Load Balancer with session stickiness turned on. Session data, including shopping carts, is kept in the memory of each instance. When Amazon EC2 Auto Scaling removes an instance, the users on it lose their carts. The instances must scale in and out freely without users losing session data.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Store session data in an Amazon ElastiCache cluster that all instances share, instead of in instance memory.",
+        "Increase the duration of the load balancer's sticky sessions to 24 hours.",
+        "Store session data in an Amazon ElastiCache cluster in each Availability Zone. Have each instance use only the cluster in its own zone.",
+        "Turn on scale-in protection for every instance in the Auto Scaling group to prevent the loss of sessions."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A shared cache keeps sessions outside the instances, so any instance can serve any user and instances can be removed without losing carts.",
+        "Longer stickiness does not help when the instance that holds the session is removed.",
+        "An instance in another zone cannot read a session that was stored in a different zone's cluster, so users lose their carts when they are sent to another zone.",
+        "Protected instances cannot be removed, so the group cannot scale in freely."
+      ]
+    },
+    {
+      "id": "d2-13",
+      "d": 2,
+      "q": "A news website runs in us-east-1. Readers in Asia and Europe report slow page loads. Most page content is images, scripts, and style sheets that change once a day, and the articles themselves change every few minutes. The company wants lower latency for global readers and less load on its web servers, without deploying servers in other Regions.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Serve the website through an Amazon CloudFront distribution. Cache the static files for a day and the article pages for a short time.",
+        "Deploy web servers and database read replicas in Asia and in Europe. Point the readers in each region at the copy that is nearest to them.",
+        "Add Amazon Route 53 latency records that send each reader to the closest web server in us-east-1.",
+        "Turn on S3 Transfer Acceleration for the website's assets and serve all pages through the accelerated endpoint."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "CloudFront serves cached content from edge locations close to readers. Long caching for static files and short caching for articles cut latency and origin load without new Regions.",
+        "This deploys servers in other Regions, which the company does not want, and adds databases to run.",
+        "All the servers are in one Region, so latency-based routing has nothing closer to choose.",
+        "Transfer Acceleration speeds up transfers to and from a bucket but does not cache pages near readers."
+      ]
+    },
+    {
+      "id": "d2-14",
+      "d": 2,
+      "q": "A company's product catalog runs on an Amazon RDS for MySQL DB instance. About 95% of the queries are repeated reads of the same products, and the company has already scaled the DB instance up twice to keep latency low. Product data that is up to 5 minutes old is acceptable.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Add Amazon ElastiCache in front of the database. Cache product reads in the application with a 5-minute time to live (TTL).",
+        "Scale the DB instance up to the next larger instance class to give the database more memory and CPU.",
+        "Add five read replicas and spread the product reads across them in the application.",
+        "Add Amazon ElastiCache in front of the database. Cache product reads in the application with no expiration time."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A small cache answers the repeated reads from memory, so the database does less work and does not need to grow. The TTL keeps data within the 5-minute limit.",
+        "Each step up roughly doubles the instance cost, and the repeated reads would keep growing.",
+        "Five more DB instances cost much more than a cache for the same repeated reads.",
+        "Without an expiration time, cached products could stay stale far longer than the 5 minutes that the company allows."
+      ]
+    },
+    {
+      "id": "d2-15",
+      "d": 2,
+      "q": "An Amazon RDS for PostgreSQL database serves an online store. Every morning, analysts run long reporting queries that slow down checkout for customers. The reports can use data that is a few minutes old, and the analysts' tools need a PostgreSQL connection. Checkout must not slow down while the reports run.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Add a read replica of the DB instance. Point the analysts' reporting tools at the replica's endpoint.",
+        "Change the DB instance to a Multi-AZ deployment. Point the reporting tools at its standby instance.",
+        "Add a read replica of the DB instance. Send the checkout traffic to the replica while the reports run on the primary.",
+        "Scale the DB instance up to a larger class each morning and back down when the reports finish."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A read replica receives changes asynchronously and serves read-only queries on its own resources, so the reports no longer slow down checkout.",
+        "The standby in a Multi-AZ DB instance deployment does not accept connections, so it cannot run reports.",
+        "Checkout writes orders, and a read replica accepts only reads, so checkout would fail.",
+        "The reports would still compete with checkout on the same instance, and the daily resizing adds work and short outages."
+      ]
+    },
+    {
+      "id": "d2-16",
+      "d": 2,
+      "q": "A logistics company receives shipping files from 200 partners over SFTP. The SFTP server is one Amazon EC2 instance, which the company patches and backs up. Files must land in Amazon S3 for processing, and partners must keep using their current SFTP clients and the same host name. The partners sign in with SSH keys that the company manages.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Create an AWS Transfer Family SFTP server that stores files in Amazon S3. Point the current host name at it with a Route 53 record.",
+        "Move the SFTP server to an Auto Scaling group of two EC2 instances behind a Network Load Balancer. Copy the files to Amazon S3 with a cron job.",
+        "Give partners presigned URLs to upload their files to Amazon S3 directly instead of through SFTP.",
+        "Keep the SFTP server. Run an AWS DataSync task each hour that copies new files to Amazon S3."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Transfer Family is a managed SFTP service that writes files to S3. Partners keep their clients and host name, and the company no longer patches a server.",
+        "The company would still run and patch servers and maintain the copy job.",
+        "Partners would have to change from SFTP to a new upload method, which is not allowed.",
+        "The company still runs the server, and files reach S3 up to an hour late."
+      ]
+    },
+    {
+      "id": "d2-17",
+      "d": 2,
+      "q": "A company is moving an on-premises application to AWS. The application's components exchange messages through Apache ActiveMQ by using JMS and AMQP. The company must not change the messaging code and wants a managed message broker that fails over across Availability Zones. AWS should patch the broker software.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Deploy an Amazon MQ for ActiveMQ broker as an active/standby deployment across two Availability Zones. Point the components at the broker's endpoints.",
+        "Replace ActiveMQ with Amazon SQS queues and update the components to call the SQS API. Use a FIFO queue for each message type.",
+        "Install ActiveMQ on two Amazon EC2 instances in different Availability Zones that share an Amazon EFS file system.",
+        "Replace ActiveMQ with Amazon SNS topics and subscribe each component through an HTTPS endpoint. Add a dead-letter queue for failed deliveries."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Amazon MQ runs ActiveMQ as a managed service with the same protocols, and the active/standby deployment fails over to the standby in another zone.",
+        "SQS uses its own API, so the messaging code would change.",
+        "This works, but the company would install, patch, and fail over the brokers itself.",
+        "SNS is not a JMS broker, so the messaging code would change."
+      ]
+    },
+    {
+      "id": "d2-18",
+      "d": 2,
+      "q": "Users upload profile photos to an Amazon S3 bucket, and three thumbnail sizes of each photo must exist within seconds of the upload. Upload volume is unpredictable, from none for hours to thousands in a minute, and the company does not want to run servers. The thumbnails go to a second bucket that the website reads.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Configure an S3 event notification for new objects that invokes an AWS Lambda function to create the thumbnails.",
+        "Run an AWS Lambda function every hour from an Amazon EventBridge schedule. Have the function list new objects and create the thumbnails.",
+        "Run an Amazon EC2 instance that lists the bucket every few seconds and creates thumbnails for new objects.",
+        "Configure S3 Replication to a second bucket and create the thumbnails from the replicated objects."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "S3 invokes the function for each new object within seconds, and Lambda scales with the number of uploads without servers.",
+        "An hourly schedule creates thumbnails up to an hour late.",
+        "This runs a server, which the company does not want, and listing a large bucket every few seconds is slow.",
+        "Replication copies objects. It does not create thumbnails."
+      ]
+    },
+    {
+      "id": "d2-19",
+      "d": 2,
+      "q": "A web application runs on four Amazon EC2 instances in one Availability Zone. Traffic doubles at lunchtime, when CPU utilization reaches 90% and response times rise. At night, traffic drops to a quarter of the daytime level. The application must stay available if a zone fails, and the company wants average CPU utilization to stay near 50%.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create an Auto Scaling group that spans two Availability Zones, with an Application Load Balancer. Add a target tracking policy for 50% average CPU utilization.",
+        "Create an Auto Scaling group in the current Availability Zone with an Application Load Balancer. Add a target tracking policy for 50% average CPU utilization.",
+        "Create an Auto Scaling group that spans two Availability Zones, with an Application Load Balancer. Add a scheduled action that doubles the group at lunchtime.",
+        "Replace the instances with one larger instance in each of two Availability Zones. Split traffic between them with Amazon Route 53."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Two zones keep the application running when one fails, and target tracking adds and removes instances to hold average CPU near 50% as traffic changes.",
+        "All instances stay in one zone, so a zone failure stops the application.",
+        "A fixed schedule does not follow the actual load, so CPU utilization drifts from the target on busy or quiet days.",
+        "Two fixed instances cannot follow the daily swing in traffic."
+      ]
+    },
+    {
+      "id": "d2-20",
+      "d": 2,
+      "q": "A content management system runs on Linux Amazon EC2 instances that an Auto Scaling group spreads across three Availability Zones. All instances must read and write the same uploaded files at the same time. Storage must grow automatically, with no capacity planning. The files are mostly small images and documents that editors change throughout the day.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Store the files on an Amazon EFS file system that every instance mounts. Use Regional storage for the file system.",
+        "Store the files on an Amazon EBS volume with Multi-Attach turned on. Attach the volume to every instance.",
+        "Store the files on each instance's instance store and copy changes between the instances with rsync.",
+        "Store the files on Amazon FSx for Windows File Server, mounted on each instance over SMB. Use the Multi-AZ deployment type."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "EFS is a shared file system that instances in every zone can mount at the same time, and it grows and shrinks as files are added and removed.",
+        "Multi-Attach works only within one Availability Zone, and a standard file system is not built for writes from many instances.",
+        "Instance store is lost when an instance stops, and copying changes between instances is fragile.",
+        "FSx for Windows File Server is sized by storage capacity, so it does not grow automatically, and it is built for Windows workloads."
+      ]
+    },
+    {
+      "id": "d2-21",
+      "d": 2,
+      "q": "A company runs three microservices on Amazon ECS. Requests to /orders, /users, and /search must go to different services. The company wants a single public endpoint with one TLS certificate and does not want a separate load balancer for each service. Each service runs as its own ECS service with its own tasks.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use one Application Load Balancer with an HTTPS listener whose path-based rules forward to a target group for each service.",
+        "Use one Network Load Balancer with a TLS listener. Give each service its own listener port and target group.",
+        "Use a separate Application Load Balancer for each service, and Amazon Route 53 weighted records that map the three paths.",
+        "Use one Classic Load Balancer with an HTTPS listener. Send each service's traffic to a different instance port on the backends."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Listener rules on an Application Load Balancer can match the URL path and forward each path to its own target group behind one endpoint and certificate.",
+        "A Network Load Balancer works at the connection level and cannot route by URL path.",
+        "This adds a load balancer for each service, and DNS records cannot route by URL path.",
+        "Classic Load Balancers cannot route by path and are a previous-generation option."
+      ]
+    },
+    {
+      "id": "d2-22",
+      "d": 2,
+      "q": "A company runs 30 nightly jobs as cron entries on one Amazon EC2 instance. Each job calls an internal API and finishes in under 2 minutes. When the instance failed last month, no jobs ran for two days. The jobs must run on schedule without depending on a single server. The company also wants to stop maintaining operating systems for these jobs.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Move each job to an AWS Lambda function. Create an Amazon EventBridge Scheduler schedule for each function.",
+        "Copy the cron entries to a second EC2 instance in another Availability Zone. Keep that instance as a standby.",
+        "Run the cron instance in an Auto Scaling group that always keeps exactly one instance running.",
+        "Move each job to an AWS Lambda function. Keep one Lambda function running all night that starts the other jobs at the right times."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Short jobs fit Lambda, and EventBridge Scheduler invokes each function on its schedule. There is no server to fail or maintain.",
+        "Someone must keep two servers in sync and switch to the standby, which adds work.",
+        "The group replaces a failed instance, but the company still maintains a server and its cron setup.",
+        "A Lambda function can run for at most 15 minutes, so it cannot wait all night."
+      ]
+    },
+    {
+      "id": "d2-23",
+      "d": 2,
+      "q": "An application stores orders in an Amazon DynamoDB table. Each time an order is created or changed, a loyalty service must update the customer's points. The update must still happen if the application crashes right after it writes the order. The code that writes the orders must stay as it is.\n\nWhich solution will meet these requirements in the MOST operationally efficient way?",
+      "o": [
+        "Turn on DynamoDB Streams for the table. Process the stream with an AWS Lambda function that updates the points.",
+        "Change the application to call the loyalty service right after it writes each order to the table.",
+        "Scan the table every 5 minutes with a scheduled AWS Lambda function that finds orders that changed.",
+        "Turn on point-in-time recovery and read the order changes from the table's recovery data."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "DynamoDB Streams records every item change, and Lambda processes the stream records with retries. The update happens even if the application crashes after the write, and the writing code does not change.",
+        "This changes the writing code, and a crash between the write and the call would skip the update.",
+        "Full scans every 5 minutes are slow and costly, and they need custom tracking of what changed.",
+        "Point-in-time recovery is for restoring the table. Its data cannot be read as a change feed."
+      ]
+    },
+    {
+      "id": "d2-24",
+      "d": 2,
+      "q": "A small team has built a Python web application. It wants to deploy the application on AWS with load balancing, automatic scaling, health monitoring, and rolling updates. The team has no infrastructure experience and wants AWS to provision and manage these resources. The application stores its data in an existing Amazon RDS database.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Deploy the application with AWS Elastic Beanstalk in a load-balanced environment. Upload the code as an application version.",
+        "Write AWS CloudFormation templates for the load balancer, the Auto Scaling group, and the Amazon CloudWatch alarms.",
+        "Launch Amazon EC2 instances from the console and install the application on each instance. Register each instance with a load balancer.",
+        "Deploy the application with AWS Elastic Beanstalk in a single-instance environment. Upload new versions of the code through the console."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Elastic Beanstalk takes the application code and provisions the load balancer, Auto Scaling group, health monitoring, and rolling deployments for the team.",
+        "The team would design and maintain the templates, which needs infrastructure skills that it does not have.",
+        "This has no load balancing, scaling, or managed updates.",
+        "A single-instance environment has no load balancer and runs only one instance, so it does not give the load balancing and scaling that the team needs."
+      ]
+    },
+    {
+      "id": "d2-25",
+      "d": 2,
+      "q": "A company collects clickstream events from its website. Three applications must read the same events, in order within each user session, at the same time. When a fraud model is updated, it must be able to reprocess the last 3 days of events. Events arrive at about 5,000 records each second.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Send the events to Amazon Kinesis Data Streams with the session ID as the partition key. Set a 3-day retention period.",
+        "Send the events to an Amazon SQS FIFO queue with the session ID as the message group ID. Give each application access to the queue.",
+        "Send the events to Amazon Data Firehose with a delivery stream to Amazon S3.",
+        "Send the events to Amazon Kinesis Data Streams with a random partition key. Keep the default 24-hour retention period."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Records with the same partition key go to the same shard in order. Several applications can read a stream independently, and a longer retention period lets the model read old records again.",
+        "Each message in a queue goes to one consumer and is deleted after processing, so the three applications cannot share events or replay them.",
+        "Firehose delivers data in batches to destinations. It does not give several applications ordered, real-time reads.",
+        "A random key spreads one session's events across shards, which breaks the order within each session, and 24 hours of retention cannot replay 3 days of events."
+      ]
+    },
+    {
+      "id": "d2-26",
+      "d": 2,
+      "q": "A company is launching a new software as a service (SaaS) product on Amazon Aurora PostgreSQL. Database load is hard to predict: it is near zero on most nights and can rise tenfold within minutes when a large customer runs reports. Database capacity must follow the load automatically, without anyone resizing instances.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use Aurora Serverless DB instances in the cluster with a minimum and maximum capacity range.",
+        "Use a provisioned Aurora DB instance that is sized for the highest expected load.",
+        "Use a provisioned Aurora DB instance and an AWS Lambda function that changes the instance class each night and each morning.",
+        "Use Aurora Auto Scaling for Aurora Replicas with a target on the CPU utilization of the writer instance."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Aurora Serverless adjusts capacity automatically as load changes, inside the minimum and maximum range that the company sets.",
+        "A fixed size does not follow the load. It wastes capacity at night and may still fall short at peaks.",
+        "A schedule cannot react to a spike that starts within minutes at any time.",
+        "Auto Scaling adds read replicas, but the writer instance keeps the same size."
+      ]
+    },
+    {
+      "id": "d2-27",
+      "d": 2,
+      "q": "A company's order database runs on a Single-AZ Amazon RDS for MySQL DB instance. An Availability Zone outage stopped orders for 3 hours last month. The database must fail over to another zone automatically within a few minutes and must not lose committed transactions. The application connects through the DB instance endpoint, and the company does not want to change it.\n\nWhat should a solutions architect do to meet these requirements?",
+      "o": [
+        "Modify the DB instance to a Multi-AZ deployment. Keep the application on the same DB instance endpoint.",
+        "Create a read replica in another Availability Zone. Promote the replica with a script if the zone fails.",
+        "Modify the DB instance to a Multi-AZ deployment. Change the application to connect to the standby's endpoint after each failover.",
+        "Create a read replica in another Region. Point the application at the replica with Amazon Route 53 if the zone fails."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Multi-AZ keeps a synchronous standby in another zone and fails over automatically. The endpoint stays the same because DNS moves to the new primary, and committed transactions are kept.",
+        "Replication to a read replica is asynchronous, so recent transactions can be lost, and promotion depends on a custom script.",
+        "The application does not need a different endpoint. The DB instance endpoint moves to the new primary automatically, and the company does not want to change the application.",
+        "Cross-Region replication is asynchronous, and the application would connect to a new endpoint."
+      ]
+    },
+    {
+      "id": "d2-28",
+      "d": 2,
+      "q": "A gaming company keeps its player database on Amazon Aurora MySQL in eu-west-1. It needs a disaster recovery plan for a full Regional outage that loses at most about 1 second of data and restores service in under 1 minute. Players in North America also need fast local reads of the player data.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create an Aurora global database with a secondary cluster in us-east-1. Serve local reads from it and fail over to it in an outage.",
+        "Create a cross-Region read replica in us-east-1 that uses MySQL binary log replication, and promote the replica in a Regional outage.",
+        "Copy Aurora snapshots to us-east-1 every hour. Restore a new cluster from the latest snapshot in a Regional outage.",
+        "Add Aurora Replicas in three Availability Zones in eu-west-1 and rely on automatic failover in an outage."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "An Aurora global database replicates with storage-based replication, typically with under a second of lag, and a secondary Region can be promoted in about a minute. The secondary cluster also serves local reads.",
+        "Binary log replication has more lag and a slower promotion, so it is unlikely to meet the RPO and RTO.",
+        "Hourly snapshots give an RPO of up to an hour and a restore takes far longer than a minute.",
+        "All replicas stay in eu-west-1, so they do not help in a Regional outage or with reads in North America."
+      ]
+    },
+    {
+      "id": "d2-29",
+      "d": 2,
+      "q": "A company runs a critical web application in us-east-1 on Amazon EC2 instances with an Amazon Aurora database. If the Region fails, the business requires a recovery time objective (RTO) of 5 minutes and a recovery point objective (RPO) of 1 minute. The company wants to spend no more on standby resources than these targets require.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Use warm standby: a scaled-down copy of the application in us-west-2 with an Aurora global database secondary cluster, scaled out during failover.",
+        "Use multi-site active/active. Run the full application in both Regions with an Aurora global database, and send traffic to both Regions at all times.",
+        "Use backup and restore. Copy AMIs and Aurora snapshots to us-west-2 every hour and rebuild the environment during a failover.",
+        "Use a pilot light with only an Aurora global database secondary cluster in us-west-2. Build the application tier from templates during a failover."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A warm standby keeps a small, working copy of the whole stack running, so recovery takes minutes and the database lag is about a second. It costs far less than running full capacity in two Regions.",
+        "Active/active meets the targets, but it runs full capacity in both Regions, which costs more than the targets require.",
+        "Rebuilding from hourly backups takes hours and loses up to an hour of data.",
+        "Building and starting the application tier during a failover usually takes tens of minutes, which can miss a 5-minute RTO."
+      ]
+    },
+    {
+      "id": "d2-30",
+      "d": 2,
+      "q": "A company runs an internal reporting application in one AWS Region on Amazon EC2 and Amazon RDS for PostgreSQL. For a Regional disaster, the business accepts a recovery time objective (RTO) of 24 hours and a recovery point objective (RPO) of 24 hours. Disaster recovery spending must stay as low as possible.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Use backup and restore. Copy daily AWS Backup recovery points of the instances and the database to a second Region, and restore from them in a disaster.",
+        "Use a pilot light. Keep a cross-Region read replica of the database running in a second Region, and launch the application tier from AMIs in a disaster.",
+        "Use a warm standby. Run a scaled-down copy of the application and a read replica in a second Region at all times.",
+        "Use multi-site active/active. Run the full application in two Regions and split traffic between them with Amazon Route 53."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Daily backup copies meet a 24-hour RPO, and restoring within a day meets the RTO. Only backup storage is paid for until a disaster.",
+        "A running read replica costs money every hour, which these generous targets do not need.",
+        "A running copy of the application and database costs more than backups and is not needed for a 24-hour RTO.",
+        "Running two full environments is the most expensive strategy and far exceeds the targets."
+      ]
+    },
+    {
+      "id": "d2-31",
+      "d": 2,
+      "q": "A company serves a web application from an Application Load Balancer (ALB) in us-east-1. It has also built a static maintenance website in an Amazon S3 bucket in us-west-2. If the application becomes unhealthy, users must be sent to the maintenance website automatically, and they must return to the application when it recovers.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Create a primary failover record in Amazon Route 53 that points to the ALB and is associated with a health check.",
+        "Create a secondary failover record in Amazon Route 53 that points to the S3 website endpoint.",
+        "Create a latency-based record for each Region in Amazon Route 53 that points to the ALB and to the S3 website.",
+        "Create a geolocation record that sends users in North America to the ALB and all other users to the S3 website.",
+        "Lower the TTL of the current simple record to 0 seconds and change the record with a script during an outage."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "The primary record answers while its health check passes, which keeps users on the application.",
+        "When the primary is unhealthy, Route 53 answers with the secondary record, and it switches back when the primary recovers.",
+        "Latency routing sends some users to the maintenance site even while the application is healthy.",
+        "Geolocation routing splits users by location, not by health, so many users would always get the maintenance site.",
+        "A script must notice the outage and run, so failover is not automatic and can fail."
+      ]
+    },
+    {
+      "id": "d2-32",
+      "d": 2,
+      "q": "A company's shopping cart service uses an Amazon DynamoDB table in us-east-1. The company is launching in Europe, and users there must read and write carts with low latency. Carts must stay available in either Region if the other Region fails, and writes in each Region must be replicated to the other Region automatically.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Convert the table to a DynamoDB global table with a replica in eu-west-1.",
+        "Create a second table in eu-west-1. Copy changes between the two tables with DynamoDB Streams and AWS Lambda functions in each Region.",
+        "Add a DynamoDB Accelerator (DAX) cluster in eu-west-1 in front of the table in us-east-1.",
+        "Export the table to Amazon S3 every hour and import the export into a table in eu-west-1."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Global tables replicate writes in both directions between Regions automatically, and each Region serves local reads and writes even if the other Region is down.",
+        "This rebuilds what global tables do, with custom code that must handle conflicts and failures.",
+        "DAX caches reads in the Region of its table, and every write would still go to us-east-1.",
+        "Hourly exports are one-way, up to an hour behind, and do not accept writes in Europe."
+      ]
+    },
+    {
+      "id": "d2-33",
+      "d": 2,
+      "q": "A media company stores master video files in an Amazon S3 bucket in us-east-1. A business continuity policy requires a copy of each new object in us-west-2. At least 99.99% of new objects must be copied within 15 minutes, and the team must be alerted about any object that takes longer.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Configure S3 Cross-Region Replication to a bucket in us-west-2 and turn on S3 Replication Time Control (S3 RTC).",
+        "Configure S3 Cross-Region Replication to a bucket in us-west-2 with the default replication settings.",
+        "Configure S3 Same-Region Replication to a second bucket in us-east-1 and turn on S3 Replication Time Control (S3 RTC).",
+        "Run an AWS DataSync task every 15 minutes that copies new objects to a bucket in us-west-2."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "S3 RTC is designed to replicate 99.99% of new objects within 15 minutes, backed by a service level agreement, and it publishes metrics and events for objects that take longer.",
+        "Default replication is usually fast but has no 15-minute target or alerts for late objects.",
+        "The copy stays in us-east-1, which does not meet the requirement for a copy in us-west-2.",
+        "A scheduled task adds up to 15 minutes of delay before the copy even starts, and it has no per-object alerts."
+      ]
+    },
+    {
+      "id": "d2-34",
+      "d": 2,
+      "q": "A serverless API uses AWS Lambda functions that connect to a MySQL database on Amazon RDS. During traffic peaks, thousands of concurrent functions open new database connections, the database runs out of connections, and requests fail. The company wants to keep using Lambda and RDS for MySQL. The traffic peaks happen several times each day without warning.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Put Amazon RDS Proxy between the functions and the DB instance. Point the functions at the proxy endpoint.",
+        "Raise the max_connections parameter to the highest value that the RDS DB instance class allows.",
+        "Add RDS read replicas and spread the functions' connections across the replicas. Point each function at a different replica.",
+        "Set the reserved concurrency of the functions to 1 to limit the number of database connections."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "RDS Proxy keeps a pool of database connections and shares them among many function invocations, so bursts of functions no longer exhaust the database's connections.",
+        "Each connection uses memory, so the limit cannot grow far enough for thousands of functions, and the instance would slow down.",
+        "Writes must still go to the primary, and each replica would face the same connection storm.",
+        "One concurrent function would throttle almost every request during peaks."
+      ]
+    },
+    {
+      "id": "d2-35",
+      "d": 2,
+      "q": "An application runs on Amazon EC2 instances that an Auto Scaling group manages and that are registered with an Application Load Balancer (ALB). Sometimes the application process hangs while the instance keeps running. Users get errors until an engineer replaces the instance. The company wants these instances detected and replaced automatically.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Configure the target group health check to request a health page that the application serves.",
+        "Configure the Auto Scaling group to use Elastic Load Balancing health checks in addition to EC2 status checks.",
+        "Add an Amazon CloudWatch alarm that reboots any instance whose CPU utilization stays above 90%.",
+        "Turn on detailed monitoring for the instances to get EC2 status checks every minute.",
+        "Turn on cross-zone load balancing for the ALB. Keep the default EC2 status checks for the Auto Scaling group."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "A health page that the application itself serves fails when the process hangs, so the ALB marks the target unhealthy.",
+        "With Elastic Load Balancing health checks turned on, the group replaces instances that the ALB reports as unhealthy.",
+        "A hung process often uses little CPU, so this alarm may never fire, and a reboot is not a replacement.",
+        "Detailed monitoring changes the metric interval. EC2 status checks still cannot see a hung application.",
+        "Cross-zone load balancing spreads traffic across zones. It does not detect or replace failed instances."
+      ]
+    },
+    {
+      "id": "d2-36",
+      "d": 2,
+      "q": "A company updates its application by running scripts that patch Amazon EC2 instances in place. Over time, instances in the same Auto Scaling group have drifted to different configurations, and a failed patch once left half of the fleet broken. Every release must produce identical instances, and the company must be able to roll back quickly.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Bake each release into a new AMI. Point the launch template at the new AMI and replace the instances with an instance refresh.",
+        "Keep patching in place, but run the scripts on all instances at once with AWS Systems Manager Run Command.",
+        "Take an Amazon EBS snapshot of each instance before patching it. Restore the snapshot if the patch fails.",
+        "Use AWS Config to detect configuration drift and send an alert to the team after each release."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Immutable releases replace instances with new ones built from the same AMI, so every instance matches. Rolling back means pointing the launch template at the previous AMI and refreshing again.",
+        "Run Command makes patching faster, but instances still change in place and can still drift or break together.",
+        "Snapshots help undo a bad patch, but instances are still changed in place and can drift apart.",
+        "Config reports drift after it happens. It does not produce identical instances or speed up a rollback."
+      ]
+    },
+    {
+      "id": "d2-37",
+      "d": 2,
+      "q": "A company keeps a pilot light environment in us-west-2 for a workload that runs in us-east-1. During a failover test, the team could not launch the required number of Amazon EC2 instances in us-west-2. The instances also failed to start because the application's AMI was not available in that Region. Both problems must be fixed before the next test.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Request Service Quotas increases in us-west-2 for the instance types and counts that the full workload needs.",
+        "Copy the application's AMIs to us-west-2 as part of each release.",
+        "Request Service Quotas increases in us-east-1, which then apply to every Region in the account.",
+        "Share the AMIs from us-east-1 with us-west-2 by using AWS Resource Access Manager (AWS RAM).",
+        "Turn on predictive scaling for the Auto Scaling group in us-west-2."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Quotas are set for each Region, so the recovery Region needs its own increases before a disaster.",
+        "AMIs belong to a Region. Copying each new AMI to us-west-2 makes it available there when a failover starts.",
+        "Quota increases apply only to the Region where they are requested.",
+        "AWS RAM does not share AMIs between Regions. An AMI must be copied to the other Region.",
+        "Predictive scaling forecasts load. It neither raises quotas nor makes the AMI available."
+      ]
+    },
+    {
+      "id": "d2-38",
+      "d": 2,
+      "q": "A company's checkout request passes through Amazon API Gateway, four AWS Lambda functions, and an Amazon DynamoDB table. Some requests take more than 5 seconds, but the logs of each function show normal durations. The team must find which component adds the delay to slow requests. The team does not want to add custom timing code to each function.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Turn on AWS X-Ray active tracing for the API stage and the functions. Review the traces of the slow requests.",
+        "Turn on detailed Amazon CloudWatch metrics for the API stage. Review the average latency each hour.",
+        "Turn on VPC flow logs for the subnets of the functions. Review the logs for network delays.",
+        "Turn on AWS CloudTrail data events for the functions and the table. Review the event timestamps."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "X-Ray traces follow each request through API Gateway, each function, and DynamoDB, with the time spent in every segment, so the slow component stands out.",
+        "Averages hide the slow requests and do not show which component caused them.",
+        "Flow logs record IP traffic, not request timings between services.",
+        "CloudTrail records API calls for auditing. It does not trace a request through the components."
+      ]
+    },
+    {
+      "id": "d2-39",
+      "d": 2,
+      "q": "A company runs a legacy license server on a single Amazon EC2 instance. The vendor no longer exists, so the software cannot be changed and only one copy may run at a time. Clients connect through a Network Load Balancer. If the instance or its Availability Zone fails, the server must come back automatically in another zone within minutes.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Launch the server from its AMI through an Auto Scaling group that spans two zones and always keeps exactly one instance, as an NLB target.",
+        "Create an Amazon CloudWatch alarm that runs the EC2 recover action when the instance fails its system status check.",
+        "Run two copies of the server at the same time in two Availability Zones behind the NLB.",
+        "Take an Amazon EBS snapshot every hour. If the zone fails, launch a new instance from the latest snapshot in another zone and register it with the NLB."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The group keeps exactly one instance running and launches a replacement in another zone if the instance or zone fails. The target group registration keeps clients on the same NLB name.",
+        "The recover action restarts the instance on new hardware in the same zone, so it does not help when the whole zone fails.",
+        "Only one copy may run at a time, so two copies are not allowed.",
+        "Someone must notice the failure and launch the instance, so recovery is not automatic."
+      ]
+    },
+    {
+      "id": "d2-40",
+      "d": 2,
+      "q": "A bug in a new release overwrote thousands of items in an Amazon DynamoDB table with wrong values. The company noticed the problem 6 hours later. In the future, the company must be able to restore the table to its state at any second in the past several days. The table holds about 200 GB of data.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Turn on point-in-time recovery (PITR) for the DynamoDB table to allow restores to any second.",
+        "Take an on-demand DynamoDB backup of the table once a day. Keep each backup for 35 days.",
+        "Turn on DynamoDB Streams and keep the stream records for several days. Replay the records to undo bad writes.",
+        "Convert the table to a DynamoDB global table with a replica in another Region to protect the data."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "PITR keeps continuous backups and can restore the table to any second within its recovery period.",
+        "Daily backups restore only to the moment of each backup, not to any second.",
+        "Stream records are kept for 24 hours, and replaying them is not a restore feature.",
+        "A replica receives the same bad writes within seconds, so it does not protect against them."
+      ]
+    },
+    {
+      "id": "d2-41",
+      "d": 2,
+      "q": "A company runs 300 Amazon EC2 instances whose Amazon EBS volumes are tagged by environment. Production volumes need a snapshot every 6 hours that is kept for 7 days. Test volumes need a daily snapshot that is kept for 2 days. Old snapshots must be deleted automatically. The company wants a managed feature for this instead of writing code.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Create an Amazon Data Lifecycle Manager policy for each environment tag with the right schedule and retention.",
+        "Write a script that creates the snapshots and deletes old ones. Run the script from cron on a dedicated EC2 instance.",
+        "Create an Amazon CloudWatch alarm for each of the 300 volumes that starts a new snapshot of the volume every 6 hours.",
+        "Create one Amazon Data Lifecycle Manager policy for all volumes with a snapshot every 6 hours kept for 7 days."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Data Lifecycle Manager creates and deletes snapshots on a schedule for volumes that match tags, with no code or servers to maintain.",
+        "The team would maintain the script and the server that runs it.",
+        "Alarms react to metrics. They are not a backup scheduler, and 300 alarms add a lot of work.",
+        "One policy applies the production schedule to the test volumes too, which keeps far more test snapshots than the 2-day requirement and costs more."
+      ]
+    },
+    {
+      "id": "d2-42",
+      "d": 2,
+      "q": "A company runs a multiplayer game on UDP game servers behind Network Load Balancers in us-east-1 and eu-west-1. The game client has fixed IP addresses built in for the servers. Players must reach the nearest healthy Region, and traffic must move to the other Region within seconds if one Region fails.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create an AWS Global Accelerator accelerator with an endpoint group for each Region's NLB. Put its static IP addresses in the client.",
+        "Create an Amazon CloudFront distribution with both NLBs as origins in an origin group.",
+        "Create Amazon Route 53 latency records with health checks for the two NLBs. Change the client to connect by the DNS name.",
+        "Assign Elastic IP addresses to the NLB in each Region. Build both sets of addresses into the game client for it to try in turn."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Global Accelerator gives two static anycast IP addresses, routes UDP traffic over the AWS network to the nearest healthy endpoint group, and fails over within seconds.",
+        "CloudFront does not carry UDP game traffic.",
+        "The client needs fixed IP addresses, and DNS changes depend on resolvers and TTLs, so failover takes longer.",
+        "The client has no way to pick the nearest healthy Region from a list of addresses, and failover would depend on client logic."
+      ]
+    },
+    {
+      "id": "d2-43",
+      "d": 2,
+      "q": "A company's web application runs in us-east-1 on Amazon EC2 instances that sit behind an Application Load Balancer, with an Amazon Aurora PostgreSQL database. Leadership requires the application to recover in us-west-2 within 30 minutes of a Regional outage and to lose no more than a few seconds of data.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Add an Aurora global database secondary cluster in us-west-2.",
+        "Deploy the application tier in us-west-2 behind its own load balancer. Use Amazon Route 53 failover records with health checks.",
+        "Add Aurora Replicas in three Availability Zones in us-east-1 and turn on automatic failover between them.",
+        "Copy daily Aurora snapshots to us-west-2 with AWS Backup. Restore from the latest copy in an outage.",
+        "Use Amazon Route 53 geolocation records that send all North American users to the application in us-east-1."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "The secondary cluster keeps data within about a second of the primary and can be promoted quickly, which meets the data loss target.",
+        "A ready application tier and DNS failover move users to us-west-2 well within 30 minutes.",
+        "Replicas in one Region do not survive a Regional outage.",
+        "Daily snapshots could lose up to a day of data.",
+        "Geolocation routing does not move users away from a failed Region."
+      ]
+    },
+    {
+      "id": "d2-44",
+      "d": 2,
+      "q": "A hotel chain receives 50,000 guest reviews each month in several languages. Managers want each review labeled as positive, negative, neutral, or mixed, and they want a list of the key phrases that guests mention. The company has no machine learning experts. The results must be ready each morning for the previous day's reviews.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use Amazon Comprehend to detect the language, sentiment, and key phrases of each review. Store the results in Amazon S3 for the managers.",
+        "Use Amazon Rekognition to analyze each review and detect its sentiment. Store the labels in Amazon S3.",
+        "Train a custom sentiment model in Amazon SageMaker AI on labeled reviews from the past year. Host the model on a SageMaker AI endpoint.",
+        "Use Amazon Translate to translate the reviews into English, and Amazon Polly to read them to the managers."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Comprehend is a managed natural language service that detects language, sentiment, and key phrases with no model training.",
+        "Rekognition analyzes images and video, not text sentiment.",
+        "Training and running a custom model needs machine learning skills that the company does not have.",
+        "Translation and speech do not label sentiment or extract key phrases."
+      ]
+    },
+    {
+      "id": "d2-45",
+      "d": 2,
+      "q": "A news company wants to offer an audio version of every article on its website. Hundreds of articles are published each day in English and Spanish. The audio must be ready within minutes of publication, and the company does not want to hire voice actors. Readers must be able to play the audio from each article page.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use Amazon Polly to turn each article into speech when it is published. Store the audio files in Amazon S3.",
+        "Use Amazon Transcribe to turn each article's text into speech when the article is published. Store the audio in Amazon S3.",
+        "Use Amazon Lex to build a chatbot that reads each article aloud to readers. Publish the chatbot on the website.",
+        "Use Amazon Comprehend to create an audio summary of each article. Store the audio files in Amazon S3."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Polly is a managed text-to-speech service with voices in many languages, so audio can be created automatically for each new article.",
+        "Transcribe does the opposite: it turns speech into text.",
+        "Lex builds conversational interfaces. It is not a way to produce audio files for articles.",
+        "Comprehend analyzes text. It does not produce audio."
+      ]
+    },
+    {
+      "id": "d2-46",
+      "d": 2,
+      "q": "A payment partner sends TCP traffic to a company's API and allows outbound connections only to IP addresses on its firewall allow list. The partner can add only a few fixed IP addresses for the company. The API runs on a fleet of Amazon EC2 instances in two Availability Zones, and the fleet size changes with load.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Place the instances behind a Network Load Balancer with one Elastic IP address in each Availability Zone. Give the partner those addresses.",
+        "Place the instances behind an Application Load Balancer. Give the partner the IP addresses that the load balancer uses today.",
+        "Give each instance its own Elastic IP address. Give the partner the full list of addresses in the fleet.",
+        "Place the instances behind an Application Load Balancer. Give the partner the full CIDR ranges of every subnet that the load balancer has nodes in."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A Network Load Balancer can use one Elastic IP address in each zone, so the partner gets a small, fixed set of addresses while the instances behind it change.",
+        "Application Load Balancer addresses can change at any time, so the allow list would break.",
+        "The list changes every time the fleet scales, and the partner can add only a few addresses.",
+        "Whole subnet ranges are not a few fixed addresses and would allow far more than the API."
+      ]
+    },
+    {
+      "id": "d2-47",
+      "d": 2,
+      "q": "A company runs a small cluster of six Amazon EC2 instances that each hold a replica of critical data. The application can survive the loss of one instance but not the loss of several instances at once. The company wants to lower the chance that a single hardware failure affects more than one instance.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use a spread placement group for the EC2 instances.",
+        "Use a cluster placement group for the EC2 instances. Choose an instance type with enhanced networking.",
+        "Launch all six instances on a single Dedicated Host.",
+        "Launch the instances as EC2 Spot Instances with the capacity-optimized allocation strategy."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A spread placement group puts each instance on distinct hardware with its own power and network, which reduces correlated failures.",
+        "A cluster placement group packs instances close together for low latency, which increases the chance of shared failures.",
+        "One host means one hardware failure stops all six instances.",
+        "Spot Instances can be reclaimed, and the allocation strategy does not separate the hardware."
+      ]
+    },
+    {
+      "id": "d2-48",
+      "d": 2,
+      "q": "A company's service level objective says that the checkout page must return a successful response for at least 99.9% of requests in each 5-minute period. The page is served through an Application Load Balancer. The operations team wants an alarm that reflects this objective instead of server health alone. The alarm must notify the on-call engineer through Amazon SNS.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create a CloudWatch alarm on a metric math expression: the target 5XX count divided by the request count over 5 minutes.",
+        "Create an Amazon CloudWatch alarm on the average CPU utilization of the instances over 5 minutes. Notify the on-call engineer through Amazon SNS.",
+        "Create an Amazon CloudWatch alarm on the HealthyHostCount metric that fires when fewer than two healthy hosts remain.",
+        "Create an Amazon CloudWatch alarm on the load balancer's ActiveConnectionCount metric, summed over each 5-minute period. Notify the on-call engineer through Amazon SNS when it fires."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Metric math turns the load balancer's error and request counts into an error rate, which matches the objective of 99.9% successful requests.",
+        "CPU utilization says nothing about whether requests succeed.",
+        "Healthy hosts can still return errors, so this alarm reflects server health only.",
+        "Connection counts measure load, not the share of successful requests."
+      ]
+    },
+    {
+      "id": "d2-49",
+      "d": 2,
+      "q": "An AWS Lambda function reads messages from an Amazon SQS queue and sends each one to a partner's API, which can handle at most 50 requests at the same time. When a large batch arrives, the function scales out and the partner's API starts to reject requests. Messages must not be lost.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Set the reserved concurrency of the function to 50. Keep the SQS queue as the event source.",
+        "Increase the memory of the function to process each message faster. Keep the default concurrency settings.",
+        "Set the batch size of the event source mapping to 1. Keep the default concurrency settings for the function.",
+        "Configure provisioned concurrency of 50 for the function. Keep the default reserved concurrency."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Reserved concurrency caps the function at 50 concurrent executions. Extra messages wait in the queue until a function is free, so none are lost.",
+        "Faster processing does not limit how many requests reach the partner at once.",
+        "A smaller batch changes the work per invocation, not the number of concurrent invocations.",
+        "Provisioned concurrency keeps environments ready but does not cap concurrency at 50."
+      ]
+    },
+    {
+      "id": "d2-50",
+      "d": 2,
+      "q": "A company stores user sessions in an Amazon ElastiCache (Redis OSS) cluster that has one node. When the node failed last week, every user was signed out. The session store must survive the failure of a node or of an Availability Zone with minimal impact on users. The application uses Redis OSS commands that must not change.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Add a replica in another Availability Zone and turn on Multi-AZ with automatic failover.",
+        "Add a replica in the primary node's Availability Zone. Turn on automatic failover.",
+        "Move to an ElastiCache (Memcached) cluster with two nodes in the same Availability Zone.",
+        "Scale the node up to a larger node type with more memory. Keep the cluster in one Availability Zone."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "With a replica in another zone and Multi-AZ turned on, ElastiCache promotes the replica automatically when the primary or its zone fails, and sessions stay available.",
+        "A replica in the same zone protects against a node failure, but not against the loss of that Availability Zone.",
+        "Memcached does not replicate data, and both nodes are in one zone.",
+        "A larger node is still a single node in a single zone."
+      ]
+    },
+    {
+      "id": "d2-51",
+      "d": 2,
+      "q": "A company runs its web application and its MySQL database together on one Amazon EC2 instance. The application stores no local data apart from the database. The application must keep running if an instance or an Availability Zone fails, with as few code changes as possible. Traffic varies during the day, and failed web servers must be replaced automatically.\n\nWhich combination of steps will meet these requirements? (Select THREE.)",
+      "o": [
+        "Run the database on Amazon RDS for MySQL as a Multi-AZ DB instance.",
+        "Create an AMI of the web tier. Run it in an Auto Scaling group that spans two Availability Zones.",
+        "Register the Auto Scaling group with an Application Load Balancer. Point the domain name at the load balancer.",
+        "Move the instance to a larger instance type that supports enhanced networking.",
+        "Attach an Elastic IP address to the instance. Move the address to a new instance with a script after a failure."
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "r": [
+        "Multi-AZ gives the database a standby in another zone with automatic failover, and the application keeps using MySQL.",
+        "Separating the stateless web tier into an Auto Scaling group across two zones replaces failed instances and survives a zone failure.",
+        "The load balancer sends traffic only to healthy instances in both zones and gives users one stable name.",
+        "A larger instance is still a single point of failure.",
+        "This is a manual, single-instance design that depends on a script during an outage."
+      ]
+    },
+    {
+      "id": "d2-52",
+      "d": 2,
+      "q": "A research lab stores raw instrument data in Amazon S3. The data cannot be recreated, is read a few times each quarter, and must stay available even if an entire Availability Zone is destroyed. Reads must return data within milliseconds. The dataset grows by about 5 TB each month.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Store the data in S3 Standard-IA to provide multi-zone durability at a lower price.",
+        "Store the data in S3 One Zone-IA, which has the lowest price of the infrequent access classes.",
+        "Store the data in S3 Glacier Deep Archive, which has the lowest storage price in Amazon S3.",
+        "Store the data on Amazon EBS Cold HDD (sc1) volumes attached to an EC2 instance."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "S3 Standard-IA stores data across multiple Availability Zones, returns it in milliseconds, and costs less for data that is rarely read.",
+        "One Zone-IA keeps data in a single zone, so the data would be lost if that zone is destroyed.",
+        "Deep Archive restores take hours, not milliseconds.",
+        "An EBS volume lives in one Availability Zone and depends on a single instance."
+      ]
+    }
+  ]
+}

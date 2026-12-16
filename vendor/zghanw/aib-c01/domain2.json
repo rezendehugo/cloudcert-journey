@@ -1,0 +1,1727 @@
+{
+  "repository": "https://github.com/zghanw/aws-ai-business-strategist",
+  "commit": "233c7725dc9ff2e6e04158337d52632b80afa8f9",
+  "domainId": 2,
+  "sourcePath": "data/d2.js",
+  "verifiedAt": "2026-09-30",
+  "questions": [
+    {
+      "id": "d2-01",
+      "d": 2,
+      "q": "A company's CEO notes that several competitors have announced generative AI (GenAI) initiatives. The CEO asks the leadership team to start a GenAI project this quarter. No business problem has been identified yet.\n\nWhich step should the company take FIRST?",
+      "o": [
+        "Identify the business problems and measurable outcomes that matter most.",
+        "Select the most capable foundation model, and start a proof of concept.",
+        "Hire a team of data scientists to explore possible GenAI use cases.",
+        "Replicate the GenAI use case that the largest competitor announced publicly."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI is a means to a business outcome, not an objective in itself. The company has not identified a business problem. Defining the problems and measurable outcomes first lets the company decide where GenAI is appropriate and how to measure success.",
+        "Selecting a model first is a technology-first approach. Without a defined problem, the company cannot evaluate whether the model or the proof of concept creates value.",
+        "Hiring a team before defining use cases commits budget without a clear objective. The team would also lack criteria to decide which use cases matter.",
+        "A competitor's use case reflects that competitor's strategy, data, and customers. Competitive pressure is useful context, but investment should rest on the company's own business value and feasibility."
+      ]
+    },
+    {
+      "id": "d2-02",
+      "d": 2,
+      "q": "A contact center deploys a generative AI (GenAI) tool that drafts replies for agents. The goal is to reduce operating cost per contact without lowering service quality. Leadership wants key performance indicators (KPIs) that show whether the tool meets this goal.\n\nWhich set of KPIs should the company track?",
+      "o": [
+        "Number of prompts sent to the tool, tokens used per day, and average model response latency",
+        "Cost per contact, average handle time, and customer satisfaction, each against a baseline",
+        "Agent headcount, total contact center budget, and number of tool licenses purchased",
+        "Number of agents trained on the tool, login frequency, and weekly active users"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Prompt counts, token usage, and latency are technical and usage metrics. They help manage the tool but do not show whether cost per contact fell or quality held.",
+        "Cost per contact measures the cost goal directly. Average handle time shows the efficiency driver. Customer satisfaction confirms that quality did not drop. Comparing each KPI with a pre-launch baseline shows the tool's impact.",
+        "Headcount, budget, and licenses are organizational inputs. They do not measure the outcome of each contact or its quality.",
+        "Training and login metrics are adoption indicators. They can predict success but do not show whether the tool reduced cost per contact or maintained quality."
+      ]
+    },
+    {
+      "id": "d2-03",
+      "d": 2,
+      "q": "A company plans a 12-week pilot of an AI tool that drafts responses to customer emails. Leadership will decide whether to scale the tool based on its measured impact.\n\nWhat should the company do BEFORE the pilot starts?",
+      "o": [
+        "Measure current time per email, email volume, quality score, and cost per email.",
+        "Estimate pre-pilot performance at the end of the pilot, based on staff recollection.",
+        "Publish the savings that leadership expects so that staff understand the pilot goals.",
+        "Choose the most accurate model available so that the pilot shows the largest impact."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Baseline metrics capture current performance before a change. Without a baseline, the company cannot quantify the tool's impact. Measuring time, volume, quality, and cost before the pilot provides a before-and-after comparison.",
+        "Recollections after the fact are unreliable and can be biased by the pilot's results. The baseline must be measured before the pilot starts.",
+        "Publishing expected savings sets expectations but does not create a measurement point. It can also bias how staff report results.",
+        "Model choice affects the pilot's results, not the company's ability to measure them. Without a baseline, even a strong result cannot be quantified."
+      ]
+    },
+    {
+      "id": "d2-04",
+      "d": 2,
+      "q": "An AI initiative requires a total investment of $200,000. The company expects the initiative to generate $300,000 in benefits over the evaluation period.\n\nWhat is the return on investment (ROI) of the initiative?",
+      "o": [
+        "33%",
+        "50%",
+        "150%",
+        "67%"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "33% is the net benefit of $100,000 divided by the total benefit of $300,000. ROI divides the net benefit by the investment, not by the benefit.",
+        "ROI equals the net benefit divided by the investment. The net benefit is $300,000 minus $200,000, which is $100,000. $100,000 divided by $200,000 is 50%.",
+        "150% is the total benefit divided by the investment. That figure is a benefit-to-cost ratio, not ROI.",
+        "67% is the investment divided by the total benefit. This calculation does not measure return."
+      ]
+    },
+    {
+      "id": "d2-05",
+      "d": 2,
+      "q": "An AI solution costs $480,000 to implement. Once live, the solution is expected to save $40,000 each month. Ignore ongoing costs for this calculation.\n\nWhat is the approximate payback period?",
+      "o": [
+        "6 months",
+        "12 months",
+        "18 months",
+        "40 months"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Six months of savings total $240,000, which recovers only half of the $480,000 investment.",
+        "The payback period is the investment divided by the periodic net benefit. $480,000 divided by $40,000 each month is 12 months. A real business case would also subtract ongoing costs, such as inference and support, from the monthly savings.",
+        "Eighteen months of savings total $720,000, which exceeds the investment. The investment is recovered earlier, at 12 months.",
+        "40 is the monthly savings in thousands of dollars, not a number of months. It is not a payback calculation."
+      ]
+    },
+    {
+      "id": "d2-06",
+      "d": 2,
+      "q": "A company rolls out a generative AI (GenAI) productivity assistant to 5,000 employees. After one month, leadership wants early signals that predict whether the assistant will deliver its annual productivity target.\n\nWhich metrics are leading indicators? (Select TWO.)",
+      "o": [
+        "Weekly active usage among licensed employees",
+        "Completion rate of the AI literacy training",
+        "Annual reduction in operating costs",
+        "Year-over-year revenue growth per employee",
+        "Full-year employee productivity survey score"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Leading indicators move early and predict later outcomes. Active usage shows whether employees adopt the assistant, which must happen before productivity gains appear.",
+        "Training completion predicts whether employees can use the assistant well. It is available within weeks of launch, so it is a leading indicator.",
+        "Annual cost reduction is a realized outcome that is measured after the fact. It confirms results rather than predicting them.",
+        "Revenue growth is measured over a full year and reflects many factors. It is an outcome measure, not an early signal.",
+        "A full-year survey score arrives at the end of the year. It measures the outcome, not an early signal of it."
+      ]
+    },
+    {
+      "id": "d2-07",
+      "d": 2,
+      "q": "An insurer rolled out an AI claims assistant to its adjusters six weeks ago. The initiative's target is a 15% reduction in cost per claim by year end. Leadership wants an early signal of whether the target is on track.\n\nWhich metric is the BEST leading indicator?",
+      "o": [
+        "The reduction in cost per claim across all regions, reported at year end",
+        "The share of eligible claims that adjusters process with the assistant",
+        "The total number of assistant licenses that the insurer purchased",
+        "The number of parameters in the model that powers the assistant"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Year-end cost per claim is the outcome that the target measures. It confirms results after the fact, so it cannot provide an early signal.",
+        "Leading indicators predict future outcomes. Cost savings depend on adjusters actually using the assistant on eligible claims. A rising share of claims processed with the assistant is an early signal that savings will follow.",
+        "Licenses purchased measure spending, not use. Unused licenses do not reduce cost per claim.",
+        "Model size says nothing about whether adjusters use the assistant or whether costs will fall."
+      ]
+    },
+    {
+      "id": "d2-08",
+      "d": 2,
+      "q": "A company drafts a business case for an AI initiative. The finance team asks the company to separate tangible benefits from intangible benefits.\n\nWhich benefit is intangible?",
+      "o": [
+        "A 20% reduction in invoice processing cost",
+        "Improved customer satisfaction and employee productivity",
+        "$2 million in new annual revenue from AI-driven cross-selling",
+        "A 10% reduction in outsourced call center spending"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Cost reduction is a tangible benefit because it translates directly into financial terms.",
+        "Customer satisfaction and employee productivity are intangible benefits. They are real, but they are harder to convert directly into financial terms. The AIB-C01 exam guide uses these two as its examples of intangible benefits.",
+        "Revenue growth is a tangible benefit because it is measured directly in money.",
+        "A reduction in spending is a tangible benefit because it is measured directly in money."
+      ]
+    },
+    {
+      "id": "d2-09",
+      "d": 2,
+      "q": "A finance leader reviews an AI business case. The cost section includes only the model's price per token. The finance leader wants the business case to reflect total cost of ownership (TCO).\n\nWhich additional costs should the business case include? (Select TWO.)",
+      "o": [
+        "Data preparation, integration, monitoring, and maintenance",
+        "Change management, training, and governance activities",
+        "Sunk costs from an AI project that the company canceled last year",
+        "The revenue that the company expects the initiative to generate",
+        "Costs of other departments' unrelated software subscriptions"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "TCO includes the full cost of running a solution over its life. Preparing and integrating data, and monitoring and maintaining the solution, are ongoing costs that token pricing does not capture.",
+        "People and process costs are part of TCO. Training users, managing change, and running governance reviews all require budget.",
+        "Sunk costs from a canceled project cannot be recovered and do not change with this decision. A forward-looking business case should exclude them.",
+        "Expected revenue is a benefit, not a cost. It belongs in the benefits section of the business case.",
+        "Unrelated subscriptions are not caused by this initiative. Including them would overstate the initiative's cost."
+      ]
+    },
+    {
+      "id": "d2-10",
+      "d": 2,
+      "q": "A company has 12 proposed AI use cases and budget for three. Business unit leaders each argue for their own proposals. The executive team wants a defensible way to choose.\n\nWhich approach should the company use to prioritize the use cases?",
+      "o": [
+        "Score each use case on value, feasibility, sustainability, strategic alignment, and risk.",
+        "Fund the three use cases whose sponsors present the most compelling business cases.",
+        "Fund the three use cases that apply the newest AI techniques available to the company.",
+        "Fund the three use cases with the lowest cost so that the budget covers more experiments."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A structured scoring framework compares use cases on the same criteria. The exam guide names business value, feasibility, sustainability, and strategic alignment as prioritization factors. Adding risk makes the comparison complete and the choice defensible.",
+        "A compelling presentation reflects the sponsor's persuasiveness, not necessarily the use case's value. Without common criteria, the choice is not defensible.",
+        "New techniques do not guarantee business value. This approach is technology-first and can select use cases that are hard to deliver.",
+        "Low cost alone ignores value and strategic fit. Cheap use cases can deliver little impact while higher-value use cases go unfunded."
+      ]
+    },
+    {
+      "id": "d2-11",
+      "d": 2,
+      "q": "A proposed AI use case scores high on business value. The use case scores low on feasibility because the required data is fragmented across systems and has poor quality. Other proposed use cases score high on both value and feasibility.\n\nWhat should the company do with the high-value, low-feasibility use case?",
+      "o": [
+        "Keep it on the roadmap, fix the data foundations, and deliver the feasible use cases now.",
+        "Launch it into production now, because its business value outweighs its feasibility issues.",
+        "Cancel it permanently, and remove it from all future planning cycles and roadmaps.",
+        "Train the model on synthetic data instead, and deploy it without further data work."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "High value makes the use case strategically important, but low feasibility means it is not ready. Improving data quality and integration closes the gap. Delivering the feasible use cases meanwhile builds momentum and capability.",
+        "Launching without usable data risks a failed project. The data problems would limit the model's accuracy regardless of the use case's value.",
+        "The use case has high business value, and its blocker can be fixed. Canceling it permanently discards a valuable opportunity.",
+        "Synthetic data can supplement real data, but it cannot replace an accurate view of the business. Deploying without validation adds risk instead of fixing the data problem."
+      ]
+    },
+    {
+      "id": "d2-12",
+      "d": 2,
+      "q": "A company needs an AI capability that is central to its competitive differentiation. The capability depends on the company's proprietary data and requires deep customization. The company has a strong in-house machine learning (ML) team.\n\nWhich approach is MOST appropriate?",
+      "o": [
+        "Build the capability in-house",
+        "Buy an off-the-shelf software as a service (SaaS) product",
+        "Partner with a consultancy that owns the resulting IP",
+        "Wait until a vendor releases the exact feature"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Building fits when a capability is strategic and differentiating, depends on proprietary data, needs deep customization, and internal expertise exists. All four conditions apply. The tradeoffs are higher cost, a longer timeline, and ongoing maintenance.",
+        "Off-the-shelf products suit common, non-differentiating needs. They offer limited customization, and competitors can buy the same product.",
+        "Partnering can add expertise. However, the company already has a strong team, and letting a partner own the intellectual property (IP) gives away control of a differentiating capability.",
+        "Waiting delays a strategic capability and assumes that a vendor will build it. A vendor feature would also be available to competitors."
+      ]
+    },
+    {
+      "id": "d2-13",
+      "d": 2,
+      "q": "A mid-sized company wants AI meeting summarization for all employees within one month. The need is common across industries, and mature products exist. The company has little internal AI expertise.\n\nWhich approach is MOST appropriate?",
+      "o": [
+        "Build a custom summarization model in-house",
+        "Buy a proven commercial summarization product",
+        "Partner with a research lab to develop a new model",
+        "Delay the project until internal skills are in place"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Building takes longer and requires expertise that the company lacks. Summarization is a common need, so a custom model adds little differentiation.",
+        "Buying fits when the need is common, mature products exist, speed matters, and internal expertise is limited. All four conditions apply. The company should still evaluate data handling, integration, and licensing costs.",
+        "A research partnership suits novel problems. Meeting summarization is already solved by mature products, and research would not meet the one-month timeline.",
+        "Delaying misses the one-month timeline. A commercial product removes the need for deep internal skills."
+      ]
+    },
+    {
+      "id": "d2-14",
+      "d": 2,
+      "q": "A regional hospital group wants an AI solution for clinical documentation. The implementation is complex and must meet strict healthcare regulations. The group lacks internal AI skills and needs the solution within six months.\n\nWhich approach is MOST appropriate?",
+      "o": [
+        "Build the solution in-house with the current IT team",
+        "Partner with a firm that has healthcare AI expertise",
+        "Buy a general-purpose chatbot, and configure it internally",
+        "Postpone the initiative until regulations become simpler"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "The IT team lacks AI skills and healthcare AI experience. Building in-house would risk both the timeline and regulatory compliance.",
+        "Partnering fits when internal capabilities are insufficient, specialized domain and regulatory expertise is needed, and speed matters. A partner can also transfer knowledge so that the group builds its own capability over time.",
+        "A general-purpose chatbot is not designed for clinical documentation or healthcare regulations. The group also lacks the skills to adapt it safely.",
+        "There is no indication that regulations will become simpler. Postponing delays the value without addressing the capability gap."
+      ]
+    },
+    {
+      "id": "d2-15",
+      "d": 2,
+      "q": "A company is making a build, buy, or partner decision for a new AI capability. The team has already assessed its internal AI skills.\n\nWhich other factors should the decision consider? (Select TWO.)",
+      "o": [
+        "Strategic importance and control of data and intellectual property (IP)",
+        "Budget, timeline, vendor proposals, and regulatory compliance requirements",
+        "How many of the company's direct competitors have chosen each option",
+        "The number of AI features listed in each vendor's product roadmap",
+        "Which option lets the project start fastest, regardless of total cost"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Strategic, differentiating capabilities favor building or close partnership, where the company keeps control of its data and IP. Commodity capabilities favor buying.",
+        "The exam guide lists budget, timelines, capabilities, vendor proposals, and regulatory compliance requirements as build-buy-partner factors. Each can rule an option in or out.",
+        "Competitors' choices reflect their own strategies and capabilities. They do not show which option fits this company's needs.",
+        "A long feature roadmap does not show fit with the company's requirements. Promised features may also not be delivered.",
+        "Speed matters, but ignoring total cost can lead to a poor long-term decision. The decision should weigh time to value alongside cost and risk."
+      ]
+    },
+    {
+      "id": "d2-16",
+      "d": 2,
+      "q": "A company decides to buy rather than build an AI capability. The company wants to discover, evaluate, and procure third-party AI software that runs on AWS. The company wants the purchase to appear on its existing AWS bill.\n\nWhich AWS offering will meet these requirements?",
+      "o": [
+        "AWS Marketplace",
+        "AWS Cost Explorer",
+        "Amazon SageMaker AI",
+        "AWS Pricing Calculator"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AWS Marketplace is a curated digital catalog for finding, buying, and deploying third-party software, data, and services. Purchases are billed through the customer's AWS account. The exam guide names AWS Marketplace as a tool for build-buy-partner decisions.",
+        "AWS Cost Explorer analyzes actual AWS spending and usage. It does not list or sell third-party software.",
+        "Amazon SageMaker AI is a service for building, training, and deploying machine learning models. It supports the build option, not procurement of third-party software.",
+        "AWS Pricing Calculator estimates the cost of AWS services before deployment. It does not provide a catalog of third-party products."
+      ]
+    },
+    {
+      "id": "d2-17",
+      "d": 2,
+      "q": "A finance team needs to estimate the monthly AWS cost of a proposed AI solution. The solution has not been deployed yet. The team wants to compare low, expected, and high usage scenarios.\n\nWhich AWS tool should the team use?",
+      "o": [
+        "AWS Cost Explorer",
+        "AWS Pricing Calculator",
+        "AWS Marketplace",
+        "Amazon Bedrock Guardrails"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "AWS Cost Explorer analyzes historical and current spending for resources that already run. The solution has not been deployed, so there is no usage to analyze.",
+        "AWS Pricing Calculator estimates the cost of planned AWS services before deployment. The team can model different usage levels, which supports scenario planning in a business case.",
+        "AWS Marketplace is a catalog for buying third-party software. It does not estimate the cost of a planned architecture.",
+        "Amazon Bedrock Guardrails applies safety controls to generative AI applications. It is not a cost estimation tool."
+      ]
+    },
+    {
+      "id": "d2-18",
+      "d": 2,
+      "q": "A company launched a generative AI (GenAI) application three months ago. Leadership wants to see actual spending trends by service and identify where AI costs are growing fastest.\n\nWhich AWS tool is MOST appropriate?",
+      "o": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Marketplace",
+        "AWS Cloud Adoption Framework (AWS CAF)"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "AWS Pricing Calculator estimates costs before deployment. Leadership wants to analyze actual spending that has already occurred.",
+        "AWS Cost Explorer visualizes actual AWS spending and usage over time, with filters by service and forecasting. It shows where costs are growing.",
+        "AWS Marketplace is for discovering and buying third-party software. It does not analyze spending trends.",
+        "AWS CAF is a framework for planning organizational transformation. It is not a cost analysis tool."
+      ]
+    },
+    {
+      "id": "d2-19",
+      "d": 2,
+      "q": "A startup is launching a new generative AI (GenAI) feature. The startup cannot predict demand. Usage might stay low or might spike unexpectedly. The startup wants to avoid upfront commitments.\n\nWhich pricing model is MOST suitable at launch?",
+      "o": [
+        "Consumption-based pricing, such as paying per token or request",
+        "A multi-year commitment for dedicated, reserved model capacity",
+        "Seat-based licensing for every potential customer",
+        "Purchased servers that host the model in the startup's own data center"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Consumption-based pricing charges only for actual usage and requires no upfront commitment. It suits uncertain or variable demand. The startup should still set budgets and monitor spending, because costs rise quickly if usage spikes.",
+        "A multi-year commitment suits steady, predictable workloads. The startup cannot predict demand and wants to avoid upfront commitments.",
+        "Seat-based licensing charges per user, whether or not the user is active. It does not fit an unpredictable customer base.",
+        "Buying servers requires a large upfront investment and fixed capacity. Capacity could be wasted if demand stays low, or fall short if demand spikes."
+      ]
+    },
+    {
+      "id": "d2-20",
+      "d": 2,
+      "q": "A company's generative AI (GenAI) workload now has steady, high, and predictable volume. The application needs guaranteed throughput during business hours.\n\nWhich pricing approach is MOST likely to be cost-effective and reliable?",
+      "o": [
+        "Continue with on-demand, pay-per-request pricing",
+        "Committed capacity, such as provisioned throughput",
+        "Seat-based licensing for each application user",
+        "A free tier with request throttling during peak hours"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "On-demand pricing is flexible, but it does not guarantee throughput. At steady high volume, it can also cost more than committed capacity.",
+        "Committing to dedicated capacity, such as Amazon Bedrock Provisioned Throughput or instance-based hosting, can lower unit cost at steady volume. Dedicated capacity also provides the guaranteed throughput that the application needs.",
+        "Seat-based licensing charges per user. It does not provide guaranteed throughput for an application workload.",
+        "Free tiers are designed for evaluation. Throttling during peak hours conflicts with the need for guaranteed throughput."
+      ]
+    },
+    {
+      "id": "d2-21",
+      "d": 2,
+      "q": "A company plans to give 3,000 knowledge workers an AI assistant. The vendor charges a fixed monthly fee for each user. The company wants to understand the main risk to return on investment (ROI) under this model.\n\nWhich statement BEST describes the pricing model and its key consideration?",
+      "o": [
+        "Consumption-based pricing, so cost depends only on the tokens that users consume",
+        "Seat-based pricing, so ROI depends on how many licensed users actually adopt it",
+        "Instance-based pricing, so cost depends on the compute hours that the vendor runs",
+        "Outcome-based pricing, so the vendor is paid only when productivity gains occur"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Consumption-based pricing charges for usage, such as tokens. The vendor charges a fixed fee per user, not per token.",
+        "A fixed fee per user is seat-based pricing. Cost is predictable, but licenses that employees do not use return nothing. Tracking adoption and right-sizing licenses protects ROI. Amazon Quick is an example of a seat-based AI service.",
+        "Instance-based pricing charges for compute capacity over time. The company pays a fixed amount per user, regardless of compute.",
+        "Outcome-based pricing ties payment to results. The scenario describes a fixed monthly fee, not a payment that depends on outcomes."
+      ]
+    },
+    {
+      "id": "d2-22",
+      "d": 2,
+      "q": "A company wants to summarize 2 million archived documents with a generative AI (GenAI) model. The company needs the results within a week. No user is waiting for any individual summary.\n\nWhich approach is MOST cost-effective?",
+      "o": [
+        "Batch inference that processes the documents asynchronously at a lower price",
+        "Real-time, on-demand requests to the largest model that the company can access",
+        "Provisioned throughput with a six-month commitment for this one-time project",
+        "Manual summarization by contractors, with AI used only for spot checks"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Batch inference processes large volumes asynchronously and is typically priced lower than real-time inference. On Amazon Bedrock, batch inference costs about half of on-demand pricing for supported models. The job is not time-sensitive, so batch is the cost-effective choice.",
+        "Real-time requests are priced for low-latency use, and the largest model raises cost without a stated quality need. No user is waiting, so real-time processing adds cost with no benefit.",
+        "A six-month commitment suits steady, ongoing workloads. This is a one-time job, so the company would pay for capacity it no longer needs.",
+        "Manual summarization of 2 million documents would be far slower and more expensive than batch inference."
+      ]
+    },
+    {
+      "id": "d2-23",
+      "d": 2,
+      "q": "A retailer and its competitors can all access the same foundation models through cloud services. The retailer wants its AI investments to create an advantage that competitors cannot easily copy.\n\nWhich source is MOST likely to create a sustainable competitive advantage?",
+      "o": [
+        "Proprietary data built into the retailer's unique workflows and core processes",
+        "Early access to the most popular foundation model through a cloud provider",
+        "Use of the foundation model that has the largest number of parameters",
+        "Frequent press releases that describe the retailer's AI initiatives"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Competitors can access the same models, so the model alone is not a lasting advantage. Proprietary data, unique workflows, and deep integration into core processes are hard to replicate. Therefore, they create a more sustainable advantage.",
+        "Early access is temporary. Competitors can gain access to the same model shortly after.",
+        "Model size is available to any company that pays for it. It also does not guarantee better results for a specific business.",
+        "Press releases shape perception but create no capability. Competitors can issue the same announcements."
+      ]
+    },
+    {
+      "id": "d2-24",
+      "d": 2,
+      "q": "An insurer uses AI to analyze real-time driving data from customers who opt in. The insurer launches a new usage-based policy that prices premiums by driving behavior. The policy creates a revenue stream that did not exist before.\n\nWhich type of AI value does this initiative represent?",
+      "o": [
+        "Business model transformation",
+        "Incremental process efficiency",
+        "Cost avoidance through automation",
+        "IT infrastructure optimization"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Business model transformation uses AI to create new products, services, or ways to earn revenue. A usage-based policy priced from real-time data is a new offering and a new revenue stream.",
+        "Process efficiency means doing existing work faster or cheaper. The initiative creates a new product, not a faster version of an existing process.",
+        "Cost avoidance reduces spending. The initiative's main result is new revenue, not lower costs.",
+        "Infrastructure optimization improves how IT systems run. The initiative changes what the insurer sells."
+      ]
+    },
+    {
+      "id": "d2-25",
+      "d": 2,
+      "q": "A 3-month generative AI (GenAI) pilot for drafting sales proposals reduced drafting time by 40%. User satisfaction is high, and costs are within budget. Governance and security reviews are complete.\n\nWhat should the company do NEXT?",
+      "o": [
+        "Scale in phases, and keep measuring the results against the baseline.",
+        "Roll out to every department at once, and stop tracking the results.",
+        "Pause for a year until newer models become available on the market.",
+        "Extend the pilot for another year with the same users and scope."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The pilot shows value, adoption, cost control, and governance readiness, which supports scaling. A phased rollout limits risk. Continued measurement against the baseline confirms that the value holds at scale.",
+        "The evidence supports scaling, but a simultaneous rollout concentrates risk. Stopping measurement removes the ability to confirm value or detect problems.",
+        "Newer models do not change the pilot's evidence. Waiting a year delays proven value with no clear benefit.",
+        "The pilot already answered its questions. Extending it with the same scope delays value without reducing any remaining uncertainty."
+      ]
+    },
+    {
+      "id": "d2-26",
+      "d": 2,
+      "q": "A generative AI (GenAI) pilot targeted a 30% reduction in processing time. The pilot achieved a 2% reduction. Users report low trust in the outputs. Projected costs exceed benefits even under optimistic assumptions.\n\nWhat should the company do?",
+      "o": [
+        "Scale the solution to more users to spread fixed costs and improve return on investment (ROI).",
+        "Terminate or rethink the initiative, and redirect funds to higher-value use cases.",
+        "Continue the pilot indefinitely without changes to collect more data.",
+        "Report only the positive user feedback to justify continued funding."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Scaling a solution that misses its target multiplies the loss. Low trust and weak results would not improve with more users.",
+        "Pilots exist to reduce uncertainty. The value hypothesis failed and the economics do not work, so stopping or fundamentally rethinking the initiative is the disciplined decision. Sunk costs should not drive further investment.",
+        "The pilot has already produced clear evidence. Continuing without changes spends more budget without a path to the target.",
+        "Selective reporting hides the evidence that leaders need to decide. It undermines trust in the AI program."
+      ]
+    },
+    {
+      "id": "d2-27",
+      "d": 2,
+      "q": "A pilot delivered strong productivity gains. A legal review then found an unresolved data privacy issue in how customer data flows through the solution. Design changes can fix the issue.\n\nWhat should the company do?",
+      "o": [
+        "Scale now, and address the privacy issue after customers raise complaints.",
+        "Pause scaling, fix the privacy issue, and then reassess the rollout.",
+        "Terminate the initiative, and stop all AI projects across the company.",
+        "Scale to internal users only, and leave the data flow unchanged."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Scaling with a known privacy issue multiplies the exposure. Waiting for complaints means that customer data is already mishandled.",
+        "A pause fits when value is proven but a specific, fixable risk blocks scaling. Fixing the data flow first protects customers and the company. The company can then resume with confidence.",
+        "The issue is fixable, and the pilot proved value. Terminating the initiative, and every other AI project, is an overreaction.",
+        "The privacy issue concerns customer data, which would still flow through the unchanged solution. Limiting the rollout to internal users does not fix it."
+      ]
+    },
+    {
+      "id": "d2-28",
+      "d": 2,
+      "q": "An AI team presents a business case to the CFO. The CFO has rejected earlier AI proposals because their benefits could not be verified.\n\nWhich element will MOST improve the credibility of the business case?",
+      "o": [
+        "Quantified benefits tied to baseline metrics, with full costs, assumptions, and risks",
+        "A product demonstration video that shows the solution working in a test environment",
+        "Industry reports on AI adoption rates and estimates of the market's projected growth",
+        "Testimonials from other companies that adopted solutions from the same AI vendor"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A credible business case states the problem, the full costs, the measurable benefits against a baseline, the key assumptions, the risks, and how success will be measured. These elements let the CFO verify the claims.",
+        "A demonstration shows that the solution works technically. It does not quantify business value or costs.",
+        "Industry reports describe the market in general. They do not show what this project will deliver for this company.",
+        "Other companies' results depend on their own data and processes. Testimonials do not verify the benefits for this company."
+      ]
+    },
+    {
+      "id": "d2-29",
+      "d": 2,
+      "q": "A company wants to identify high-impact generative AI (GenAI) use cases across its business functions for its first investments.\n\nWhich use cases are typical high-value areas for GenAI? (Select TWO.)",
+      "o": [
+        "Agent assist and conversation summaries in customer operations",
+        "Code generation and test creation for software development teams",
+        "Fully automated approval of all payments with no human review",
+        "Replacing the general ledger with a large language model (LLM)",
+        "Removing legal review from all contracts that GenAI drafts"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Customer operations is one of the example areas in the exam guide. Agent assist and summaries reduce handle time and improve consistency.",
+        "Software development is another example area in the exam guide. Code assistants speed up coding, documentation, and testing.",
+        "Removing human review from all payments removes a key financial control. High-stakes decisions need human oversight.",
+        "A general ledger needs exact, deterministic records. An LLM produces probabilistic output and is not a system of record.",
+        "Contracts carry legal risk. GenAI can draft contracts, but removing legal review for all of them creates unacceptable risk."
+      ]
+    },
+    {
+      "id": "d2-30",
+      "d": 2,
+      "q": "A company expects foundation model (FM) prices and capabilities to keep changing. The company wants the option to switch FMs later without rebuilding its application.\n\nWhich approach BEST reduces this risk?",
+      "o": [
+        "Sign a long exclusive contract with one model provider for better pricing",
+        "Use a managed service that offers FMs from many providers through one API",
+        "Train a proprietary FM from scratch so that no vendor is involved",
+        "Delay AI adoption until FM prices and capabilities stabilize"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "An exclusive contract increases lock-in. It makes switching harder if better or cheaper FMs appear.",
+        "A service that offers FMs from multiple providers through one API, such as Amazon Bedrock, makes it easier to evaluate and switch FMs as needs change. Regular evaluation against business criteria keeps the choice current.",
+        "Training an FM from scratch is the most expensive and slowest option. It also leaves the company unable to benefit from improvements in commercial FMs.",
+        "The market may keep changing for years. Delaying adoption gives up value without reducing lock-in risk."
+      ]
+    },
+    {
+      "id": "d2-31",
+      "d": 2,
+      "q": "A proposed AI use case shows a 300% return on investment (ROI). The calculation assumes that 100% of employees will adopt the tool in the first month. Similar tools in the company reached 40% adoption after six months.\n\nWhat should the strategist do before presenting the business case?",
+      "o": [
+        "Present the 300% figure as-is, because it reflects the tool's full potential.",
+        "Run a sensitivity analysis with realistic adoption rates, and state the assumptions.",
+        "Remove adoption from the calculation, because adoption is hard to predict.",
+        "Double the investment estimate so that it offsets the risk from the adoption assumption."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "The assumption conflicts with the company's own adoption history. Presenting an unrealistic figure damages credibility when results fall short.",
+        "Value depends on adoption. A sensitivity analysis shows ROI under conservative, expected, and optimistic adoption. Stating the assumptions lets decision-makers judge the risk.",
+        "Benefits come only from employees who use the tool. Removing adoption would make the estimate less accurate, not more.",
+        "Inflating costs arbitrarily does not model the adoption risk. It replaces one unrealistic assumption with another."
+      ]
+    },
+    {
+      "id": "d2-32",
+      "d": 2,
+      "q": "A company's IT department drafted an AI strategy on its own. The strategy lists AI tools to adopt but does not reference the company's strategic objectives.\n\nHow should the company revise the AI strategy?",
+      "o": [
+        "Tie each AI initiative to a strategic objective, and rank each by its business outcome.",
+        "Keep the strategy with IT, and communicate the tool list to the business units.",
+        "Expand the tool list so that every department receives at least one AI tool.",
+        "Benchmark the tool list against the tools that competitors have adopted."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI is a means to business outcomes. Each initiative should trace to a strategic objective, such as growth, efficiency, or customer experience, and be prioritized by the value it creates.",
+        "An IT-only strategy lacks business ownership and alignment. Communicating a tool list does not connect AI to business outcomes.",
+        "Spreading tools across departments is a technology-first approach. It does not ensure that any initiative creates business value.",
+        "Competitors' tools reflect their own strategies. Benchmarking tools does not align the strategy with this company's objectives."
+      ]
+    },
+    {
+      "id": "d2-33",
+      "d": 2,
+      "q": "A company's generative AI (GenAI) costs are growing faster than the value that the application delivers. The company wants to cut costs without reducing quality below its target.\n\nWhich actions will MOST effectively reduce costs? (Select TWO.)",
+      "o": [
+        "Use the smallest model that meets the quality target, and route simple requests to it",
+        "Reduce tokens with concise prompts, targeted retrieval, and caching of repeated content",
+        "Route every request to the largest available model to reduce the number of retries",
+        "Turn off cost and usage monitoring to save on the fees for monitoring tools",
+        "Send each request to two different models, and keep the better of the two answers"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Right-sizing the model is a key cost lever. Smaller models cost less per token. Routing simple requests to a smaller model keeps quality where it matters.",
+        "Token volume drives GenAI cost. Shorter prompts, retrieving only relevant context, and caching repeated content all reduce tokens.",
+        "The largest model costs the most per request. The quality target does not require it for every request.",
+        "Monitoring shows where costs come from. Without it, the company cannot find or verify savings.",
+        "Sending each request to two models roughly doubles inference cost. It works against the goal."
+      ]
+    },
+    {
+      "id": "d2-34",
+      "d": 2,
+      "q": "Two AI proposals have similar projected return on investment (ROI) and similar risk. Proposal 1 automates an internal back-office task. Proposal 2 supports the company's stated strategic priority of improving customer retention.\n\nWhich proposal should the company prioritize?",
+      "o": [
+        "Proposal 1, because internal projects are always easier to deliver",
+        "Proposal 2, because it aligns with the company's strategic priority",
+        "Neither proposal, because similar ROI means there is no clear winner",
+        "Proposal 1, because back-office savings are easier to report to the board"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Internal projects are not always easier. The scenario states that both proposals have similar risk, so ease of delivery does not separate them.",
+        "When value and risk are similar, strategic alignment decides. Proposal 2 directly supports a stated strategic priority, which makes it the stronger choice.",
+        "Similar ROI does not mean that the proposals are equal. Strategic alignment is a separate prioritization factor.",
+        "Ease of reporting does not create value. The company should prioritize the proposal that advances its strategy."
+      ]
+    },
+    {
+      "id": "d2-35",
+      "d": 2,
+      "q": "An executive wants to approve an AI project because the proof of concept (POC) worked technically. No one has estimated full costs, adoption, or data readiness for production.\n\nWhy is the technical result alone insufficient for approval?",
+      "o": [
+        "A technically successful POC guarantees a positive return on investment (ROI).",
+        "A solution can work technically yet still fail on cost, adoption, risk, or data readiness.",
+        "A POC cannot show whether a solution is technically feasible at any scale.",
+        "Only the model's accuracy score matters, and the POC did not report an accuracy score."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Technical success does not guarantee ROI. Costs, adoption, and risk can still make a working solution a poor investment.",
+        "Technical feasibility is necessary but not sufficient. The business case must also show value that exceeds total cost, acceptable risk, organizational readiness, and fit with strategy.",
+        "A POC does show technical feasibility, which is its purpose. The gap is everything that production requires beyond feasibility.",
+        "Accuracy is one factor among many. Business approval also depends on value, cost, adoption, and risk."
+      ]
+    },
+    {
+      "id": "d2-36",
+      "d": 2,
+      "q": "A generative AI (GenAI) coding assistant saves developers an average of 5 hours each week. The finance team asks how the time savings translate into business value.\n\nWhich response BEST answers the finance team?",
+      "o": [
+        "Multiply the hours saved by salary, and report the result as cash savings.",
+        "Show how the freed time is redeployed, and measure those outcomes and quality.",
+        "Report the number of lines of code that the assistant generates each week.",
+        "Explain that productivity tools create value that cannot be measured."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Hours saved become cash savings only if costs actually fall, for example through reduced contractor spending. Otherwise, the salary cost stays the same, and the value depends on how the time is used.",
+        "Time saved is a productivity metric. Business value comes from what the capacity produces, such as faster feature delivery or a smaller backlog. Tracking quality ensures that speed does not add defects.",
+        "Lines of code measure output volume, not value. More code can even mean more maintenance.",
+        "Productivity value can be measured through outcomes such as delivery speed and quality. Claiming that it cannot be measured weakens the business case."
+      ]
+    },
+    {
+      "id": "d2-37",
+      "d": 2,
+      "q": "A company plans to move its customer service AI assistant from one AI platform to another to reduce costs. Customers use the assistant around the clock.\n\nWhich considerations are MOST important before the move? (Select TWO.)",
+      "o": [
+        "A transition plan, such as a parallel run with a rollback option, to protect continuity",
+        "Re-evaluation of quality, latency, cost, data, and integrations on the new platform",
+        "A single weekend cutover without parallel testing, so that the savings start sooner",
+        "A platform choice based only on the list price per token that each vendor publishes",
+        "No communication to stakeholders, because the change affects only the technology"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Business continuity is a key consideration when moving a process between AI platforms. A parallel run with a rollback option keeps service available if the new platform underperforms.",
+        "The exam guide names performance impact, data readiness, and cost implications as migration considerations. Re-evaluating on representative cases confirms that the new platform meets the baseline.",
+        "A cutover without testing risks an outage for a service that customers use around the clock. Faster savings do not justify that risk.",
+        "List price is only one part of total cost. Quality, latency, and integration effort can outweigh a lower token price.",
+        "Service teams and customers can notice changes in behavior. Stakeholders need to know the timeline and the fallback plan."
+      ]
+    },
+    {
+      "id": "d2-38",
+      "d": 2,
+      "q": "In one business line, most competitors already use AI extensively in customer service, and the company has not started. In another business line, AI adoption across the industry is nascent and unproven.\n\nHow should the company set its AI investment level for each business line?",
+      "o": [
+        "Invest the same amount in both business lines, regardless of each market's maturity",
+        "Invest decisively where AI is table stakes, and run staged experiments elsewhere",
+        "Invest only in the nascent line to become the first mover in that market",
+        "Wait for competitors to publish results in both lines before investing"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "The two markets have very different maturity and competitive dynamics. Identical investment ignores the gap in one line and the uncertainty in the other.",
+        "The right investment level depends on industry maturity and competitive dynamics. Where AI is table stakes, falling further behind is a competitive risk. Where AI is nascent, staged experiments limit risk while the company learns.",
+        "Ignoring the mature line leaves the company behind competitors that already use AI. First-mover benefits in the nascent line are also uncertain.",
+        "Waiting widens the gap in the mature line. In the nascent line, the company learns nothing while it waits."
+      ]
+    },
+    {
+      "id": "d2-39",
+      "d": 2,
+      "q": "A company runs custom machine learning (ML) models on Amazon SageMaker AI. Usage has been steady and predictable for a year and is expected to continue.\n\nWhich AWS cost optimization option is MOST appropriate?",
+      "o": [
+        "Savings Plans that commit to steady usage for a 1-year or 3-year term",
+        "AWS Marketplace listings that offer third-party machine learning models",
+        "A switch to seat-based licensing for each data scientist on the ML team",
+        "AWS Pricing Calculator estimates of the current monthly model usage"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Savings Plans lower prices in exchange for a commitment to a consistent amount of usage over 1 or 3 years. Savings Plans are available for SageMaker AI and suit steady, predictable workloads.",
+        "AWS Marketplace is for procuring third-party software. It does not reduce the cost of the company's existing SageMaker AI usage.",
+        "SageMaker AI is priced by instance usage, not by user. Seat-based licensing is not an option for this workload.",
+        "AWS Pricing Calculator estimates costs. It does not lower them."
+      ]
+    },
+    {
+      "id": "d2-40",
+      "d": 2,
+      "q": "A vendor pitches a $2 million enterprise-wide AI deployment to automate claims processing. The company has no baseline metrics for the current process and no defined success key performance indicators (KPIs). The claims data sits in three unconnected systems.\n\nWhat is the BEST assessment of the proposal?",
+      "o": [
+        "Approve it, because the vendor has a strong reputation in claims processing.",
+        "Treat it as premature, and first set KPIs, baselines, and data readiness.",
+        "Reject AI for claims processing permanently, because the data is not ready.",
+        "Approve it, and ask the vendor to define the success KPIs after launch."
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Vendor reputation does not fix missing baselines, undefined success measures, or fragmented data. These gaps put the investment at risk regardless of the vendor.",
+        "Critical success factors are missing. The company should define the problem and KPIs, capture baselines, and fix data readiness, then validate value with a scoped pilot before committing $2 million.",
+        "The data problems can be fixed. A permanent rejection discards a potentially valuable use case.",
+        "KPIs defined after launch cannot be compared with a baseline. The company would be unable to prove value."
+      ]
+    },
+    {
+      "id": "d2-41",
+      "d": 2,
+      "q": "A team pilots generative AI (GenAI) to draft replies for the accounts payable query inbox. The team wants a metric that shows the pilot's impact on that process.\n\nWhich metric BEST demonstrates the pilot's impact?",
+      "o": [
+        "Company-wide employee satisfaction measured in the annual survey",
+        "Time to resolve payable queries and reply accuracy, against a baseline",
+        "The company's total IT spending for the current fiscal year, by department",
+        "The number of AI tools that the company has licensed across departments"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Company-wide satisfaction is influenced by many factors outside the pilot. It cannot isolate the pilot's effect on the accounts payable process.",
+        "Key performance indicators (KPIs) should measure the specific process that the AI changes, against a baseline captured before the pilot. Resolution time shows efficiency, and accuracy shows quality.",
+        "Total IT spending reflects many projects. It does not show how the pilot changed the accounts payable process.",
+        "The number of licensed tools measures purchasing, not the pilot's effect on the process."
+      ]
+    },
+    {
+      "id": "d2-42",
+      "d": 2,
+      "q": "Sales representatives spend about 30% of their week researching accounts before calls. Sales leaders want reps to spend more of their time selling. The company has approved a generative AI (GenAI) budget for sales.\n\nWhich use case maps MOST directly to this goal?",
+      "o": [
+        "Account research summaries that GenAI prepares before each sales call",
+        "A GenAI tool that rewrites the company's public website every week",
+        "Automated sentiment analysis of the finance team's internal memos",
+        "An image generator that creates new product photos for the catalog"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Mapping an AI capability to a specific outcome is the core of use-case selection. Summaries prepared before each call cut research time, which frees reps to sell.",
+        "Rewriting the website does not reduce the time that reps spend on account research.",
+        "Finance memos are unrelated to sales call preparation.",
+        "New product photos may help marketing, but they do not reduce the reps' research time."
+      ]
+    },
+    {
+      "id": "d2-43",
+      "d": 2,
+      "q": "A pharmaceutical R&D team must review thousands of new research papers each month. Scientists miss relevant findings because they cannot read everything. The company wants to speed up research without lowering rigor.\n\nWhich AI use case is MOST appropriate?",
+      "o": [
+        "An AI assistant that searches and summarizes papers, with citations",
+        "An AI system that approves new drug candidates without scientist review",
+        "A chatbot that answers customer questions about the company's products",
+        "A forecasting model that predicts the company's quarterly stock price"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Research and development is one of the example use-case areas in the exam guide. Search and summarization with citations helps scientists find relevant findings faster, and the citations let them verify the sources.",
+        "Removing scientist review from drug decisions would lower rigor and create serious risk.",
+        "A customer chatbot serves a different function and does not help the R&D team review research.",
+        "Stock price forecasting is unrelated to reviewing research papers."
+      ]
+    },
+    {
+      "id": "d2-44",
+      "d": 2,
+      "q": "A bank has a large legacy codebase that few current developers understand. Modernization projects are slow because developers spend weeks reading old code.\n\nWhich AI use case BEST addresses this problem?",
+      "o": [
+        "A code assistant that explains legacy code and helps translate it",
+        "A marketing tool that generates social media posts about the bank",
+        "A model that predicts which customers will open new accounts",
+        "A chatbot that lets customers check their account balances"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Software development is one of the example use-case areas in the exam guide. Code assistants can explain unfamiliar code, generate documentation, and help translate code to modern languages, which speeds up modernization.",
+        "Social media content does not help developers understand legacy code.",
+        "Account-opening predictions address marketing, not the modernization bottleneck.",
+        "A balance chatbot serves customers. It does not help developers read old code."
+      ]
+    },
+    {
+      "id": "d2-45",
+      "d": 2,
+      "q": "Contact center agents spend four minutes after each call writing notes and filling in case fields. Leaders want to cut this after-call work without losing note quality.\n\nWhich AI use case is MOST appropriate?",
+      "o": [
+        "Automatic call summaries that agents review and edit before saving",
+        "A tool that ends calls automatically after a fixed number of minutes",
+        "A model that predicts which agents are likely to leave the company",
+        "An AI system that replaces every agent with an automated phone menu"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Customer operations is one of the example use-case areas in the exam guide. Automatic summaries remove most of the writing, and agent review keeps note quality high.",
+        "Ending calls early reduces service quality and does not address after-call work.",
+        "Attrition prediction may be useful for HR, but it does not reduce the time spent on notes.",
+        "Replacing agents with a phone menu changes the service entirely and does not address the stated goal."
+      ]
+    },
+    {
+      "id": "d2-46",
+      "d": 2,
+      "q": "An online retailer wants to increase conversion rates on its website. Analysis shows that most visitors see the same generic product recommendations.\n\nWhich AI capability maps MOST directly to this outcome?",
+      "o": [
+        "Personalized recommendations based on each visitor's behavior",
+        "Speech recognition for calls to the customer service center",
+        "Document extraction for supplier invoices in accounts payable",
+        "Computer vision that counts people who enter physical stores"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Personalization shows each visitor products that match their interests, which directly targets conversion on the website.",
+        "Speech recognition helps call centers. It does not change what website visitors see.",
+        "Invoice extraction improves back-office efficiency, not website conversion.",
+        "Counting visitors in physical stores does not change the online experience."
+      ]
+    },
+    {
+      "id": "d2-47",
+      "d": 2,
+      "q": "A company wants a generative AI (GenAI) writing tool for its employees. Regulations require that the company's data stay within its home country. The leading software as a service (SaaS) vendor processes data only in another country.\n\nWhich option should the company pursue?",
+      "o": [
+        "A solution that processes data in-country, bought or built on in-region services",
+        "The leading SaaS vendor, because its product has the most features",
+        "The leading SaaS vendor, with a policy that asks employees to avoid sensitive data",
+        "No GenAI tool at all, because regulations prevent any use of GenAI"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Regulatory compliance requirements are a key build-buy-partner factor. The company should buy from a vendor that processes data in-country, or build on services in its home region.",
+        "Features do not outweigh a regulatory requirement. Using the vendor would violate the data residency rule.",
+        "Employees would still send company data abroad, so a policy does not meet the requirement.",
+        "Regulations restrict where data is processed, not whether GenAI can be used."
+      ]
+    },
+    {
+      "id": "d2-48",
+      "d": 2,
+      "q": "A company receives three vendor proposals for an AI claims solution. One vendor gave the most impressive demonstration. The company must choose a vendor for a five-year contract.\n\nWhich evaluation approach is MOST appropriate?",
+      "o": [
+        "Compare total cost, fit to requirements, data terms, and exit options",
+        "Select the vendor with the most impressive product demonstration",
+        "Select the vendor that offers the lowest price in the first year",
+        "Select the vendor whose sales team responded to questions fastest"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Vendor proposals should be compared on total cost of ownership, fit to requirements, data handling terms, and the ability to exit or switch. These factors matter over a five-year contract.",
+        "A demonstration shows the best case. It does not show fit, total cost, or contract terms.",
+        "First-year price can hide higher costs later in the contract.",
+        "Sales responsiveness is not evidence of product fit or long-term value."
+      ]
+    },
+    {
+      "id": "d2-49",
+      "d": 2,
+      "q": "A small company has a limited budget and needs AI-based invoice processing within two months. Several mature products already solve this problem. The capability does not differentiate the company from its competitors.\n\nWhich approach is MOST appropriate?",
+      "o": [
+        "Buy a mature invoice processing product",
+        "Build a custom invoice processing model",
+        "Partner with a lab to research new methods",
+        "Wait for the budget to double next year"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A limited budget, a short timeline, mature products, and no differentiation all favor buying.",
+        "Building takes longer and costs more, and it adds no differentiation for a common capability.",
+        "Research partnerships suit novel problems. Mature products already solve this one.",
+        "Waiting misses the two-month timeline without a clear benefit."
+      ]
+    },
+    {
+      "id": "d2-50",
+      "d": 2,
+      "q": "A company partners with a consultancy to deliver its first AI solution. Leaders want the company to run and improve the solution on its own within a year.\n\nWhich contract term is MOST important to include?",
+      "o": [
+        "Knowledge transfer and training for the company's internal team",
+        "Exclusive ownership of all code and models by the consultancy",
+        "A clause that requires the consultancy to run the solution forever",
+        "A ban on the company's employees attending project meetings"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Partnering can build internal capability when the contract includes knowledge transfer. Training and shared work prepare the internal team to run and improve the solution.",
+        "If the consultancy owns everything, the company cannot run or change the solution independently.",
+        "Permanent dependence on the consultancy conflicts with the goal of self-sufficiency.",
+        "Excluding employees prevents the learning that self-sufficiency requires."
+      ]
+    },
+    {
+      "id": "d2-51",
+      "d": 2,
+      "q": "A proposed AI use case scores high on value and feasibility. However, it depends on a one-time manual data cleanup that no team can repeat. The model will need fresh data every quarter.\n\nWhich prioritization factor is MOST at risk?",
+      "o": [
+        "Sustainability",
+        "Strategic alignment",
+        "Business value",
+        "Technical novelty"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Sustainability asks whether the organization can maintain the solution over time. A model that needs fresh data every quarter cannot rely on a one-time cleanup that no team can repeat.",
+        "The scenario does not question whether the use case fits the strategy.",
+        "The use case already scores high on value.",
+        "Novelty is not a prioritization factor in the exam guide, and the problem is maintenance, not novelty."
+      ]
+    },
+    {
+      "id": "d2-52",
+      "d": 2,
+      "q": "A pilot meets its quality and adoption targets. At full scale, however, projected inference costs would exceed the approved budget by 60%. The team has identified cost optimizations that it has not yet tested.\n\nWhat is the MOST appropriate decision?",
+      "o": [
+        "Pause scaling, test the cost optimizations, and then reassess the case",
+        "Scale now, and ask finance to approve the higher costs after launch",
+        "Terminate the initiative, because the costs exceed the budget today",
+        "Scale to all users, but switch the assistant off on alternate days"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The value is proven, but the economics do not work yet. A pause lets the team test optimizations such as smaller models or fewer tokens, and then decide with real cost data.",
+        "Scaling past an approved budget without a plan creates a financial problem and undermines trust.",
+        "The team has untested options that could close the gap. Terminating now may discard a valuable initiative.",
+        "Switching the assistant off on alternate days would damage adoption and user trust."
+      ]
+    },
+    {
+      "id": "d2-53",
+      "d": 2,
+      "q": "A company's AI portfolio contains only long, complex transformation projects. None will show results for two years. The board wants visible progress while the larger projects continue.\n\nHow should the company adjust the portfolio?",
+      "o": [
+        "Add a few quick wins with measurable value alongside the strategic projects",
+        "Cancel all of the strategic projects, and fund only quick wins from now on",
+        "Keep the portfolio unchanged, and ask the board to wait two years",
+        "Split the strategic projects into many small pilots with no goals"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A balanced portfolio combines quick wins that show value early with strategic bets that transform the business. Quick wins build credibility and support for the longer projects.",
+        "Quick wins alone rarely create a lasting advantage. Canceling the strategic projects gives up their long-term value.",
+        "Two years without visible results risks losing sponsorship and funding.",
+        "Pilots without goals cannot show progress or support decisions."
+      ]
+    },
+    {
+      "id": "d2-54",
+      "d": 2,
+      "q": "A company planned an AI project to optimize its retail store network. The company has since decided to exit physical retail within 18 months. The project is halfway complete.\n\nWhat is the MOST appropriate decision?",
+      "o": [
+        "Terminate the project, and redirect resources to strategic priorities",
+        "Complete the project, because half of the budget is already spent",
+        "Scale the project to more stores to improve its return on investment",
+        "Pause the project until the company reverses its retail decision"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Strategic alignment is a key prioritization factor. The project no longer supports the company's direction, so stopping it and redirecting resources is the disciplined choice.",
+        "Money already spent is a sunk cost. Completing a project that no longer fits the strategy wastes more resources.",
+        "Expanding a store project makes little sense when the company is exiting physical retail.",
+        "There is no indication that the decision will be reversed. Pausing ties up resources indefinitely."
+      ]
+    },
+    {
+      "id": "d2-55",
+      "d": 2,
+      "q": "A proposed use case is easy to build and low risk. However, it would save only a few hours each year for a small team, and it supports no strategic objective.\n\nHow should the company prioritize this use case?",
+      "o": [
+        "Deprioritize it in favor of higher-value use cases",
+        "Fund it first, because it is the easiest one to build",
+        "Fund it first, because low-risk projects always win",
+        "Scale it across the company before it is tested"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Feasibility alone does not justify investment. A use case with little value and no strategic fit should give way to use cases that create more impact.",
+        "Ease of delivery matters only when the use case is also valuable.",
+        "Low risk is one factor. It does not make a low-value use case worth funding first.",
+        "Scaling an untested, low-value use case wastes resources."
+      ]
+    },
+    {
+      "id": "d2-56",
+      "d": 2,
+      "q": "An executive asks the AI team to use AI to improve company culture. No one has defined what better culture means or how it would be measured.\n\nWhat should the AI team do FIRST?",
+      "o": [
+        "Work with the executive to define the specific problem and measures",
+        "Deploy a chatbot that answers employee questions about culture",
+        "Train a model on all internal email to measure employee mood",
+        "Buy a generative AI tool, and let employees find uses for it"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI is not the right starting point when the problem is undefined. A specific problem and measurable outcomes come first, and they may show that AI is not the right solution.",
+        "A chatbot is a solution looking for a problem. Without a definition, its impact cannot be measured.",
+        "Analyzing all internal email raises serious privacy concerns and still lacks a defined goal.",
+        "Buying a tool first is a technology-first approach. It does not define or solve a problem."
+      ]
+    },
+    {
+      "id": "d2-57",
+      "d": 2,
+      "q": "A company wants AI to predict a rare type of equipment failure. The failure has occurred only 12 times in ten years. Experienced engineers can recognize the warning signs.\n\nWhat is the BEST assessment?",
+      "o": [
+        "AI is not the right solution yet; use expert rules and collect data",
+        "AI is ideal, because rare events are the easiest for models to learn",
+        "AI is ideal, because 12 examples are enough to train a reliable model",
+        "AI is ideal, because a larger model can learn from very few examples"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Twelve examples are too few to train a reliable model. Rules based on the engineers' knowledge can work now, while better data collection builds toward a future AI solution.",
+        "Rare events are among the hardest for models to learn, because there are few examples to learn from.",
+        "Twelve examples cannot represent the patterns reliably. A model would likely overfit.",
+        "A larger model does not create missing examples. It can also memorize the few examples that exist."
+      ]
+    },
+    {
+      "id": "d2-58",
+      "d": 2,
+      "q": "A small accounts team processes about 20 supplier invoices each month. Each invoice takes five minutes to enter. A vendor proposes an AI invoice processing platform with a large annual fee.\n\nWhat is the BEST recommendation?",
+      "o": [
+        "Decline the platform, because the cost would exceed the time savings",
+        "Buy the platform, because AI always improves back-office work",
+        "Buy the platform, and build a business case once it has been installed",
+        "Build a custom model, because the invoice volume is so small"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The whole task takes less than two hours each month. A large annual fee would far exceed the value of the time saved, so AI is not the right solution here.",
+        "AI does not always improve a process. The value depends on volume, cost, and the size of the problem.",
+        "The business case should come before the purchase. Here it would show that costs exceed benefits.",
+        "A custom model would cost even more and would still not pay back at this volume."
+      ]
+    },
+    {
+      "id": "d2-59",
+      "d": 2,
+      "q": "Purchase approvals take two weeks. Analysis shows that requests wait because no one knows who owns each approval step. A team proposes an AI agent to speed up approvals.\n\nWhat should the company do FIRST?",
+      "o": [
+        "Clarify approval ownership, and fix the workflow before adding any AI",
+        "Deploy the AI agent, because agents always speed up approvals",
+        "Buy a larger language model so that the agent understands requests",
+        "Add a chatbot that reminds employees about the approval policy"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The delay comes from unclear ownership, which is a process problem. Fixing ownership and the workflow addresses the root cause. AI would only automate a broken process.",
+        "An agent cannot resolve unclear ownership. Requests would still wait for someone to act.",
+        "The problem is not understanding requests. Model size does not create owners.",
+        "Reminders do not tell anyone who owns each step."
+      ]
+    },
+    {
+      "id": "d2-60",
+      "d": 2,
+      "q": "A company plans to move its manual loan document review onto an AI solution. The review team currently processes 2,000 documents each day. Any backlog delays customers' loans.\n\nWhich transition approach BEST protects business continuity?",
+      "o": [
+        "Run the AI alongside the manual process, then shift volume in stages",
+        "Stop the manual process on day one, and send every document to the AI",
+        "Reassign the review team before the AI solution has been tested",
+        "Delay all loans until the AI solution reaches perfect accuracy"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A parallel run lets the company compare results and fall back if problems appear. Shifting volume in stages protects throughput while confidence grows.",
+        "A day-one cutover has no fallback. Any problem would create a backlog that delays loans.",
+        "Reassigning the team before testing removes the fallback that continuity depends on.",
+        "Perfect accuracy is unrealistic, and delaying all loans harms customers."
+      ]
+    },
+    {
+      "id": "d2-61",
+      "d": 2,
+      "q": "A company is moving its AI assistant to a new platform. The assistant answers questions from 50,000 internal documents that have different access permissions.\n\nWhich data readiness task is MOST important before the switch?",
+      "o": [
+        "Re-index the documents on the new platform with their access permissions",
+        "Delete all of the documents that were created more than two years ago",
+        "Convert every document into a single large file to simplify loading",
+        "Remove all access permissions so that the new platform can load the files faster"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The assistant depends on its documents and their permissions. Re-indexing with permissions intact keeps answers complete and protects restricted content.",
+        "Age alone does not make a document irrelevant. Deleting documents could remove content that users still need.",
+        "A single large file would break retrieval and remove per-document permissions.",
+        "Removing permissions would expose restricted content to all users."
+      ]
+    },
+    {
+      "id": "d2-62",
+      "d": 2,
+      "q": "A company is moving from a seat-based AI assistant to a platform that charges per token. Usage varies widely by team.\n\nWhat should the company do BEFORE the move?",
+      "o": [
+        "Model expected token usage by team, and compare costs under both models",
+        "Assume that costs will fall, because usage-based pricing is always cheaper",
+        "Keep the same budget, because pricing models do not affect total cost",
+        "Count only the number of users, because tokens do not affect cost"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Cost implications are a key migration consideration. Under consumption pricing, heavy users cost more and light users cost less. Modeling usage by team shows whether the move saves money.",
+        "Usage-based pricing can cost more for heavy users. The result depends on actual usage.",
+        "Pricing models change how costs scale with usage, so the total can rise or fall.",
+        "Under token pricing, cost depends on tokens used, not on the number of users."
+      ]
+    },
+    {
+      "id": "d2-63",
+      "d": 2,
+      "q": "A marketing team uses generative AI (GenAI) to produce campaign content. Leadership wants key performance indicators (KPIs) that show both efficiency and business impact.\n\nWhich set of KPIs is MOST appropriate?",
+      "o": [
+        "Cost and time per content asset, and conversion rate for AI-assisted campaigns",
+        "The number of prompts that the team writes each week, and the total tokens used each month",
+        "The number of GenAI tools licensed, and the number of logins each week",
+        "The total word count of all generated content, measured monthly"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Cost and time per asset measure efficiency, and conversion rate measures business impact. Together they show whether GenAI improves both.",
+        "Prompt and token counts measure activity and cost inputs, not outcomes.",
+        "Licenses and logins are adoption measures. They do not show efficiency or impact.",
+        "Word count measures volume. More content is not better unless it performs."
+      ]
+    },
+    {
+      "id": "d2-64",
+      "d": 2,
+      "q": "An AI initiative is expected to reduce repetitive work and employee burnout in a claims team. The CFO asks how to classify this benefit in the business case.\n\nHow should the benefit be classified?",
+      "o": [
+        "Intangible, because it is harder to express directly in financial terms",
+        "Tangible, because every benefit of an AI project is directly measurable",
+        "Neither, because employee well-being does not belong in a business case",
+        "Tangible, because burnout appears as a line item in the income statement"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Reduced burnout is an intangible benefit. It is real and can lead to lower turnover and better service, but it is harder to express directly in money than cost savings or revenue.",
+        "Not every benefit is directly measurable in money. Burnout is usually measured through surveys and turnover, not financial statements.",
+        "Intangible benefits such as employee well-being belong in a business case. They strengthen it when stated clearly.",
+        "Burnout does not appear as a line item in financial statements."
+      ]
+    },
+    {
+      "id": "d2-65",
+      "d": 2,
+      "q": "A bank deploys a new AI fraud detection model. Leadership wants key performance indicators (KPIs) that capture both the fraud prevented and the effect on genuine customers.\n\nWhich pair of KPIs is MOST appropriate?",
+      "o": [
+        "Fraud losses prevented, and the false positive rate on genuine transactions",
+        "The number of transactions scored, and the model's average response time",
+        "The number of data scientists on the fraud team, and their training hours",
+        "The model's parameter count, and the number of features it uses"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Fraud losses prevented measure the benefit. The false positive rate measures how often genuine customers are wrongly blocked, which affects customer experience.",
+        "Volume and response time are operational metrics. They do not show fraud prevented or the effect on customers.",
+        "Team size and training are inputs, not outcomes.",
+        "Parameters and features describe the model, not its business impact."
+      ]
+    },
+    {
+      "id": "d2-66",
+      "d": 2,
+      "q": "A company wants to pilot AI for drafting supplier contracts. The legal team has never tracked how long drafting takes. The pilot starts in four weeks.\n\nWhat should the company do to establish a baseline?",
+      "o": [
+        "Time a sample of contracts drafted the current way before the pilot",
+        "Use an industry average from a vendor's marketing materials instead",
+        "Skip the baseline, and report the pilot results as absolute numbers",
+        "Ask lawyers after the pilot to estimate how long drafting used to take"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "When no measurement exists, sampling the current process creates a baseline. Timing a representative set of contracts before the pilot gives a fair comparison.",
+        "Vendor averages may not reflect this team's contracts or process.",
+        "Without a baseline, the company cannot show how much the pilot changed.",
+        "Estimates made after the pilot are unreliable and can be biased by the results."
+      ]
+    },
+    {
+      "id": "d2-67",
+      "d": 2,
+      "q": "A company pilots an AI assistant with one support team. During the pilot, a new product launch changes the volume and type of support requests for every team.\n\nHow can the company isolate the assistant's impact?",
+      "o": [
+        "Compare the pilot team with a similar team that works without the assistant",
+        "Compare the pilot team's results with its own results from last year",
+        "Assume that every change during the pilot came from the assistant alone",
+        "Ignore the product launch, because it affects all of the teams in exactly the same way"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A similar team without the assistant experiences the same product launch. Comparing the two teams separates the assistant's effect from the launch's effect.",
+        "Last year's results do not reflect the new product launch, so the comparison mixes both effects.",
+        "Attributing every change to the assistant would overstate or understate its impact.",
+        "Because the launch affects all teams, its effect must be controlled for, not ignored. A comparison team does that."
+      ]
+    },
+    {
+      "id": "d2-68",
+      "d": 2,
+      "q": "A retailer measured its baseline for customer service handle time in July, a quiet month. It piloted an AI assistant in December, its busiest month. Handle time was similar in both months.\n\nWhat is the MOST accurate conclusion?",
+      "o": [
+        "The comparison is unreliable, because the two months differ in volume",
+        "The assistant had no effect, because handle time stayed about the same",
+        "The assistant increased handle time, because December is the busier month",
+        "The assistant proved its value, because it was used in the busiest month"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "December and July differ greatly in volume and complexity, so similar handle times could hide a real improvement. A fair baseline compares like periods or uses a control group.",
+        "Handle time normally rises in December. A similar figure may mean that the assistant offset the seasonal increase.",
+        "The data does not show an increase. Handle time was similar in both months.",
+        "Using the assistant in a busy month does not prove value without a fair comparison."
+      ]
+    },
+    {
+      "id": "d2-69",
+      "d": 2,
+      "q": "An AI tool saves each of 200 support agents 30 minutes per working day. Agents work 230 days each year.\n\nHow many agent hours does the tool save each year?",
+      "o": [
+        "23,000 hours",
+        "46,000 hours",
+        "11,500 hours",
+        "2,300 hours"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "200 agents multiplied by 0.5 hours is 100 hours each day. 100 hours multiplied by 230 days is 23,000 hours each year.",
+        "46,000 hours assumes one hour saved per agent each day. The tool saves 30 minutes.",
+        "11,500 hours assumes only 100 agents, or only 115 working days.",
+        "2,300 hours assumes 10 hours saved each day in total, which undercounts the agents."
+      ]
+    },
+    {
+      "id": "d2-70",
+      "d": 2,
+      "q": "An AI solution requires a $400,000 investment. It will produce $900,000 in annual benefits and cost $300,000 each year to run.\n\nWhat is the first-year return on investment (ROI)?",
+      "o": [
+        "50%",
+        "125%",
+        "200%",
+        "150%"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The net annual benefit is $900,000 minus $300,000, which is $600,000. First-year ROI is $600,000 minus $400,000, divided by $400,000, which is 50%. Ignoring run costs would overstate the return.",
+        "125% ignores the $300,000 in annual run costs. It uses the full $900,000 benefit.",
+        "200% divides the $600,000 net benefit by the $300,000 run cost, which is not the ROI calculation.",
+        "150% is the net annual benefit divided by the investment. ROI subtracts the investment from the net benefit before dividing."
+      ]
+    },
+    {
+      "id": "d2-71",
+      "d": 2,
+      "q": "Conversion rates rose 5% in the quarter that a company launched AI product recommendations. The company also ran a large price promotion that quarter.\n\nWhat should the company do before crediting the increase to AI?",
+      "o": [
+        "Separate the effects, for example with a test group that sees no AI",
+        "Credit the full 5% to AI, because it was the more innovative change",
+        "Credit the full 5% to the promotion, because discounts drive sales",
+        "Report the increase without noting that the promotion also ran"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Two changes happened at once, so the increase cannot be credited to either without separating them. An A/B test or a holdout group shows how much the AI contributed.",
+        "Crediting all of the increase to AI ignores the promotion and overstates the return.",
+        "Crediting all of it to the promotion may understate the AI's contribution.",
+        "Leaving out the promotion misleads decision-makers about the AI's return."
+      ]
+    },
+    {
+      "id": "d2-72",
+      "d": 2,
+      "q": "A business case for a generative AI (GenAI) assistant shows a 300% return on investment (ROI). The cost section lists only the one-time build cost.\n\nWhich cost category is MOST likely missing?",
+      "o": [
+        "Ongoing run costs, such as inference, monitoring, and support",
+        "The cost of the company's office rent and utilities in the current year",
+        "The revenue that the assistant is expected to generate",
+        "Costs from a project that the company finished last year"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "GenAI solutions keep costing money after launch. Inference, monitoring, maintenance, and support are recurring costs that a complete ROI framework must include.",
+        "Office rent is a general overhead cost that this initiative does not create.",
+        "Revenue is a benefit, not a cost.",
+        "Costs from a finished project are unrelated to this business case."
+      ]
+    },
+    {
+      "id": "d2-73",
+      "d": 2,
+      "q": "A company launches a customer service chatbot to reduce contact center costs. After three weeks, leadership wants an early signal of whether savings will materialize.\n\nWhich metric is the BEST leading indicator?",
+      "o": [
+        "The share of conversations that the chatbot resolves without an agent",
+        "The contact center's total annual operating cost, reported next year",
+        "The number of chatbot licenses that the company bought at launch",
+        "The number of words in the chatbot's system prompt"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Savings depend on the chatbot resolving conversations that agents would otherwise handle. A rising resolution rate is an early signal that costs will fall.",
+        "Annual cost is the outcome. It arrives too late to be an early signal.",
+        "Licenses bought measure spending, not whether the chatbot works.",
+        "Prompt length says nothing about whether the chatbot resolves conversations."
+      ]
+    },
+    {
+      "id": "d2-74",
+      "d": 2,
+      "q": "A retailer's AI personalization program needs data from eight source systems. Three months in, leaders want to know whether the program is on track.\n\nWhich metric is the BEST leading indicator of success?",
+      "o": [
+        "The share of required data sources that are integrated and quality-checked",
+        "The retailer's annual revenue growth, reported at the end of the year",
+        "The number of AI vendors that sent marketing emails to the retailer this quarter",
+        "The length of the program's strategy document in pages"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Personalization cannot work without its data. Progress on integrating and checking the required sources predicts whether the program will deliver.",
+        "Annual revenue is a lagging outcome and reflects many factors.",
+        "Vendor emails do not measure the program's progress.",
+        "Document length does not predict success."
+      ]
+    },
+    {
+      "id": "d2-75",
+      "d": 2,
+      "q": "A company tracks several metrics for a new AI writing assistant.\n\nWhich metric is a lagging indicator rather than a leading indicator?",
+      "o": [
+        "Annual reduction in outsourced writing costs",
+        "Weekly active users of the assistant",
+        "Completion rate for assistant training",
+        "Share of documents drafted with the assistant"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "An annual cost reduction is a realized outcome that is measured after the fact, so it is a lagging indicator.",
+        "Weekly active users is an early adoption signal that predicts later results.",
+        "Training completion predicts whether employees can use the assistant well.",
+        "The share of documents drafted with the assistant shows adoption early, before savings appear."
+      ]
+    },
+    {
+      "id": "d2-76",
+      "d": 2,
+      "q": "Five business units share an AWS account for their AI workloads. Finance wants to see AI spending by business unit each month.\n\nWhich approach will meet this requirement?",
+      "o": [
+        "Tag resources by business unit, and analyze tagged costs in AWS Cost Explorer",
+        "Estimate each unit's share with AWS Pricing Calculator at the end of each month",
+        "Split the total bill equally among the five business units every month",
+        "Ask each business unit to report its own AI spending in a spreadsheet"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Cost allocation tags label resources by owner. AWS Cost Explorer can then group and filter actual costs by tag, which shows spending for each business unit.",
+        "AWS Pricing Calculator estimates planned costs. It does not report actual spending.",
+        "An equal split ignores differences in usage and gives no accountability.",
+        "Self-reported spending is unreliable and hard to verify."
+      ]
+    },
+    {
+      "id": "d2-77",
+      "d": 2,
+      "q": "A company plans to launch a generative AI (GenAI) application in three months. Finance wants a monthly cost estimate for low, expected, and high usage before approving the budget.\n\nWhich approach will meet this requirement?",
+      "o": [
+        "Model the planned services and usage levels in AWS Pricing Calculator",
+        "Review actual spending for the application in AWS Cost Explorer",
+        "Wait for the first three bills after launch, and then set the budget",
+        "Use a competitor's published AI budget as the company's estimate"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AWS Pricing Calculator estimates the cost of planned services before deployment. Modeling several usage levels gives finance a range for the budget.",
+        "The application has not launched, so there is no actual spending to review.",
+        "Waiting for bills means launching without an approved budget.",
+        "A competitor's budget reflects a different workload and usage."
+      ]
+    },
+    {
+      "id": "d2-78",
+      "d": 2,
+      "q": "A company's assistant sends the same 5,000-token instruction block with every request. Only the short user question changes. Token costs are high.\n\nWhich cost optimization is MOST directly suited to this pattern?",
+      "o": [
+        "Prompt caching, so the repeated block is not reprocessed at full cost",
+        "A larger model that can process the instruction block more thoroughly",
+        "A higher output token limit so that each answer can be more complete",
+        "Sending the instruction block twice so that the model follows it better"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Prompt caching reuses a repeated portion of the prompt, such as a long instruction block, so that it is not processed at full cost on every request. This directly reduces the cost of the repeated tokens.",
+        "A larger model usually costs more per token and does not reduce the repeated tokens.",
+        "Longer answers add output tokens and increase cost.",
+        "Sending the block twice doubles the repeated tokens."
+      ]
+    },
+    {
+      "id": "d2-79",
+      "d": 2,
+      "q": "A company's assistant sends every request to its most expensive model. Analysis shows that 70% of requests are simple questions that a smaller model answers equally well.\n\nWhich change will reduce cost with the LEAST effect on quality?",
+      "o": [
+        "Route simple requests to a smaller model and complex ones to the large model",
+        "Send every request to the smaller model, including the complex ones that need depth",
+        "Cap the number of requests that each user can send each day",
+        "Double the length of each answer to reduce follow-up questions"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Routing by complexity uses the cheaper model where it performs equally well and keeps the capable model for complex requests. Most of the savings come without a loss in quality.",
+        "Complex requests may need the larger model, so quality would drop for them.",
+        "Limiting requests reduces cost by reducing value, and it frustrates users.",
+        "Longer answers add output tokens and increase cost."
+      ]
+    },
+    {
+      "id": "d2-80",
+      "d": 2,
+      "q": "A company pays for provisioned throughput sized to its daytime peak. At night, usage falls to 20% of the peak, and the capacity sits mostly idle.\n\nWhich change will MOST reduce cost without hurting performance?",
+      "o": [
+        "Size committed capacity to the steady baseline, and use on-demand for peaks",
+        "Increase committed capacity so that the application never waits at peak",
+        "Switch off the application at night to avoid paying for idle capacity",
+        "Keep the current capacity, because committed capacity can never be resized later"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Committed capacity is cheapest when it is fully used. Sizing it to the steady baseline and using on-demand capacity for peaks avoids paying for idle capacity at night.",
+        "More committed capacity increases idle capacity and cost.",
+        "Switching the application off at night would stop service for users.",
+        "Commitments have terms, and capacity can be adjusted when a commitment ends. Leaving it unchanged keeps paying for idle capacity."
+      ]
+    },
+    {
+      "id": "d2-81",
+      "d": 2,
+      "q": "A regional bank wants to understand where AI could strengthen its position against larger banks and new digital banks.\n\nWhich activity should the bank perform FIRST?",
+      "o": [
+        "Map competitors' AI capabilities against customer needs to find gaps",
+        "Copy all of the AI features that the largest competitor launched last year",
+        "Buy the AI platform that most competitors use, and deploy it widely",
+        "Commission a study of AI features that no customer has requested"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A competitive landscape assessment compares what competitors offer with what customers need. The gaps show where AI can create an advantage or where the bank must catch up.",
+        "Copying features ignores the bank's own customers and strengths, and it leaves the bank a follower.",
+        "Using the same platform as competitors does not identify where the bank can stand out.",
+        "Features that customers have not asked for are unlikely to strengthen the bank's position."
+      ]
+    },
+    {
+      "id": "d2-82",
+      "d": 2,
+      "q": "Every major competitor now offers an AI chat assistant for customer support, and customers expect it. A telecom company has not launched one yet.\n\nHow should the company view an AI chat assistant?",
+      "o": [
+        "As table stakes that it needs, while it seeks advantage elsewhere",
+        "As its main source of competitive differentiation for the next five years",
+        "As unnecessary, because competitors already meet this customer need well",
+        "As a research project with no launch date, no budget, and no business owner"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "When every competitor offers a capability and customers expect it, the capability is table stakes. The company needs it to avoid falling behind, and it must look elsewhere for an advantage.",
+        "A capability that every competitor already has cannot differentiate the company.",
+        "Customers expect the assistant. Not offering it puts the company at a disadvantage.",
+        "A research project with no owner or launch plan would leave the gap open."
+      ]
+    },
+    {
+      "id": "d2-83",
+      "d": 2,
+      "q": "A new AI-native competitor offers insurance quotes in two minutes at lower prices. An established insurer takes two days and has higher costs. The insurer's board asks for a response.\n\nWhat should the insurer do FIRST?",
+      "o": [
+        "Assess where AI is changing its value chain and where it is exposed",
+        "Lower all prices immediately to match the new competitor's quotes",
+        "Ignore the entrant, because new competitors rarely reach large scale",
+        "Buy the most advanced AI model available, and apply it everywhere"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A competitive assessment shows which activities AI is making faster or cheaper, such as quoting and underwriting. This tells the insurer where it is exposed and where to respond.",
+        "Matching prices without lowering costs would erode margins. It does not address the underlying advantage.",
+        "Ignoring a competitor with a clear speed and cost advantage risks losing customers.",
+        "Applying AI everywhere without a plan is a technology-first approach that may not address the threat."
+      ]
+    },
+    {
+      "id": "d2-84",
+      "d": 2,
+      "q": "A retailer's competitors use AI for dynamic pricing. The retailer's main strength is a loyalty program with ten years of detailed purchase data.\n\nWhich AI opportunity offers the MOST promising advantage?",
+      "o": [
+        "Personalized offers built on the loyalty program's purchase data",
+        "Dynamic pricing that copies the approach competitors already use",
+        "A generic chatbot bought from the same vendor as competitors",
+        "An AI project in an area where the retailer has no data or skills"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Assessing the landscape includes knowing the company's own strengths. Personalization built on ten years of unique loyalty data is hard for competitors to copy.",
+        "Copying competitors' pricing approach gives, at best, parity.",
+        "A generic product from the same vendor offers no differentiation.",
+        "Without data or skills, the project is unlikely to succeed or create an advantage."
+      ]
+    },
+    {
+      "id": "d2-85",
+      "d": 2,
+      "q": "A logistics company has years of shipping data across many industries. Customers ask for insights into delivery trends. The data can be aggregated and anonymized with customer consent.\n\nWhich AI opportunity represents business model transformation?",
+      "o": [
+        "A new paid insights product built on aggregated, anonymized shipping data",
+        "Faster internal routing of delivery trucks to reduce the company's fuel costs",
+        "A chatbot that answers staff questions about internal HR policies",
+        "Automatic summaries of the company's internal meeting notes"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A new paid product creates a new source of revenue from existing data, which is business model transformation. Aggregation, anonymization, and consent keep it responsible.",
+        "Better routing improves efficiency, but it does not change how the company earns revenue.",
+        "An HR chatbot improves internal productivity, not the business model.",
+        "Meeting summaries are an internal productivity tool."
+      ]
+    }
+  ]
+}

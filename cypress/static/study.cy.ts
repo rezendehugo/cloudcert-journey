@@ -1,0 +1,67 @@
+function answerCurrentQuestion() {
+  cy.get(".question-panel").then(($panel) => {
+    if ($panel.find(".answer").length) {
+      cy.wrap($panel).find(".answer").first().click();
+    } else if ($panel.find(".ordering-input").length) {
+      cy.contains("button", "Confirm this order").click();
+    } else {
+      cy.get(".matching-list select").each(($select, index) => {
+        cy.wrap($select).select(index + 1);
+      });
+    }
+  });
+}
+
+describe("static learner experience", () => {
+  beforeEach(() => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".jump-back-grid").should("be.visible");
+    cy.contains("button", "About & licenses").click();
+    cy.window().then((win) => cy.stub(win, "confirm").returns(true));
+    cy.contains("button", "Clear study history").click();
+    cy.contains("Study history cleared.").should("be.visible");
+    cy.get("button[aria-label='Close about and licenses']").click();
+  });
+
+  it("saves answers and notes across reload, then scores a practice session", () => {
+    cy.get(".jump-back-grid").contains("button", "Practice").click();
+    cy.contains("button", "Start practice").click();
+    answerCurrentQuestion();
+    cy.get(".question-footer .note-toggle").click();
+    cy.get("#question-note").type("Review this topic");
+    cy.contains("button", "Save note").click();
+    cy.contains("Saved notes appear in your report.").should("be.visible");
+    cy.reload();
+    cy.contains("button", "Resume").click();
+    cy.get(".session-progress-summary").should("contain.text", "1/");
+    cy.get(".question-footer .note-toggle").click();
+    cy.get("#question-note").should("have.value", "Review this topic");
+    cy.contains("button", "Submit session").filter(":visible").first().click();
+    cy.contains("button", "Submit now").click();
+    cy.contains("Practice complete").should("be.visible");
+    cy.reload();
+    cy.get("nav button[aria-label=Results]").click({ force: true });
+    cy.contains("Practice complete").should("be.visible");
+  });
+
+  it("runs a timed simulation without calling an API", () => {
+    cy.intercept("**/api/**", () => { throw new Error("Static app called an API"); });
+    cy.reload();
+    cy.get(".jump-back-grid").contains("button", /simulation/i).click();
+    cy.contains("button", /Begin .*minute simulation/).click();
+    cy.get(".session-status .timer").should("be.visible");
+    answerCurrentQuestion();
+    cy.get(".session-progress-summary").should("contain.text", "1/");
+    cy.get(".question-scrubber").focus().type("{rightarrow}");
+    cy.get(".question-scrubber").should("have.attr", "aria-valuenow", "2");
+  });
+
+  it("preserves Portuguese and resolves license links under the project path", () => {
+    cy.get(".language-switch").first().click();
+    cy.reload();
+    cy.get("html").should("have.attr", "lang", "pt-BR");
+    cy.contains("button", "Sobre e licenças").click();
+    const base = new URL(Cypress.config("baseUrl") as string);
+    cy.contains("a", "CloudCertPrep MIT License").should("have.attr", "href", `${base.pathname.replace(/\/$/, "")}/licenses/cloudcertprep-mit.txt`);
+  });
+});

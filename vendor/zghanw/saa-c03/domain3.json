@@ -1,0 +1,990 @@
+{
+  "repository": "https://github.com/zghanw/aws-solutions-architect-associate",
+  "commit": "68976650414b8465af0383ef51fc88d5618310ae",
+  "domainId": 3,
+  "sourcePath": "data/d3.js",
+  "verifiedAt": "2026-12-15",
+  "questions": [
+    {
+      "id": "d3-01",
+      "d": 3,
+      "q": "A genomics research team runs a high performance computing (HPC) job each week on hundreds of Amazon EC2 instances. The input data, about 200 TB, is stored in Amazon S3. During the job, every instance needs shared file access with sub-millisecond latency and hundreds of GB/s of aggregate throughput. Results must be written back to Amazon S3 at the end, and the file system is not needed between jobs.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create an Amazon FSx for Lustre scratch file system that is linked to the S3 bucket. Mount it on the instances and export the results to Amazon S3 after the job.",
+        "Create an Amazon FSx for Lustre persistent file system that is not linked to Amazon S3. Copy the input data to it with the AWS CLI before each weekly job.",
+        "Create an Amazon EFS file system in Max I/O mode. Copy the input data from Amazon S3 to the file system and mount it on every instance.",
+        "Mount the S3 bucket on each instance with Mountpoint for Amazon S3. Have the job read the input and write all of its temporary files directly to the bucket during the run."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "FSx for Lustre is built for HPC throughput and latency, and a link to S3 loads input data on demand and exports results back. A scratch file system suits short jobs that need no long-term copy.",
+        "A persistent file system costs money between jobs, and copying 200 TB by hand each week is slow and error-prone.",
+        "EFS is a general-purpose shared file system. It does not give the throughput and latency of a parallel file system for this kind of job.",
+        "Mountpoint gives high read throughput from S3, but S3 is object storage, so shared POSIX file access with sub-millisecond latency is not possible."
+      ]
+    },
+    {
+      "id": "d3-02",
+      "d": 3,
+      "q": "A company runs a self-managed Oracle database on an Amazon EC2 instance. The database needs a sustained 60,000 IOPS with consistent sub-millisecond latency, and the storage must be highly durable because it holds financial records. The current General Purpose SSD volume cannot keep up during month-end processing. The company must keep running Oracle on EC2 because of its licensing terms.\n\nWhat should a solutions architect do to meet these requirements?",
+      "o": [
+        "Move the database files to an EBS Provisioned IOPS SSD (io2) Block Express volume with 60,000 IOPS provisioned. Use an EBS-optimized instance type that supports that rate.",
+        "Move the database files to an EBS General Purpose SSD (gp3) volume with IOPS set to the highest value that gp3 allows. Attach the volume to a larger instance in the same family.",
+        "Move the database files to an EBS Throughput Optimized HDD (st1) volume. Spread the data across several st1 volumes in a RAID 0 array for more throughput.",
+        "Move the database files to the instance store of a storage optimized instance. Copy each night's changes to an Amazon S3 bucket for durability."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "io2 Block Express volumes are designed for sustained high IOPS with sub-millisecond latency and higher durability than other EBS volume types, which suits a critical database.",
+        "gp3 volumes are general purpose. They do not offer the durability and consistent latency of io2 for a critical database at this rate.",
+        "HDD volumes are built for large sequential reads and writes. They cannot deliver tens of thousands of small random IOPS.",
+        "Instance store data is lost if the instance stops or fails, so up to a day of financial records could be lost."
+      ]
+    },
+    {
+      "id": "d3-03",
+      "d": 3,
+      "q": "A company has 200 Amazon EC2 instances that each use a 1 TiB General Purpose SSD (gp2) volume. Monitoring shows that the volumes need about 4,000 IOPS during peaks but use only 300 GiB of space. The team originally chose 1 TiB volumes only to get more IOPS, because gp2 performance grows with size.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Change the volumes to EBS gp3, set 4,000 IOPS, and shrink each new volume to fit the data with room to grow.",
+        "Change the volumes to EBS Provisioned IOPS SSD (io1) and provision 4,000 IOPS on each 1 TiB volume.",
+        "Keep the EBS gp2 volumes and add a second 1 TiB gp2 volume to each instance in a RAID 0 array.",
+        "Change the volumes to EBS Throughput Optimized HDD (st1) with the same 1 TiB size to cut the price per GiB."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "gp3 lets IOPS be set apart from size and includes a baseline of 3,000 IOPS, so the instances can pay for smaller volumes and a little extra IOPS instead of oversized gp2 volumes.",
+        "io1 charges for each provisioned IOPS on top of storage, which costs more than gp3 for this level of performance.",
+        "Doubling the volumes doubles the storage cost for space that is not used.",
+        "HDD volumes cannot deliver thousands of random IOPS, so performance would drop."
+      ]
+    },
+    {
+      "id": "d3-04",
+      "d": 3,
+      "q": "A company processes clickstream logs on Amazon EC2. Each night a job reads about 8 TB of log files in large sequential blocks from a single EBS volume and writes a summary. The job needs high throughput but does not need high IOPS or low latency, and the volume is not the boot volume. The current Provisioned IOPS SSD volume is expensive.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Use an EBS Throughput Optimized HDD (st1) volume for the log data to provide high throughput at a low price.",
+        "Use an EBS Cold HDD (sc1) volume for the log data, which has the lowest price per GiB of the EBS volume types.",
+        "Use an EBS General Purpose SSD (gp3) volume for the log data with its throughput set to the highest value.",
+        "Use an EBS Provisioned IOPS SSD (io2) volume for the log data with fewer IOPS provisioned than today."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "st1 is a low-cost HDD volume built for frequently read, large sequential workloads such as log processing, measured in throughput rather than IOPS.",
+        "sc1 is for data that is read rarely. Its throughput is lower than st1, so a nightly 8 TB scan would take longer.",
+        "gp3 is an SSD volume, which costs more per GiB than st1 for 8 TB of sequential data.",
+        "io2 is the most expensive type and is built for IOPS, which this job does not need."
+      ]
+    },
+    {
+      "id": "d3-05",
+      "d": 3,
+      "q": "A video platform has creators in Asia, Europe, and South America who upload raw files of 5 to 50 GB to one Amazon S3 bucket in us-east-1. Uploads over long distances are slow and sometimes fail near the end, which forces creators to start over. The company wants faster, more reliable uploads without running servers in other Regions.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Turn on S3 Transfer Acceleration for the bucket. Have clients upload to the accelerate endpoint.",
+        "Have clients upload each file with multipart upload. Retry only the parts that fail.",
+        "Create an S3 bucket in each creator's Region, and replicate the objects to us-east-1 with S3 Cross-Region Replication.",
+        "Serve the bucket through an Amazon CloudFront distribution. Cache the uploaded files at edge locations.",
+        "Turn on S3 Versioning for the bucket to keep each attempt of an upload separately."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Transfer Acceleration routes uploads through the nearest edge location and over the AWS network, which speeds up long-distance transfers.",
+        "Multipart upload sends parts in parallel and lets a failed part be sent again without restarting the whole file.",
+        "This creates buckets in other Regions to manage and adds replication time before the files reach us-east-1.",
+        "CloudFront caches downloads. Caching does not speed up or protect uploads.",
+        "Versioning keeps object versions after they are written. It does not help an upload finish."
+      ]
+    },
+    {
+      "id": "d3-06",
+      "d": 3,
+      "q": "An application writes millions of small sensor readings to one Amazon S3 bucket every hour and then reads them back for processing. All objects use the same prefix, readings/, followed by a timestamp. During peaks the application receives HTTP 503 Slow Down errors, although its request rate is well below what the team expected S3 to support.\n\nWhat should a solutions architect do to meet these requirements?",
+      "o": [
+        "Spread the S3 objects across many prefixes, for example by adding the sensor ID to each key's prefix.",
+        "Turn on S3 Transfer Acceleration for the bucket and send all requests to the accelerate endpoint during peaks.",
+        "Change the storage class of the objects to S3 Standard-IA, which supports a higher request rate for each prefix.",
+        "Turn on S3 Versioning for the bucket, which keeps a separate version of each object that is written to the prefix."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "S3 supports a high request rate for each prefix and scales by prefix. Spreading writes and reads across many prefixes raises the total rate that the bucket can handle.",
+        "Transfer Acceleration speeds up long-distance transfers. It does not raise the request rate for a prefix.",
+        "Storage classes do not change request rate limits, and Standard-IA adds retrieval charges for data that is read often.",
+        "Versioning adds versions but does not raise the request rate and can make throttling worse."
+      ]
+    },
+    {
+      "id": "d3-07",
+      "d": 3,
+      "q": "A manufacturing company has on-premises applications that read and write files over NFS. The company wants to move the files into Amazon S3 for analytics, but the applications cannot be changed and need low-latency access to recently used files. The data center has a 1 Gbps internet connection. About 20 TB of files are written each month, and most reads are for files from the last week.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Deploy Amazon S3 File Gateway on premises. Mount its NFS share on the application servers and store the files as objects in Amazon S3.",
+        "Deploy Amazon S3 File Gateway on premises. Copy the files from the existing NFS server to the gateway share each night with a cron job.",
+        "Run an AWS DataSync task each hour that copies the files from the NFS server to Amazon S3. Keep the applications on the NFS server.",
+        "Change the applications to call the Amazon S3 API directly. Add a local cache in each application for recently used files."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "S3 File Gateway presents an NFS share that stores files as objects in S3 and keeps a local cache of recently used data for low-latency access. The applications keep using NFS with no code changes.",
+        "The applications would still write to the old NFS server, and the nightly copy job adds work and delay.",
+        "DataSync copies data well, but the company keeps running the NFS server and the data in S3 is up to an hour old.",
+        "The applications cannot be changed, so calling the S3 API directly is not possible."
+      ]
+    },
+    {
+      "id": "d3-08",
+      "d": 3,
+      "q": "A company is moving Windows file servers that hold department shares to AWS. Users access the shares over SMB with their Active Directory accounts and NTFS permissions. The shares must stay available if an Availability Zone fails. About 2,000 employees use the shares every day, and the company wants AWS to manage the file servers.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Deploy Amazon FSx for Windows File Server with the Multi-AZ deployment type.",
+        "Join the file system to the company's Active Directory domain to keep users' existing permissions.",
+        "Deploy Amazon FSx for Windows File Server with the Single-AZ deployment type in two zones. Copy changes between them.",
+        "Create an Amazon EFS file system and mount it on the users' Windows computers.",
+        "Deploy Amazon FSx for Lustre and share the file system with the users over SMB. Join the file system to Active Directory."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "The Multi-AZ deployment keeps a standby file server in another zone and fails over automatically.",
+        "Joining Active Directory lets users sign in with their accounts and keeps NTFS permissions on the shares.",
+        "Two separate file systems need custom replication and a manual switch, and users would see two different shares.",
+        "Amazon EFS uses NFS and is not supported on Windows clients.",
+        "FSx for Lustre is a Linux file system for high performance computing and does not serve SMB shares."
+      ]
+    },
+    {
+      "id": "d3-09",
+      "d": 3,
+      "q": "A media company stores rendered frames on an Amazon EFS file system that many Linux instances share. Most of the day the file system is almost idle, but during a few unpredictable bursts each week, hundreds of instances read the data at once and throughput hits a limit. The company wants throughput to follow these bursts automatically, without provisioning for the peak.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Switch the EFS file system to Elastic throughput mode to allow throughput to follow the bursts.",
+        "Switch the EFS file system to Provisioned throughput mode with throughput set for the largest burst.",
+        "Add more data to the EFS file system to raise its baseline throughput in Bursting throughput mode.",
+        "Switch the file system to EFS One Zone storage to raise its maximum throughput for each client."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Elastic throughput scales throughput up and down automatically with the workload and charges for what is used, which suits rare and unpredictable bursts.",
+        "Provisioned throughput would charge for the peak level all week, even while the file system is idle.",
+        "Storing extra data only to gain throughput adds storage cost and may still fall short during bursts.",
+        "One Zone storage changes durability and price. It does not make throughput follow the workload."
+      ]
+    },
+    {
+      "id": "d3-10",
+      "d": 3,
+      "q": "A company is moving an in-memory analytics database to Amazon EC2. The database needs 512 GiB of RAM to keep its working set in memory, but its CPU usage stays modest, around 20% of 16 vCPUs during tests on a general purpose instance. The company wants the best price for this workload profile.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use a memory optimized EC2 instance from the R family with at least 512 GiB of memory.",
+        "Use a compute optimized EC2 instance from the C family with at least 512 GiB of memory.",
+        "Use a general purpose EC2 instance from the M family with at least 512 GiB of memory.",
+        "Use a storage optimized EC2 instance from the I family and rely on its NVMe instance store as memory."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Memory optimized instances have the highest ratio of memory to vCPU, so the workload gets its 512 GiB without paying for unused CPU.",
+        "Compute optimized instances have the least memory for each vCPU, so reaching 512 GiB means paying for far more CPU than needed.",
+        "General purpose instances have a balanced ratio, so 512 GiB comes with more vCPUs than this workload uses.",
+        "Instance store is disk storage, not memory. The working set would not stay in RAM."
+      ]
+    },
+    {
+      "id": "d3-11",
+      "d": 3,
+      "q": "A company runs a nightly batch job that encodes video files on Amazon EC2. The job is limited by CPU, uses little memory, and must finish within a 4-hour window. Testing shows that the work is spread evenly across all vCPUs. The company currently uses general purpose instances and wants to lower cost while it meets the window.\n\nWhich solution will meet these requirements MOST cost-effectively?",
+      "o": [
+        "Run the job on compute optimized C family EC2 instances, which give more vCPU performance for each dollar.",
+        "Run the job on memory optimized R family EC2 instances, which give more memory for each vCPU.",
+        "Run the job on burstable T family EC2 instances in standard mode, which cost less for each hour.",
+        "Run the job on storage optimized I family EC2 instances, which have fast local NVMe storage."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Compute optimized instances are built for CPU-bound work such as encoding and give the best price for each unit of compute.",
+        "Extra memory adds cost that a job with low memory use does not need.",
+        "Burstable instances run out of CPU credits under sustained load, which would slow the job and risk missing the window.",
+        "Local storage performance is not the limit here, so this pays for the wrong resource."
+      ]
+    },
+    {
+      "id": "d3-12",
+      "d": 3,
+      "q": "A CPU-heavy AWS Lambda function resizes images. It is configured with 512 MB of memory, uses about 200 MB, and takes 9 seconds for each image. Users say that results are too slow, and the team is surprised that the function seems slow even though it does not use all of its memory.\n\nWhat should a solutions architect do to meet these requirements?",
+      "o": [
+        "Increase the function's memory setting. Lambda gives a function more CPU power as its memory grows.",
+        "Turn on Lambda provisioned concurrency for the function to give each invocation a dedicated CPU core while it runs.",
+        "Lower the Lambda memory setting of the function to 256 MB, because the function uses only 200 MB.",
+        "Increase the Lambda function's timeout to 15 minutes to give the function more time to finish."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Lambda gives more CPU to functions with more memory. A CPU-bound function runs faster at a higher memory setting, often for a similar total cost.",
+        "Provisioned concurrency removes cold starts. It does not add CPU power to each invocation.",
+        "Less memory also means less CPU, which would make the function slower.",
+        "A longer timeout lets a slow function run longer. It does not make it faster."
+      ]
+    },
+    {
+      "id": "d3-13",
+      "d": 3,
+      "q": "A pharmaceutical company runs thousands of containerized simulation jobs each week. The jobs vary from minutes to hours, can be interrupted and restarted, and arrive in large bursts. The company wants a managed service that queues the jobs, chooses instance types, scales compute up and down, and uses Spot Instances where possible.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Submit the jobs to AWS Batch with a managed compute environment that uses Spot Instances.",
+        "Run the jobs on an Auto Scaling group of Spot Instances that a custom scheduler on another EC2 instance manages.",
+        "Run each job as an AWS Lambda function invoked from an Amazon SQS queue that holds the job requests.",
+        "Run the jobs as tasks in an Amazon ECS cluster on EC2 Spot capacity. Start each task from a script."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AWS Batch queues jobs, picks instance types, scales a managed compute environment, and can use Spot Instances, with no scheduler for the company to build.",
+        "The company would build and run its own scheduler and scaling logic.",
+        "Jobs that run for hours exceed the 15-minute limit of a Lambda function.",
+        "ECS runs the containers, but the company would build the job queue and the scheduling scripts."
+      ]
+    },
+    {
+      "id": "d3-14",
+      "d": 3,
+      "q": "A company stores 50 TB of clickstream data in Amazon S3 and wants to run Apache Spark jobs that join and aggregate the data each night. The data science team already has Spark code and wants to keep using open source frameworks. The jobs need dozens of nodes for a few hours each night.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Run the Spark jobs on an Amazon EMR cluster that reads the data from Amazon S3, and end the cluster when the jobs finish.",
+        "Run the Spark jobs on one large Amazon EC2 instance with enough memory to hold the joined data. Keep the instance running all day for other jobs.",
+        "Run the Spark jobs as AWS Lambda functions that each process one S3 object.",
+        "Load the data into Amazon RDS for PostgreSQL each night and rewrite the Spark jobs as SQL queries."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "EMR runs Spark on a managed cluster that reads directly from S3 and can scale to dozens of nodes, and a short-lived cluster costs nothing between runs.",
+        "One instance cannot match a cluster for 50 TB, and running all day wastes money.",
+        "Spark is a distributed engine that does not run inside Lambda functions, and joins across objects need a cluster.",
+        "A relational database is not built for nightly scans of 50 TB, and the existing Spark code would be thrown away."
+      ]
+    },
+    {
+      "id": "d3-15",
+      "d": 3,
+      "q": "A trading application runs on Amazon EC2 instances that an Auto Scaling group manages. Every weekday, load rises sharply at 9:00 AM when markets open, and new instances take 8 minutes to boot and warm up. Target tracking adds capacity only after CPU rises, so the first minutes of each day are slow. The daily pattern has been the same for months.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Add a predictive scaling policy that forecasts the daily load and launches instances ahead of the rise.",
+        "Lower the target value of the target tracking policy from 60% to 20% CPU utilization for the whole day.",
+        "Add a step scaling policy that adds more instances when CPU utilization rises above 80%.",
+        "Increase the health check grace period of the Auto Scaling group to give new instances more time to warm up."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Predictive scaling learns the repeating daily pattern and launches capacity before the expected rise, so warm instances are ready at 9:00 AM.",
+        "A lower target keeps extra instances running all day, and the rise still starts before new capacity is ready.",
+        "Step scaling still reacts after CPU rises, so the 8-minute boot delay remains.",
+        "The grace period delays health checks. It does not launch instances earlier."
+      ]
+    },
+    {
+      "id": "d3-16",
+      "d": 3,
+      "q": "An API on Amazon API Gateway calls a Java AWS Lambda function. Most requests are fast, but after quiet periods, some users wait several seconds while new execution environments initialize the Java runtime and load frameworks. The function receives steady traffic of about 100 concurrent requests during business hours. The company must not rewrite the function in another language.\n\nWhich solution will meet these requirements with the LEAST latency?",
+      "o": [
+        "Configure provisioned concurrency of about 100 for the Lambda function during business hours. Schedule the setting with Application Auto Scaling.",
+        "Increase the reserved concurrency of the Lambda function to 100 for business hours. Remove the limit after business hours.",
+        "Increase the timeout of the Lambda function to 5 minutes for business hours. Set it back to 30 seconds each evening.",
+        "Move the Lambda function into a VPC with interface endpoints for the services it calls. Turn on private DNS for each endpoint."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Provisioned concurrency keeps the configured number of environments initialized and ready, so requests do not wait for the runtime and frameworks to start.",
+        "Reserved concurrency guarantees and limits capacity, but the environments still start cold.",
+        "A longer timeout does not remove the startup delay.",
+        "VPC placement does not keep environments warm, so the cold starts remain."
+      ]
+    },
+    {
+      "id": "d3-17",
+      "d": 3,
+      "q": "A research group runs a tightly coupled computational fluid dynamics application on 64 Amazon EC2 instances. The nodes exchange messages constantly through MPI, and performance is limited by network latency between instances. The group wants the lowest possible latency and highest throughput between nodes. The MPI library that the group uses supports the instance types that it plans to use.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Use a cluster placement group in one Availability Zone for the EC2 instances.",
+        "Use instance types that support Elastic Fabric Adapter (EFA). Attach an EFA to each instance.",
+        "Use a spread placement group across three Availability Zones for the EC2 instances.",
+        "Put the instances behind a Network Load Balancer that sends the MPI traffic between nodes.",
+        "Launch the EC2 instances in a partition placement group with one instance in each partition."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "A cluster placement group packs instances close together in one zone for low latency and high throughput between them.",
+        "EFA bypasses the operating system network stack for MPI traffic, which lowers latency for tightly coupled HPC.",
+        "Spreading instances across zones raises latency between them.",
+        "MPI nodes talk directly to each other. A load balancer adds a hop and latency.",
+        "Partition groups separate instances for fault isolation, which works against low latency."
+      ]
+    },
+    {
+      "id": "d3-18",
+      "d": 3,
+      "q": "A gaming company's player profile service reads items from an Amazon DynamoDB table thousands of times each second. Most reads are for the same popular profiles and can be eventually consistent. Read latency is single-digit milliseconds today, but a new feature needs response times in microseconds without changing the data model.\n\nWhich solution will meet these requirements with the LEAST latency?",
+      "o": [
+        "Add a DynamoDB Accelerator (DAX) cluster and point the service's DynamoDB client at it.",
+        "Switch the DynamoDB table to on-demand capacity mode, which removes read throttling.",
+        "Use strongly consistent DynamoDB reads for the popular profiles to get the latest data faster. Keep the current item layout.",
+        "Add a DynamoDB global secondary index on the profile ID to serve the popular profiles. Query the index for each profile read."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "DAX is an in-memory cache for DynamoDB that serves eventually consistent reads in microseconds and uses the same API, so the data model does not change.",
+        "On-demand mode changes billing and capacity, not the single-digit millisecond read latency.",
+        "Strongly consistent reads are not faster, and they cost more read capacity.",
+        "An index on the same key adds cost and still reads from DynamoDB in milliseconds."
+      ]
+    },
+    {
+      "id": "d3-19",
+      "d": 3,
+      "q": "A company is launching a new mobile game. It has no idea how many players will join, traffic could swing from a few requests to tens of thousands each second within minutes, and long quiet periods are likely. The game stores player state in a new Amazon DynamoDB table, and the small team does not want to plan or adjust capacity.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Create the DynamoDB table in on-demand capacity mode to allow traffic to change without capacity planning.",
+        "Create the DynamoDB table in provisioned capacity mode with auto scaling between 5 and 40,000 units. Set the target utilization to 70%.",
+        "Create the DynamoDB table in provisioned capacity mode with enough capacity for the highest expected peak. Lower the capacity after launch if it is not needed.",
+        "Create the DynamoDB table in provisioned capacity mode and change the capacity with a scheduled AWS Lambda function."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "On-demand mode serves traffic as it arrives and charges per request, with no capacity to plan or adjust, which suits an unknown and spiky workload.",
+        "Auto scaling reacts to traffic over minutes and may throttle sudden spikes, and the team must still choose the limits.",
+        "Paying for peak capacity during long quiet periods wastes money, and the peak is unknown.",
+        "A schedule cannot follow traffic that is unknown, and the team would maintain the function."
+      ]
+    },
+    {
+      "id": "d3-20",
+      "d": 3,
+      "q": "A company's web application uses an Amazon Aurora MySQL DB cluster with one writer and no replicas. Read traffic grows during the day and is now 90% of all queries, and the writer's CPU reaches 85% at peak. The application can send reads and writes to different endpoints. The company wants read capacity that grows and shrinks with demand.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Send the application's read queries to the Aurora cluster's reader endpoint.",
+        "Configure Aurora Auto Scaling to add and remove Aurora Replicas based on average reader CPU utilization.",
+        "Send the application's read queries to the Aurora cluster endpoint, which spreads them across replicas.",
+        "Scale the Aurora writer instance up to a larger instance class during the day. Scale it back down each night.",
+        "Create cross-Region read replicas in two other Regions for the read queries. Send the writes to the primary cluster."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "The reader endpoint spreads connections across the Aurora Replicas, which takes the reads off the writer.",
+        "Aurora Auto Scaling adds replicas when reader load rises and removes them when it drops, so read capacity follows demand.",
+        "The cluster endpoint always points to the writer, so the reads would stay on the writer.",
+        "A larger writer helps for a while, but it does not grow and shrink with read demand.",
+        "Replicas in other Regions add latency and cost for an application that runs in one Region."
+      ]
+    },
+    {
+      "id": "d3-21",
+      "d": 3,
+      "q": "A retailer wants to analyze 5 years of sales history, about 30 TB, with complex SQL queries that join large tables and aggregate billions of rows. Business analysts run the queries from business intelligence tools throughout the day. The current reporting database is an Amazon RDS for PostgreSQL instance, and these queries take hours.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Load the data into Amazon Redshift and point the business intelligence tools at the data warehouse. Load the sales history into it with AWS DMS.",
+        "Add five read replicas to the RDS for PostgreSQL instance and spread the analysts' queries across them.",
+        "Move the data to Amazon DynamoDB and run the analysts' queries with PartiQL. Add global secondary indexes for the joins.",
+        "Move the data to Amazon ElastiCache and run the analysts' queries from the cache. Keep the RDS database as the source of the data."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Redshift is a columnar, massively parallel data warehouse built for complex analytic SQL over terabytes of data, and it works with common business intelligence tools.",
+        "Replicas spread the load, but each replica is still a row-based database that scans billions of rows slowly.",
+        "DynamoDB is built for key-value access, not for joins and large aggregations.",
+        "ElastiCache is an in-memory cache, not an analytic database for 30 TB of history."
+      ]
+    },
+    {
+      "id": "d3-22",
+      "d": 3,
+      "q": "A mobile game must show a real-time leaderboard of the top 100 players out of 10 million, updated as scores change thousands of times each second. The current solution sorts scores in an Amazon RDS table on every request, which is slow and loads the database heavily. Players expect their rank to update within a second of a new score.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Keep the scores in an Amazon ElastiCache (Redis OSS) sorted set. Read the top 100 entries from it.",
+        "Keep the scores in an Amazon ElastiCache (Memcached) cluster. Sort them in the application on every request.",
+        "Add an index on the score column of the RDS table. Run the sort query on a read replica.",
+        "Store the scores in Amazon S3. Query the top 100 players with Amazon Athena on each request."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Sorted sets keep members ordered by score in memory, so updates and top-N reads are fast at very high rates.",
+        "Memcached stores simple values with no sorting, so the application would still sort millions of scores on every request.",
+        "An index helps, but a relational database still does far more work per request than an in-memory sorted set at this rate.",
+        "Athena scans data in S3 and takes seconds per query, which is too slow for a real-time leaderboard."
+      ]
+    },
+    {
+      "id": "d3-23",
+      "d": 3,
+      "q": "A company runs an online transaction processing (OLTP) database on Amazon RDS for MySQL with General Purpose SSD storage. The database has steady I/O-intensive traffic around the clock, and latency becomes inconsistent when burst credits run out. The company needs consistent, predictable storage performance at a known IOPS level. The workload needs about 20,000 IOPS at its peak.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Change the RDS DB instance storage to Provisioned IOPS SSD and set the IOPS that the workload needs.",
+        "Change the RDS DB instance storage to magnetic storage, which does not use a burst credit balance that can run out.",
+        "Add an RDS read replica and send half of the write traffic to the replica. Keep General Purpose SSD storage on both instances.",
+        "Turn on Multi-AZ for the RDS DB instance to double the storage IOPS. Keep General Purpose SSD storage."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Provisioned IOPS storage delivers the configured IOPS consistently, which suits I/O-intensive OLTP workloads that need predictable performance.",
+        "Magnetic storage is a previous-generation option with much lower performance.",
+        "Read replicas cannot accept writes.",
+        "The Multi-AZ standby is for failover and does not add IOPS for the primary."
+      ]
+    },
+    {
+      "id": "d3-24",
+      "d": 3,
+      "q": "A company is moving a 4 TB Oracle database from its data center to Amazon Aurora PostgreSQL to reduce licensing costs. The database has stored procedures and Oracle-specific SQL. The application must keep running during the migration with only a short cutover window at the end. The company wants to use AWS services for both the conversion and the data copy.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Convert the schema and code objects to PostgreSQL with AWS DMS Schema Conversion and fix the items that it flags.",
+        "Copy the data with AWS Database Migration Service (AWS DMS) in full load and change data capture (CDC) mode to keep it in sync.",
+        "Use AWS DMS with a full load only task. Stop the application for the whole copy.",
+        "Export the Oracle database with Oracle Data Pump and restore the export directly into the Aurora PostgreSQL cluster.",
+        "Use AWS DataSync to copy the Oracle data files to Amazon S3. Attach the files to the Aurora PostgreSQL cluster."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "A heterogeneous migration needs the schema and code converted. DMS Schema Conversion converts most objects and reports the ones that need manual changes.",
+        "A full load with CDC copies the existing data and then applies ongoing changes, so the application keeps running until a short cutover.",
+        "A full load alone means the application must stop during the copy, which is far longer than a short cutover window.",
+        "Data Pump is an Oracle format that PostgreSQL cannot import.",
+        "Oracle data files cannot be attached to a PostgreSQL database."
+      ]
+    },
+    {
+      "id": "d3-25",
+      "d": 3,
+      "q": "A social network wants to recommend new connections by finding friends of friends who share interests and live nearby. The data has hundreds of millions of people, interests, and places, linked by billions of relationships. Queries that walk several levels of relationships take minutes in the current relational database because of many self-joins, and they must return in milliseconds.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Store the data in Amazon Neptune and query the relationships with a graph query language such as openCypher or Gremlin.",
+        "Keep the data in Amazon RDS for MySQL. Add indexes on every foreign key column that the joins use.",
+        "Store the data in Amazon DynamoDB with one item for each relationship, and walk the levels with repeated queries in the application.",
+        "Store the data in Amazon Redshift and run the multi-level joins as scheduled queries each night."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Neptune is a graph database built to store relationships and traverse them quickly, so multi-level friend-of-friend queries return in milliseconds.",
+        "Indexes help single joins, but deep traversals still need many self-joins that grow slower as the data grows.",
+        "The application would issue many round trips for each level and assemble the graph itself, which is slow and complex.",
+        "Redshift is built for analytics, and nightly results are not interactive recommendations."
+      ]
+    },
+    {
+      "id": "d3-26",
+      "d": 3,
+      "q": "A company runs a self-managed MongoDB replica set on three Amazon EC2 instances for a product catalog. The team spends a lot of time on patching, backups, and replacing failed nodes. The company wants a managed database that works with its existing MongoDB drivers and queries, with storage that grows automatically.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Migrate the data to Amazon DocumentDB (with MongoDB compatibility) and point the application at the cluster endpoint.",
+        "Migrate the data to Amazon DynamoDB and rewrite the catalog queries with the DynamoDB API.",
+        "Keep MongoDB on EC2, and automate the maintenance with AWS Systems Manager Patch Manager and AWS Backup plans for the instances.",
+        "Migrate the data to Amazon RDS for PostgreSQL and store each catalog document in a JSONB column."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "DocumentDB is a managed document database that supports MongoDB drivers and query APIs, with automatic storage growth, backups, and replica failover.",
+        "DynamoDB is a different API, so the application would be rewritten.",
+        "Automation helps, but the team still runs and repairs the database nodes itself.",
+        "This changes the database engine and the queries, which means a rewrite."
+      ]
+    },
+    {
+      "id": "d3-27",
+      "d": 3,
+      "q": "An IoT platform writes device readings to an Amazon DynamoDB table in provisioned mode. The partition key is the date, and the sort key is the device ID. The table has far more write capacity than the total traffic needs, yet many writes are throttled every day while most of the capacity goes unused.\n\nWhat is the MOST likely cause of this issue?",
+      "o": [
+        "All writes for the current day share one partition key value, so DynamoDB sends them to one partition and exceed that partition's throughput.",
+        "The DynamoDB table's provisioned write capacity is too low for the total write traffic of the devices each day.",
+        "The table has no global secondary index on the device ID attribute, so DynamoDB throttles the device writes until a matching index is created.",
+        "DynamoDB Streams is not turned on, so writes are throttled while the table tracks the changes."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A partition key with very few values sends all of the day's writes to the same partition. That partition hits its own limit while the rest of the table's capacity sits idle.",
+        "The table has more capacity than the total traffic needs, so the total is not the problem.",
+        "A global secondary index is not required for writes, and a throttled index would affect writes only if it existed.",
+        "Streams is optional and has no effect on write throttling when it is turned off."
+      ]
+    },
+    {
+      "id": "d3-28",
+      "d": 3,
+      "q": "A company runs the same web application in us-east-1 and ap-southeast-2, each behind its own Application Load Balancer. Users are spread around the world. Each user must be sent to the Region that gives the fastest response for that user, and traffic must move away from a Region whose load balancer becomes unhealthy.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Create Amazon Route 53 latency-based records for the two load balancers with health checks turned on.",
+        "Create Amazon Route 53 geolocation records that send users from each continent to the closer of the two Regions.",
+        "Create Amazon Route 53 weighted records that split traffic evenly between the two load balancers.",
+        "Create an Amazon Route 53 simple record that returns both load balancer DNS names for the client to choose from."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Latency-based routing answers with the Region that has the lowest measured network latency for each user, and health checks remove an unhealthy Region from the answers.",
+        "Geography is not the same as network latency, so some users would be sent to the slower Region.",
+        "An even split sends half of the users to the slower Region.",
+        "A simple record has no health checks, and clients do not pick the faster Region."
+      ]
+    },
+    {
+      "id": "d3-29",
+      "d": 3,
+      "q": "A company has 45 VPCs across several accounts in one Region and connects them to two on-premises data centers through AWS Site-to-Site VPN. It manages hundreds of VPC peering connections and route table entries today, and every new VPC needs new peering connections to all of the others. The company expects to add 20 more VPCs this year.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Create an AWS Transit Gateway, share it with the accounts through AWS Resource Access Manager. Attach every VPC and VPN connection to it.",
+        "Keep VPC peering. Create the new peering connections and route table entries with an AWS CloudFormation template for each new VPC that is added.",
+        "Create a transit VPC with virtual router appliances on Amazon EC2 instances that every VPC connects to through VPN.",
+        "Merge all workloads into one large VPC with many subnets to remove the need for peering."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A transit gateway is a regional hub. Each VPC and VPN connects once, and routing between them is managed in the transit gateway route tables instead of in a full mesh of peering connections.",
+        "Templates help, but the number of peering connections still grows with every VPC, and peering is not transitive for the VPN.",
+        "The company would run, patch, and scale the router instances itself.",
+        "Merging accounts' workloads into one VPC breaks account isolation and is a large migration."
+      ]
+    },
+    {
+      "id": "d3-30",
+      "d": 3,
+      "q": "A company moves several terabytes between its data center and a VPC every day and needs consistent bandwidth and latency that the internet cannot provide. If the primary dedicated connection fails, traffic must keep flowing, even at lower performance, and the company wants to avoid paying for a second dedicated circuit.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Order an AWS Direct Connect dedicated connection and create a private virtual interface to the VPC.",
+        "Add AWS Site-to-Site VPN to the same virtual private gateway as a backup path for the Direct Connect connection.",
+        "Order a second AWS Direct Connect dedicated connection at another Direct Connect location as the backup path.",
+        "Create an AWS Client VPN endpoint as the backup path for the data center's servers. Install the client software on each server.",
+        "Turn on S3 Transfer Acceleration for the daily transfers to give them a second network path. Use the accelerate endpoint for each transfer."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Direct Connect provides a private, dedicated link with consistent bandwidth and latency for daily bulk transfers.",
+        "A VPN over the internet is a low-cost backup that takes over through BGP routing if the Direct Connect link fails.",
+        "A second dedicated connection gives the best resilience, but the company wants to avoid paying for a second circuit.",
+        "Client VPN connects individual users and devices, not a data center network.",
+        "Transfer Acceleration applies only to Amazon S3 transfers, not to traffic into a VPC."
+      ]
+    },
+    {
+      "id": "d3-31",
+      "d": 3,
+      "q": "A company's VPC uses the 10.0.0.0/24 CIDR block, and its subnets have almost run out of private IPv4 addresses as the company adds containers that each get their own address. The VPC is peered with other VPCs that use 10.1.0.0/16 and 10.2.0.0/16. The company needs many more addresses without recreating the VPC or moving existing workloads.\n\nWhat should a solutions architect do to meet these requirements?",
+      "o": [
+        "Add a secondary IPv4 CIDR block, such as 10.3.0.0/16, that no peered VPC uses. Create new subnets in it.",
+        "Change the VPC's primary CIDR block from 10.0.0.0/24 to 10.0.0.0/16 to make the existing subnets larger.",
+        "Add a secondary IPv4 CIDR block of 10.1.0.0/16 to match the peered VPC and create new subnets in it.",
+        "Create a new VPC with a larger CIDR block. Connect it to the old VPC with VPC peering to share the extra IP addresses with it."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A VPC can take secondary IPv4 CIDR blocks, and new subnets in a non-overlapping block add addresses without touching existing workloads or peering.",
+        "A VPC's primary CIDR block cannot be changed after the VPC is created.",
+        "Overlapping CIDR blocks break routing to the peered VPC and are not allowed with an active peering connection.",
+        "A peered VPC does not share its addresses, and workloads would have to move to it."
+      ]
+    },
+    {
+      "id": "d3-32",
+      "d": 3,
+      "q": "A financial data provider streams market prices over a custom TCP protocol to thousands of clients. The service must handle millions of new connections each second during market opens, add as little latency as possible, and keep the clients' source IP addresses visible to the servers. The servers run on Amazon EC2 instances in three Availability Zones.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Use a Network Load Balancer with TCP listeners in front of the servers. Register the servers as targets.",
+        "Use an Application Load Balancer with HTTPS listeners in front of the servers. Turn on cross-zone load balancing.",
+        "Use a Gateway Load Balancer to spread the TCP connections across the servers. Register the servers as targets of the load balancer.",
+        "Use an Amazon CloudFront distribution with the servers as a custom origin. Turn off caching for the stream paths."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A Network Load Balancer works at layer 4, handles millions of requests each second with very low latency, and can preserve the client source IP address.",
+        "An Application Load Balancer handles HTTP and HTTPS at layer 7, not a custom TCP protocol, and it adds more processing time.",
+        "A Gateway Load Balancer is for deploying network appliances such as firewalls, not for serving clients.",
+        "CloudFront delivers HTTP content. It does not proxy a custom TCP streaming protocol."
+      ]
+    },
+    {
+      "id": "d3-33",
+      "d": 3,
+      "q": "A factory runs a control application that must respond to machines on the factory floor within a few milliseconds. Local regulations also require production data to stay on site. The company wants to use the same AWS services, APIs, and tools that it uses in the cloud and to have AWS manage the hardware.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Install AWS Outposts in the factory and run the application on Amazon EC2 instances on the Outpost.",
+        "Run the application on Amazon EC2 in the nearest AWS Region and connect the factory with AWS Direct Connect.",
+        "Run the application in an AWS Wavelength Zone of the factory's mobile carrier.",
+        "Run the application on servers that the company buys and manages in the factory. Send copies of the data to Amazon S3."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Outposts brings AWS-managed infrastructure and the same AWS APIs on premises, so the application runs next to the machines and the data stays on site.",
+        "A Region adds network latency that can exceed a few milliseconds, and the data would leave the site.",
+        "Wavelength Zones sit in carrier networks, not in the factory, so data still leaves the site.",
+        "The company would manage its own hardware and lose the AWS APIs and tools that it wants."
+      ]
+    },
+    {
+      "id": "d3-34",
+      "d": 3,
+      "q": "A company must inspect all traffic that enters its VPCs from the internet with a third-party firewall appliance from AWS Marketplace. The appliances must scale out with traffic, be highly available across Availability Zones, and be transparent to the applications behind them. The security team wants to run the appliances in one central inspection VPC.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Deploy the appliances behind a Gateway Load Balancer. Route inbound traffic through Gateway Load Balancer endpoints.",
+        "Deploy the appliances behind a Network Load Balancer. Point the applications' DNS names at the load balancer.",
+        "Deploy the appliances behind an Application Load Balancer. Add a listener rule for each application.",
+        "Deploy one appliance in each VPC. Set it as the default route in each public subnet's route table."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A Gateway Load Balancer spreads traffic across a fleet of appliances, keeps flows on the same appliance, and is inserted transparently through routing with its endpoints.",
+        "A Network Load Balancer changes the destination of traffic and does not insert appliances transparently in the routing path.",
+        "An Application Load Balancer handles HTTP requests only and cannot pass all traffic through a firewall fleet.",
+        "One appliance in each VPC does not scale with traffic and fails if its instance or zone fails."
+      ]
+    },
+    {
+      "id": "d3-35",
+      "d": 3,
+      "q": "A weather service exposes a REST API on Amazon API Gateway that calls an AWS Lambda function, which queries a database. Most requests ask for the same forecast for the same city, and forecasts change every 10 minutes. The database is overloaded at peak times, and responses are slow. The company wants to reduce the load on the database without changing the API.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Turn on API Gateway caching for the stage, with the city in the cache key and a TTL of up to 10 minutes.",
+        "Increase the memory of the Lambda function to make each database query run faster and return the forecast sooner.",
+        "Turn on API Gateway throttling for the stage to limit the number of requests that reach the database.",
+        "Add an Amazon SQS queue between API Gateway and the Lambda function to smooth out the requests."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The stage cache answers repeated requests without calling the function or the database. Caching by city with a TTL that matches the forecast interval keeps answers fresh.",
+        "More memory may speed up the function a little, but the database still answers every repeated request.",
+        "Throttling protects the database by rejecting requests, which makes the experience worse instead of faster.",
+        "A queue makes the API asynchronous, so callers would not get the forecast in the response."
+      ]
+    },
+    {
+      "id": "d3-36",
+      "d": 3,
+      "q": "A company builds an augmented reality app for phones on a 5G mobile network. Parts of the app must run on servers with single-digit millisecond latency to the phones, and the company wants to use Amazon EC2 and the usual AWS tools. The mobile carrier is an AWS partner. The app's other components can stay in the nearest AWS Region.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Deploy the latency-sensitive parts on EC2 instances in an AWS Wavelength Zone in the carrier's network. Keep the other components in the parent Region.",
+        "Deploy the latency-sensitive parts on EC2 instances in the AWS Region nearest to most users. Use the largest instance size for the lowest latency.",
+        "Deploy the latency-sensitive parts on AWS Lambda functions behind an Amazon CloudFront distribution.",
+        "Deploy the latency-sensitive parts on EC2 instances in a cluster placement group in the nearest Region. Use instance types with enhanced networking."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Wavelength Zones place AWS compute at the edge of the carrier's network, so traffic from phones reaches the application without leaving the mobile network.",
+        "Traffic from phones must cross the internet to reach a Region, which adds latency.",
+        "CloudFront speeds up web content, but compute in a Region still sits far from the 5G network.",
+        "A placement group lowers latency between instances, not between phones and the Region."
+      ]
+    },
+    {
+      "id": "d3-37",
+      "d": 3,
+      "q": "A company collects JSON events from thousands of devices and must land them in Amazon S3 within a few minutes for analysis with Amazon Athena. The analysts want the data in Apache Parquet format to reduce the amount of data that each query scans. The company does not want to write or run conversion code.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Send the events to Amazon Data Firehose with record format conversion to Parquet, using a schema from the AWS Glue Data Catalog.",
+        "Send the events to Amazon Data Firehose in JSON format. Run an AWS Glue job each hour that converts the new files to Parquet.",
+        "Send the events to Amazon Kinesis Data Streams. Run a fleet of Amazon EC2 consumers that write Parquet files to Amazon S3.",
+        "Send the events to Amazon SQS. Have an AWS Lambda function batch the messages and write Parquet files to Amazon S3."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Firehose buffers the stream, converts JSON to Parquet with the schema from the Data Catalog, and delivers files to S3, with no code for the company to write or run.",
+        "This works, but it adds an hourly job to maintain and delays the Parquet data beyond a few minutes.",
+        "The company would write and run the consumer code and servers.",
+        "The company would write and maintain the batching and conversion code."
+      ]
+    },
+    {
+      "id": "d3-38",
+      "d": 3,
+      "q": "Analysts query 3 years of CSV sales data in Amazon S3 with Amazon Athena. Almost every query filters on a date range of a few days, but each query scans the whole dataset, which is slow. The company wants faster queries that scan less data, and the data lands in S3 as new CSV files every day.\n\nWhich combination of steps will meet these requirements? (Select TWO.)",
+      "o": [
+        "Use an AWS Glue ETL job to convert the CSV files to a columnar format such as Apache Parquet.",
+        "Store the converted data in Amazon S3 partitioned by date. Register the partitions in the AWS Glue Data Catalog.",
+        "Compress the CSV files with gzip but keep them in the same flat layout in Amazon S3.",
+        "Move the data to S3 Glacier Flexible Retrieval to reduce the cost of each query.",
+        "Run the queries on a larger Athena workgroup to scan the CSV files faster. Increase the query timeout for each analyst."
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Columnar formats let Athena read only the columns that a query needs, which cuts scanned data and speeds up queries.",
+        "Date partitions let Athena skip every partition outside the query's date range.",
+        "Compression reduces the bytes read, but Athena still reads every file and every column.",
+        "Athena cannot query objects in Glacier Flexible Retrieval without a restore first.",
+        "Workgroups manage settings and costs. They do not reduce the data that a query scans."
+      ]
+    },
+    {
+      "id": "d3-39",
+      "d": 3,
+      "q": "A security team stores VPC flow logs and Application Load Balancer access logs in Amazon S3. A few times each month, analysts need to run ad hoc SQL queries over months of logs during an investigation. The team does not want to load the data into a database or manage any servers.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Define tables for the logs in the AWS Glue Data Catalog and query them in place with Amazon Athena.",
+        "Load the logs into an Amazon Redshift provisioned cluster each night and run the queries there.",
+        "Launch an Amazon EMR cluster with Apache Hive for each investigation and query the logs with HiveQL.",
+        "Define tables for the logs in the AWS Glue Data Catalog. Query them from an Amazon Redshift provisioned cluster that runs all the time."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Athena is serverless and queries data in S3 with standard SQL, and the team pays only for the queries that it runs.",
+        "This loads the data into a database and keeps a cluster running for occasional queries.",
+        "An EMR cluster is a set of servers to start, size, and shut down for each investigation.",
+        "Redshift can query the data in S3 through the catalog, but a cluster that runs all the time is a server to manage and pay for, for a few investigations each month."
+      ]
+    },
+    {
+      "id": "d3-40",
+      "d": 3,
+      "q": "A company is building a data lake in Amazon S3 that several teams query with Amazon Athena. The finance team may see all columns of the sales table, but the marketing team must not see the customer email and phone columns, and some analysts may see only rows for their own country. The company wants to manage these permissions in one place.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Register the data lake with AWS Lake Formation and grant table, column, and row-level permissions to each team.",
+        "Create a separate copy of the sales table in Amazon S3 for each team with the hidden columns removed.",
+        "Write S3 bucket policies that deny the marketing team access to the objects that hold the email and phone columns.",
+        "Register the data lake with AWS Lake Formation. Grant each team access to whole tables only."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Lake Formation manages fine-grained permissions on Data Catalog tables, including column and row filters, and Athena enforces them, all in one place.",
+        "Copies multiply storage and quickly fall out of sync, and they are hard to manage for row-level rules.",
+        "Columns are not stored as separate objects, so bucket policies cannot hide individual columns.",
+        "Table-level grants would show the marketing team the email and phone columns, and they cannot limit analysts to their own country's rows."
+      ]
+    },
+    {
+      "id": "d3-41",
+      "d": 3,
+      "q": "Business users want interactive dashboards with charts of daily sales and inventory, built on data in Amazon Athena and Amazon Redshift. The dashboards must refresh on a schedule, be shared with hundreds of users who do not have AWS accounts, and need no servers for the company to manage.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Build the dashboards in AWS Quick Sight, connect them to Athena and Redshift. Share them with the users.",
+        "Build the dashboards in Amazon Managed Grafana and give each business user an IAM user to sign in.",
+        "Export the data to CSV files in Amazon S3 each day, and email the files to the users to build their own charts.",
+        "Run an open source dashboard tool on Amazon EC2 instances. Give the users a shared sign-in."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Quick Sight is a managed business intelligence service that connects to Athena and Redshift, refreshes data on a schedule, and shares dashboards with many readers.",
+        "Managed Grafana focuses on operational metrics, and IAM users for hundreds of business users are hard to manage.",
+        "Users would build their own charts by hand, which is not an interactive dashboard.",
+        "The company would manage servers, and a shared sign-in is insecure."
+      ]
+    },
+    {
+      "id": "d3-42",
+      "d": 3,
+      "q": "A company must move 500 TB of files from an on-premises NFS server to Amazon EFS over a 10 Gbps AWS Direct Connect link. The copy must run while the files are still changing, verify data integrity, and finish with a final incremental sync during a short cutover. The team does not want to write copy scripts.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Deploy an AWS DataSync agent on premises. Run a task from the NFS share to the EFS file system, with incremental runs until cutover.",
+        "Mount the EFS file system on premises over Direct Connect. Copy the files with rsync from a cron job on a server until the cutover.",
+        "Deploy Amazon S3 File Gateway on premises, copy the files to it. Move the data from Amazon S3 to EFS.",
+        "Use AWS Transfer Family to create an SFTP endpoint for EFS, and upload the files over SFTP from the NFS server."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "DataSync moves data online from NFS to EFS, uses the network efficiently, verifies integrity, and copies only changed files on later runs, with no scripts to write.",
+        "rsync works, but the team would write and run the scripts and handle integrity checks and retries itself.",
+        "This adds an extra copy through S3 and another step to reach EFS.",
+        "SFTP uploads are slow for 500 TB and need scripts to handle changed files."
+      ]
+    },
+    {
+      "id": "d3-43",
+      "d": 3,
+      "q": "A company runs Apache Kafka on a self-managed cluster in its data center for event streaming between dozens of applications. It is moving those applications to AWS. The applications use Kafka client libraries and topics that the teams want to keep, and the company no longer wants to run Kafka brokers and ZooKeeper nodes itself.\n\nWhich solution will meet these requirements in the MOST operationally efficient way?",
+      "o": [
+        "Move the topics to Amazon MSK clusters. Point the existing Kafka clients at the MSK brokers.",
+        "Migrate the topics to Amazon Kinesis Data Streams and change each application to use the Kinesis client library.",
+        "Install Apache Kafka on Amazon EC2 instances in three Availability Zones and move the topics to them.",
+        "Migrate the topics to Amazon SQS queues and change each application to use the SQS API."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "MSK runs Apache Kafka as a managed service, so the applications keep their Kafka clients and topics while AWS runs the brokers.",
+        "Kinesis has a different API, so every application would change.",
+        "The company would still run and patch the Kafka brokers.",
+        "SQS is a queue, not a Kafka stream, and every application would change."
+      ]
+    },
+    {
+      "id": "d3-44",
+      "d": 3,
+      "q": "A marketing team wants a copy of opportunity and account data from Salesforce in Amazon S3 every hour for analysis. The transfer must be encrypted and must not cross the public internet where possible. The team has no developers and wants to set this up in the console. About 50,000 records change each day.\n\nWhich solution will meet these requirements with the LEAST operational overhead?",
+      "o": [
+        "Create an Amazon AppFlow flow from Salesforce to Amazon S3 that runs every hour.",
+        "Write an AWS Lambda function that calls the Salesforce API every hour and writes the results to Amazon S3.",
+        "Export the data from Salesforce by hand each hour and upload the files to Amazon S3 in the console.",
+        "Run an AWS Glue job every hour with a custom script that reads from the Salesforce API."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AppFlow is a managed integration service that moves data from software as a service (SaaS) applications such as Salesforce to S3 on a schedule, with encryption and no code.",
+        "The team has no developers to write and maintain the function.",
+        "Hourly manual exports are not practical and are easy to miss.",
+        "A custom script needs developers to write and maintain it."
+      ]
+    },
+    {
+      "id": "d3-45",
+      "d": 3,
+      "q": "An online store wants its product search to support full-text search with relevance ranking, misspellings, and filters by brand and price across 20 million products. Searches must return in under 100 milliseconds. Product data lives in Amazon DynamoDB, and the current search uses Scan operations that are slow. Search results may lag behind product changes by a few seconds.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Index the product data in Amazon OpenSearch Service and send search queries to the OpenSearch domain. Update the index from DynamoDB Streams.",
+        "Add global secondary indexes on the product name, brand, and price attributes of the DynamoDB table.",
+        "Export the products to Amazon S3 and run the searches with Amazon Athena. Partition the data by brand.",
+        "Cache the full product table in Amazon ElastiCache and scan the cache for matches. Refresh the cache every few minutes."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "OpenSearch Service is built for full-text search with relevance scoring, fuzzy matching, and filtering at low latency over large catalogs.",
+        "Secondary indexes support exact key lookups, not full-text search with relevance or misspellings.",
+        "Athena queries take seconds and do not rank results by relevance.",
+        "Scanning 20 million items in a cache for each search is still slow and has no relevance ranking."
+      ]
+    },
+    {
+      "id": "d3-46",
+      "d": 3,
+      "q": "A data engineering team receives new CSV and JSON datasets in Amazon S3 from partners every week. The file layouts sometimes change. Analysts must be able to query each dataset with Amazon Athena soon after it arrives, without the engineers defining every table schema by hand. Each dataset lands under its own prefix in one bucket.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Schedule an AWS Glue crawler on the S3 locations to infer the schemas and update the AWS Glue Data Catalog tables.",
+        "Write the CREATE TABLE statement for each new dataset in the Athena query editor when the partner sends it.",
+        "Load each new dataset into an Amazon RDS for PostgreSQL database first, where the database engine detects the columns automatically.",
+        "Store a JSON schema file next to each dataset in Amazon S3 for Athena to read."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A crawler reads the data, infers the schema, and creates or updates Data Catalog tables, including when the layout changes, so Athena can query new data quickly.",
+        "Writing every schema by hand is exactly the work that the team wants to avoid.",
+        "RDS does not detect columns automatically, and loading data first adds work and delay.",
+        "Athena reads table definitions from the Data Catalog, not from schema files next to the data."
+      ]
+    },
+    {
+      "id": "d3-47",
+      "d": 3,
+      "q": "A company runs a machine learning inference service that classifies images. On general purpose instances, each request takes 2 seconds of CPU time, and the company needs results in under 200 milliseconds at a steady rate of thousands of images each minute. The model framework supports NVIDIA GPUs. The team can change the instance type in the launch template without code changes.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Run the inference service on accelerated computing EC2 instances with NVIDIA GPUs, such as the G family.",
+        "Run the inference service on memory optimized EC2 instances with more memory for each vCPU. Load the model into memory at startup.",
+        "Run the inference service on burstable T family EC2 instances in unlimited mode. Add more instances during peaks.",
+        "Run the inference service on storage optimized EC2 instances with local NVMe storage. Cache the model on the local disk."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "GPU instances run the model's parallel math far faster than CPUs, which brings inference time down to the required range at a steady rate.",
+        "More memory does not speed up computation that is limited by CPU.",
+        "Burstable instances give a CPU baseline that is too low for steady, heavy computation.",
+        "Fast local storage does not speed up model computation."
+      ]
+    },
+    {
+      "id": "d3-48",
+      "d": 3,
+      "q": "A gaming company has a global player base and runs its game API in us-east-1 behind an Application Load Balancer. Players far from the Region see high latency and packet loss over the public internet, and the API uses HTTPS and long-lived WebSocket connections that cannot be cached. The company wants to improve performance without deploying to new Regions.\n\nWhich solution will meet these requirements?",
+      "o": [
+        "Add an AWS Global Accelerator accelerator with the Application Load Balancer as its endpoint. Give players the accelerator's DNS name.",
+        "Add an Amazon CloudFront distribution that caches the API responses for 24 hours at edge locations.",
+        "Add Amazon Route 53 latency-based routing records for the Application Load Balancer. Add health checks for the load balancer.",
+        "Add S3 Transfer Acceleration to the API endpoint to route traffic through edge locations. Give players the accelerated endpoint name."
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Global Accelerator brings player traffic onto the AWS global network at the nearest edge location, which reduces latency and packet loss for dynamic traffic that cannot be cached.",
+        "The API responses cannot be cached, so long caching would serve wrong data, and caching does not help WebSocket traffic.",
+        "With one Region, latency-based routing has only one answer to give.",
+        "Transfer Acceleration works only for Amazon S3 buckets."
+      ]
+    }
+  ]
+}

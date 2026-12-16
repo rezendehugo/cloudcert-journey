@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/nastaso/cloudcertprep",
+  "commitSha": "9367b00d9f5b39676f4ec3413304d91a7dccbbfb",
+  "importedAt": "2026-09-24",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Alex Santonastaso",
+  "disclaimer": "CloudCertPrep and this study app are not affiliated with or endorsed by Amazon Web Services.",
+  "certifications": {
+    "aif-c01": { "questionCount": 419, "domains": [133, 80, 104, 54, 48] },
+    "clf-c02": { "questionCount": 1050, "domains": [187, 247, 384, 232] }
+  }
+}

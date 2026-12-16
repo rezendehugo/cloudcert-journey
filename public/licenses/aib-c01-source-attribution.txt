@@ -1,0 +1,8 @@
+AIB-C01 question bank source attribution
+
+340 questions from https://github.com/zghanw/aws-ai-business-strategist
+Pinned source commit: 233c7725dc9ff2e6e04158337d52632b80afa8f9
+Source files: data/d1.js, data/d2.js, data/d3.js, data/d4.js
+Copyright © 2026 zghanw. Distributed under the MIT License; see zghanw-aib-mit.txt.
+
+This study app and the upstream repository are independent and are not affiliated with, endorsed by, or sponsored by Amazon Web Services. AWS is a trademark of Amazon.com, Inc. or its affiliates.

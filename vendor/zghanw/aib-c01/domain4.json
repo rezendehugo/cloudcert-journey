@@ -1,0 +1,1733 @@
+{
+  "repository": "https://github.com/zghanw/aws-ai-business-strategist",
+  "commit": "233c7725dc9ff2e6e04158337d52632b80afa8f9",
+  "domainId": 4,
+  "sourcePath": "data/d4.js",
+  "verifiedAt": "2026-09-30",
+  "questions": [
+    {
+      "id": "d4-01",
+      "d": 4,
+      "q": "A company wants to assess whether it is ready to adopt AI at scale. The CIO proposes an assessment of the company's cloud infrastructure and data platforms.\n\nHow should the company expand the assessment scope?",
+      "o": [
+        "Assess people, process, technology, and governance, including leadership and culture",
+        "Assess only the AI budget, because funding is the main constraint on AI adoption",
+        "Assess only the vendors that have proposed AI products to the company this year",
+        "Assess only the technology, but assess it in more depth across every single business unit"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI readiness is multi-dimensional. The exam guide lists dimensions such as leadership alignment, data quality, cultural preparedness, technical infrastructure, and governance frameworks. Gaps in any of these can block value.",
+        "Budget matters, but funding alone does not make a company ready. Skills, data, processes, and governance can each block adoption.",
+        "Vendor proposals describe products, not the company's readiness. They do not reveal internal capability gaps.",
+        "More technology detail still misses people, process, and governance. Many AI initiatives fail for organizational reasons rather than technical ones."
+      ]
+    },
+    {
+      "id": "d4-02",
+      "d": 4,
+      "q": "A readiness assessment finds strong executive interest and a modern cloud platform. Customer data is spread across sales, marketing, support, and finance systems. Each system defines a customer differently, and no one owns the data.\n\nWhat should the company prioritize before building customer-facing AI?",
+      "o": [
+        "Establish data ownership, common definitions, quality standards, and governed sharing",
+        "Deploy the AI now, because the modern platform can compensate for inconsistent data",
+        "Buy more compute capacity so that the AI can process all four systems at once",
+        "Select the largest foundation model available to make up for the data quality issues"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI can only be as good as the data it can access. Clear ownership, shared definitions, quality standards, and governed sharing across the silos give AI a complete and consistent view of the customer.",
+        "A modern platform does not fix inconsistent definitions or missing ownership. The AI would learn from conflicting data.",
+        "Compute capacity is not the constraint. More compute processes inconsistent data faster but does not make it consistent.",
+        "Model size cannot resolve conflicting customer definitions. Poor data limits any model's results."
+      ]
+    },
+    {
+      "id": "d4-03",
+      "d": 4,
+      "q": "A company is evaluating data readiness for its first AI initiative.\n\nWhich dimensions should the evaluation cover? (Select TWO.)",
+      "o": [
+        "Data quality: accuracy, completeness, consistency, and timeliness",
+        "Accessibility and governance, including ownership and the right to use the data",
+        "The visual design of the dashboards that display the data to business users",
+        "The total number of databases that the company operates across all regions",
+        "Whether all of the data was created within the last seven calendar days"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Data quality determines whether AI outputs can be trusted. Inaccurate, incomplete, inconsistent, or outdated data produces unreliable results.",
+        "Data must be accessible to the teams that need it, have clear owners, and be legally and appropriately usable for the intended purpose.",
+        "Dashboard design affects presentation, not whether the data is ready for AI.",
+        "The number of databases says nothing about quality or accessibility. More databases can even mean more silos.",
+        "Recency matters only as it relates to the use case. Historical data is often essential for training."
+      ]
+    },
+    {
+      "id": "d4-04",
+      "d": 4,
+      "q": "A company's AI program has stalled. Departments run disconnected pilots. No one can reallocate budget between departments or resolve conflicts over shared data.\n\nWhat is MOST likely missing?",
+      "o": [
+        "Executive sponsorship and leadership alignment on AI priorities",
+        "A larger foundation model for every department's pilot projects",
+        "More pilots in each department to build additional momentum",
+        "A new programming language standard for all AI development"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Executive sponsorship provides strategic direction, funding authority, and the power to resolve cross-functional conflicts. Without it, AI efforts fragment into isolated pilots.",
+        "Model size does not solve budget or data conflicts between departments. The problem is organizational.",
+        "More disconnected pilots would add to the fragmentation. The program needs direction, not more pilots.",
+        "A coding standard is a technical detail. It does not give anyone authority over budgets or data conflicts."
+      ]
+    },
+    {
+      "id": "d4-05",
+      "d": 4,
+      "q": "A company plans to introduce AI into its operations team's workflows. Employees fear that the AI will eliminate their jobs, and early adoption is low.\n\nWhich leadership response is MOST effective?",
+      "o": [
+        "Mandate use of the AI tool, and track each employee's compliance on a weekly basis",
+        "Explain the reasons, timeline, and role changes, and involve staff in the design",
+        "Delay all communication until the rollout is complete to avoid raising concerns",
+        "Promise that no roles will change, regardless of the actual rollout plan"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Mandates without explanation deepen distrust. Compliance tracking can raise usage numbers while increasing resistance.",
+        "Transparent communication about why AI is introduced, when changes will happen, and how roles will change addresses workforce concerns directly. Involving employees in the design, with training and feedback channels, builds trust and adoption.",
+        "Silence lets rumors and fear grow. The exam guide stresses transparent communication about timelines and effects on roles.",
+        "False reassurance backfires when roles do change. It damages trust in leadership."
+      ]
+    },
+    {
+      "id": "d4-06",
+      "d": 4,
+      "q": "A company wants to speed up AI adoption across its business units. It plans to ask respected employees in each team to promote AI use, share success stories, collect feedback, and help colleagues.\n\nWhat is this approach called?",
+      "o": [
+        "An AI champions network",
+        "A shadow AI program",
+        "A model distillation program",
+        "An AI center of excellence (CoE)"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI champions are peer advocates embedded in teams. They spread practical know-how, identify use cases, surface concerns, and maintain momentum. The exam guide pairs AI champions with executive sponsorship.",
+        "Shadow AI is the use of unapproved AI tools. It is a risk to manage, not an adoption strategy.",
+        "Model distillation trains a smaller model from a larger one. It is a technical technique, not a change management approach.",
+        "An AI CoE is a central team that sets standards and enables adoption. The scenario describes peers embedded in each team, which is a champions network. The two often work together."
+      ]
+    },
+    {
+      "id": "d4-07",
+      "d": 4,
+      "q": "A company is establishing an AI center of excellence (CoE) to support scaling.\n\nWhich responsibilities are typical of an AI CoE? (Select TWO.)",
+      "o": [
+        "Defining standards, best practices, reusable patterns, and governance guidance",
+        "Enabling teams through training, knowledge sharing, and use-case prioritization",
+        "Building every AI solution itself, with no involvement from business units",
+        "Blocking all AI use that happens anywhere outside of the CoE's own projects",
+        "Taking over contract review and other responsibilities of the legal department"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "An AI CoE centralizes expertise to standardize adoption. Standards, reusable patterns, and governance guidance help teams build consistently and safely.",
+        "CoEs enable the business. Training, knowledge sharing, prioritization support, and vendor evaluation speed up adoption across teams.",
+        "A CoE that builds everything becomes a bottleneck. Mature CoEs often use a hub-and-spoke model in which business units build with CoE guidance.",
+        "Blocking all outside use stops the business from adopting AI. CoEs enable adoption within governance rather than prohibiting it.",
+        "Legal responsibilities stay with the legal team. A CoE works with legal on AI governance but does not replace it."
+      ]
+    },
+    {
+      "id": "d4-08",
+      "d": 4,
+      "q": "A proof of concept (POC) for AI document processing worked well on 50 test documents. Leadership wants to deploy it to 20,000 users next week. No production support process, monitoring, or cost estimate at full volume exists.\n\nWhat should the company do FIRST?",
+      "o": [
+        "Deploy to all 20,000 users next week, because the POC proved that it works",
+        "Confirm production readiness, then roll out in phases measured against baseline metrics",
+        "Cancel the project, because a POC can never predict how production will perform",
+        "Repeat the POC on the same 50 documents to confirm the original results"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "A POC answers whether a solution can work. It does not prove that the solution can run reliably, safely, and economically for 20,000 users.",
+        "Production readiness covers security and governance approval, cost at full volume, monitoring, support processes, and user training. A phased rollout measured against baseline metrics then limits risk.",
+        "A POC is meant to reduce uncertainty, not to predict everything. The gaps can be fixed before a phased rollout.",
+        "Repeating the POC on the same documents adds no new information about production readiness."
+      ]
+    },
+    {
+      "id": "d4-09",
+      "d": 4,
+      "q": "A company wants to scale AI across the enterprise. Two executives disagree. One wants a single, company-wide deployment. The other wants a phased approach.\n\nWhich approach BEST reflects how successful organizations typically scale AI?",
+      "o": [
+        "A single enterprise-wide deployment, so that every team starts at the same time",
+        "Iterative phases that move from experiments to launch to scale with feedback",
+        "Waiting to deploy anything until every employee has completed advanced AI training",
+        "Copying another company's published AI roadmap exactly, one step at a time"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "A single large deployment concentrates risk. Problems appear everywhere at once, with no chance to learn first.",
+        "Iterative approaches identify opportunities, run controlled experiments, launch successful ones, and scale with measurement and feedback. The exam guide describes phases such as envision, experiment, launch, and scale.",
+        "Waiting for universal expertise delays value indefinitely. Skills grow alongside adoption.",
+        "Another company's roadmap reflects its own strategy, data, and readiness. It may not fit this company."
+      ]
+    },
+    {
+      "id": "d4-10",
+      "d": 4,
+      "q": "A company scaled its first AI solution successfully. Five more business units now want similar solutions. Each unit plans to build its own solution from scratch.\n\nWhich approach will MOST improve the speed and consistency of these deployments?",
+      "o": [
+        "Let each unit rebuild its own solution from scratch to fit its specific needs",
+        "Create reusable platforms, approved models, guardrails, and templates",
+        "Stop documenting solutions so that teams can deliver more quickly",
+        "Skip monitoring in the new units to reduce their operating costs"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Rebuilding from scratch repeats effort and produces inconsistent controls across units.",
+        "Reusable platforms, approved models, guardrail configurations, data pipelines, and governance templates shorten time to value and keep deployments consistent and compliant. Providing them is a common role of an AI center of excellence or platform team.",
+        "Documentation is what makes solutions reusable. Removing it slows every later deployment.",
+        "Monitoring detects drift, cost overruns, and failures. Skipping it creates risk that grows with each deployment."
+      ]
+    },
+    {
+      "id": "d4-11",
+      "d": 4,
+      "q": "A readiness assessment finds that a company lacks AI and data skills. The company wants to close the gap within a year while starting priority AI projects now.\n\nWhich approach will meet these requirements?",
+      "o": [
+        "Hire external experts for every AI role, and stop training existing staff",
+        "Combine upskilling, targeted hiring, and partners while skills build",
+        "Buy AI tools first, and assume that the skills will develop on their own",
+        "Wait until local universities produce more graduates with AI skills"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Hiring for every role is slow and expensive, and it ignores existing staff who know the business.",
+        "Capability gaps close fastest through a blend of levers. Upskilling builds broad literacy, targeted hiring fills critical roles, and partners deliver priority projects now while internal skills grow.",
+        "Tools without skills lead to poor adoption and failed projects.",
+        "Waiting does not meet the one-year goal or allow projects to start now."
+      ]
+    },
+    {
+      "id": "d4-12",
+      "d": 4,
+      "q": "A company is adopting AI across all functions. The learning team must decide who receives AI literacy training.\n\nWhich audience should receive AI literacy training?",
+      "o": [
+        "Only data scientists, because they build the AI systems",
+        "Only executives, because they approve AI investments",
+        "All employees, with depth tailored to each role",
+        "Only the IT help desk, because it supports AI tools"
+      ],
+      "a": [
+        2
+      ],
+      "r": [
+        "Data scientists need deep technical skills, but everyone who uses or oversees AI needs basic literacy.",
+        "Executives need strategic understanding, but users and managers also need to use AI responsibly.",
+        "Broad AI literacy lets everyone use AI responsibly, spot opportunities, and understand limits. Leaders need strategy and governance depth, practitioners need technical depth, and all users need responsible-use training.",
+        "Help desk training supports the tools, but it does not prepare the employees who use AI every day."
+      ]
+    },
+    {
+      "id": "d4-13",
+      "d": 4,
+      "q": "A company redesigns knowledge work around a generative AI (GenAI) assistant. Leaders want a model for how employees and AI divide the work.\n\nWhich division of work is MOST appropriate?",
+      "o": [
+        "AI drafts and handles volume; people apply judgment and own the outcomes",
+        "AI replaces every role immediately, and people handle only customer complaints",
+        "People redo every AI output from scratch so that its quality is guaranteed",
+        "AI and people work on separate tasks that never interact with each other"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI often augments people rather than replacing them. It takes on repetitive, high-volume drafting, while people provide judgment, empathy, context, creativity, and accountability, and oversee the AI's output.",
+        "Immediate replacement ignores the value of human judgment and accountability. It also creates significant workforce and quality risk.",
+        "Redoing every output removes the efficiency gain. Review should be proportional to risk.",
+        "Separating the work misses the benefit of collaboration. People should oversee and improve the AI's output."
+      ]
+    },
+    {
+      "id": "d4-14",
+      "d": 4,
+      "q": "A company wants an AWS framework to plan and accelerate its cloud and AI transformation. The framework should organize guidance into perspectives such as Business, People, Governance, Platform, Security, and Operations.\n\nWhich framework fits this description?",
+      "o": [
+        "AWS Cloud Adoption Framework (AWS CAF)",
+        "AWS Well-Architected Cost Optimization Pillar",
+        "AWS shared responsibility model",
+        "AWS Pricing Calculator"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AWS CAF organizes transformation capabilities into six perspectives: Business, People, Governance, Platform, Security, and Operations. AWS extended it with guidance for AI, machine learning, and generative AI. It is an organizational transformation framework, not a technical service.",
+        "The Cost Optimization Pillar covers cost best practices for workloads. It does not organize transformation guidance into these six perspectives.",
+        "The shared responsibility model defines which security tasks AWS owns and which the customer owns. It is not a transformation framework.",
+        "AWS Pricing Calculator estimates costs. It provides no transformation guidance."
+      ]
+    },
+    {
+      "id": "d4-15",
+      "d": 4,
+      "q": "A transformation team maps its AI initiatives to the perspectives of the AWS Cloud Adoption Framework (AWS CAF).\n\nWhich item is NOT one of the six AWS CAF perspectives?",
+      "o": [
+        "People",
+        "Platform",
+        "Marketing",
+        "Governance"
+      ],
+      "a": [
+        2
+      ],
+      "r": [
+        "People is an AWS CAF perspective. It covers culture, organizational design, leadership, and workforce transformation.",
+        "Platform is an AWS CAF perspective. It covers the technical foundation for workloads.",
+        "The six AWS CAF perspectives are Business, People, Governance, Platform, Security, and Operations. Marketing is not one of them.",
+        "Governance is an AWS CAF perspective. It covers managing and overseeing cloud and AI initiatives, including responsible use of AI."
+      ]
+    },
+    {
+      "id": "d4-16",
+      "d": 4,
+      "q": "A company's AI transformation is slowed by resistance to change, skill gaps, and an organizational structure that does not support new ways of working.\n\nWhich AWS Cloud Adoption Framework (AWS CAF) perspective focuses on these issues?",
+      "o": [
+        "Platform",
+        "People",
+        "Operations",
+        "Security"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "The Platform perspective covers the technical foundation, such as architecture and infrastructure. It does not address culture or skills.",
+        "The People perspective covers culture, organizational structure, leadership, workforce skills, and change acceleration. It bridges technology and business.",
+        "The Operations perspective covers running and supporting workloads. It does not address resistance to change or organizational design.",
+        "The Security perspective covers protecting data and systems. It does not address culture or skills."
+      ]
+    },
+    {
+      "id": "d4-17",
+      "d": 4,
+      "q": "A business analytics team wants a generative AI (GenAI) workspace where business users can ask questions of company data and documents in natural language. Users also want dashboards and the ability to automate routine tasks. The team does not want to build a custom application.\n\nWhich AWS service is MOST appropriate?",
+      "o": [
+        "Amazon Quick",
+        "Amazon SageMaker AI",
+        "AWS Cost Explorer",
+        "Amazon Bedrock Knowledge Bases"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Amazon Quick is an AI-powered workspace for business users. It combines agentic chat and research over company data, business intelligence dashboards (Quick Sight), and workflow automation, with no custom application to build.",
+        "Amazon SageMaker AI is a platform for building, training, and deploying custom machine learning models. It requires technical teams and is not a ready-made workspace for business users.",
+        "AWS Cost Explorer analyzes AWS spending. It does not answer business questions about company data.",
+        "Amazon Bedrock Knowledge Bases provides managed retrieval-augmented generation (RAG) for developers who build applications. The team wants a ready-made workspace, not a component for a custom application."
+      ]
+    },
+    {
+      "id": "d4-18",
+      "d": 4,
+      "q": "Team 1 wants to build a generative AI (GenAI) application with foundation models (FMs) from several providers through one managed API, without managing infrastructure. Team 2 needs full control to build, train, and deploy custom machine learning (ML) models on its own data.\n\nWhich services fit Team 1 and Team 2, respectively?",
+      "o": [
+        "Amazon Bedrock; Amazon SageMaker AI",
+        "Amazon SageMaker AI; Amazon Bedrock",
+        "AWS Marketplace; AWS Cost Explorer",
+        "Amazon Quick; AWS Pricing Calculator"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Amazon Bedrock is the managed service for building GenAI applications with a choice of FMs through one API. Amazon SageMaker AI is the platform for building, training, customizing, and deploying ML models with more control.",
+        "This pairing reverses the two services. SageMaker AI suits custom ML work, and Bedrock suits managed access to FMs.",
+        "AWS Marketplace is for procuring third-party software, and AWS Cost Explorer analyzes spending. Neither builds GenAI applications or trains ML models.",
+        "Amazon Quick is a workspace for business users, and AWS Pricing Calculator estimates costs. Neither meets either team's requirements."
+      ]
+    },
+    {
+      "id": "d4-19",
+      "d": 4,
+      "q": "A company deployed an AI assistant six months ago. Usage is steady, but no one reviews its quality, and user complaints are handled informally. Leaders want the assistant's value to grow over time.\n\nWhich approach will meet this requirement?",
+      "o": [
+        "Leave the assistant unchanged, because AI systems do not need maintenance after launch",
+        "Measure results, collect user feedback, monitor quality and drift, improve, and re-measure",
+        "Review the assistant only if the vendor raises its prices at the next renewal",
+        "Rebuild the assistant from scratch every year with the newest available model"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "AI is not deploy-and-forget. Data and user needs change, and quality can drift without anyone noticing.",
+        "A continuous feedback loop of measuring, collecting feedback, monitoring, improving, and re-measuring sustains and grows value. The exam guide names continuous feedback mechanisms and success metrics as part of scaling.",
+        "Price changes are unrelated to quality. Waiting for a renewal leaves quality problems unaddressed.",
+        "Yearly rebuilds are costly and disruptive. They also ignore feedback between rebuilds."
+      ]
+    },
+    {
+      "id": "d4-20",
+      "d": 4,
+      "q": "A company is selecting its first generative AI (GenAI) pilot. The pilot must build credibility and momentum for a broader transformation.\n\nWhich candidate is MOST appropriate?",
+      "o": [
+        "A fully autonomous system that makes final credit decisions for all retail and business customers",
+        "A well-scoped use case with measurable value, ready data, and an engaged sponsor",
+        "The most technically complex use case available, to show the team's ambition",
+        "A use case with no defined success metrics, to keep the team's options open"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Autonomous credit decisions are high-risk and highly regulated. A first pilot should not carry that level of risk.",
+        "Early wins build credibility. A good first pilot has a clear problem, measurable value, accessible data, manageable risk, and a committed sponsor. The exam guide recommends starting with short-term wins.",
+        "Complexity raises the chance of failure. A failed first pilot damages momentum for the whole program.",
+        "Without success metrics, the company cannot show value. The pilot could not build credibility."
+      ]
+    },
+    {
+      "id": "d4-21",
+      "d": 4,
+      "q": "A company is forming a team to deliver an AI solution that processes customer data to automate parts of the claims process.\n\nWhich stakeholders are MOST important to include? (Select TWO.)",
+      "o": [
+        "Business process owners and end users from claims operations",
+        "Legal, compliance, risk, and security representatives",
+        "Only the external model provider's solution architects",
+        "Only the internal data science team, to move faster",
+        "No stakeholders outside IT until after the launch"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Business owners and end users ensure that the solution fits the real workflow and delivers value.",
+        "Customer data and claims decisions carry legal, compliance, and security risk. These experts make sure that the solution is safe and compliant. The exam guide lists legal and compliance among the expertise for cross-functional teams.",
+        "The provider can support the build, but it cannot represent the business, legal, or compliance needs.",
+        "A data science team alone lacks business and compliance perspectives. Speed gained early is lost to rework later.",
+        "Excluding stakeholders until launch leads to solutions that do not fit the business or meet requirements."
+      ]
+    },
+    {
+      "id": "d4-22",
+      "d": 4,
+      "q": "A company's AI activity consists of isolated experiments in different teams. There is no shared governance, data standards, or platform. Leaders want to move to production-grade AI.\n\nWhat is the MOST appropriate next step?",
+      "o": [
+        "Automate all business processes with AI as quickly as possible",
+        "Build shared foundations, and move the best pilots into production",
+        "Stop all experiments until a complete enterprise strategy is approved",
+        "Buy a different AI tool for every team to speed up experimentation"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Rushing to automate everything skips the foundations that production AI needs. It concentrates risk.",
+        "Maturity typically moves from experimentation to production to enterprise scale. Moving forward requires shared governance, data and platform standards, and a prioritized portfolio, followed by launching the most promising pilots.",
+        "Stopping all experiments loses momentum and learning. Foundations can be built while promising pilots continue.",
+        "More tools increase fragmentation. The company needs shared foundations, not more isolated experiments."
+      ]
+    },
+    {
+      "id": "d4-23",
+      "d": 4,
+      "q": "Middle managers are quietly discouraging their teams from using a new AI tool. The managers fear that the tool will expose inefficiencies in their departments.\n\nWhich action MOST effectively addresses this resistance?",
+      "o": [
+        "Bypass the managers, and communicate only with frontline staff",
+        "Engage managers as change leaders, with clear metrics and support",
+        "Remove the managers who resist from their current positions",
+        "Ignore the resistance, because adoption will happen on its own"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Bypassing managers undermines them and leaves the underlying fear unaddressed. Teams still take cues from their managers.",
+        "Managers strongly influence adoption. Engaging them early, clarifying how success will be measured and how their roles evolve, and giving them training and incentives turns resistance into sponsorship.",
+        "Removing managers creates fear across the organization and does not address the cultural barrier.",
+        "Resistance from managers blocks adoption. Ignoring it lets the problem continue."
+      ]
+    },
+    {
+      "id": "d4-24",
+      "d": 4,
+      "q": "A company wants to build a culture of responsible AI experimentation.\n\nWhich activities will help? (Select TWO.)",
+      "o": [
+        "Hackathons where teams prototype AI solutions within governance guardrails",
+        "Communities of practice where employees share AI use cases and lessons",
+        "Penalties for teams whose AI experiments do not succeed the first time",
+        "Keeping all AI knowledge within one central team to protect quality",
+        "A rule that prohibits employees from discussing AI tools at work"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Hackathons build skills and enthusiasm while keeping experimentation safe. The exam guide lists hackathons and proof of concept programs as workforce development approaches.",
+        "Communities of practice spread practical knowledge and lessons learned across the company.",
+        "Punishing failed experiments creates fear of failure, which the exam guide names as a cultural barrier.",
+        "Concentrating knowledge in one team limits learning and slows adoption.",
+        "Prohibiting discussion drives AI use underground and blocks shared learning."
+      ]
+    },
+    {
+      "id": "d4-25",
+      "d": 4,
+      "q": "A company is scaling an AI solution from one country to ten. Leaders want to protect the solution's value as it expands.\n\nWhich considerations are MOST important to maintain while scaling?",
+      "o": [
+        "Performance, cost, local compliance, reliability, and support processes",
+        "Only rollout speed, because early markets create competitive advantage",
+        "Only the number of users, because adoption is the main success metric",
+        "Only the model's parameter count, because larger models scale better"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Scaling expands users, geographies, and workloads, and it must preserve performance, cost efficiency, compliance with local rules, reliability, and support. New countries can bring new regulatory and data residency requirements.",
+        "Speed without controls can break compliance or reliability in new markets.",
+        "User numbers alone ignore cost, quality, and compliance. Adoption is one measure among several.",
+        "Model size does not address local regulations, support, or cost."
+      ]
+    },
+    {
+      "id": "d4-26",
+      "d": 4,
+      "q": "A strategist is building an AI transformation roadmap for a company that has no AI in production.\n\nWhich sequence is MOST sensible?",
+      "o": [
+        "Scale enterprise-wide first, then define the strategy, and then run the pilots",
+        "Set strategy and priorities, close readiness gaps, pilot, launch, and then scale",
+        "Buy AI tools first, and then look for business problems that they can solve",
+        "Write the governance policy first, and never run pilots to avoid any risk"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Scaling before strategy and pilots reverses the order. It commits resources before the company knows what works.",
+        "A sound roadmap moves from strategy and prioritized use cases, through readiness and foundations, to pilots with measurement, production launch, and scaled adoption with feedback.",
+        "Tool-first approaches often fail to create value. Business problems should drive tool choices.",
+        "Governance matters, but a roadmap that never pilots never delivers value."
+      ]
+    },
+    {
+      "id": "d4-27",
+      "d": 4,
+      "q": "A company ran 30 AI pilots over two years. Only one reached production. Most pilots were started by technical teams without a business owner, defined success criteria, or a funding path to production.\n\nWhich action will MOST improve the rate at which pilots reach production?",
+      "o": [
+        "Run more pilots in parallel to increase the odds that some reach production",
+        "Run fewer pilots, each with an owner, success criteria, and a funding path",
+        "Switch every pilot to a larger foundation model to improve technical results",
+        "Extend each pilot's timeline by six months to give it more time to mature"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "More pilots without owners or criteria repeats the same pattern at a larger scale.",
+        "Pilots stall when no one owns the business outcome and no criteria decide what happens next. Fewer, better-prioritized pilots with owners, measurable success criteria, and a path to production funding move faster.",
+        "The problem is organizational, not model quality. Better technical results do not create an owner or a funding path.",
+        "More time does not fix missing ownership or decision criteria."
+      ]
+    },
+    {
+      "id": "d4-28",
+      "d": 4,
+      "q": "Before starting a pilot, a company defines success criteria, targets, and cost and risk thresholds. It also sets a decision date.\n\nWhat is the PRIMARY purpose of these decision gates?",
+      "o": [
+        "To make the pilot run longer so that the team has more time to experiment",
+        "To guarantee that the pilot will succeed and move into production",
+        "To enable an evidence-based decision to scale, pause, or terminate",
+        "To avoid involving business stakeholders in the final pilot decision"
+      ],
+      "a": [
+        2
+      ],
+      "r": [
+        "Decision gates set a fixed point to decide. They prevent pilots from drifting on, rather than extending them.",
+        "No criteria can guarantee success. Gates make the outcome visible so that the company can act on it.",
+        "Pre-agreed criteria turn the end of a pilot into a disciplined decision to scale, pause, or terminate, rather than a debate driven by enthusiasm or sunk cost.",
+        "Business stakeholders should help set the criteria and make the decision. Gates support their involvement."
+      ]
+    },
+    {
+      "id": "d4-29",
+      "d": 4,
+      "q": "A company's AI work is run by a small central team that has become a bottleneck. Business units have built their own AI skills and want to move faster.\n\nWhich operating model change is MOST appropriate?",
+      "o": [
+        "Disband central coordination, and let every unit set its own rules",
+        "Adopt a hub-and-spoke model with central standards and unit-led delivery",
+        "Freeze all AI work until the central team can hire more people",
+        "Move all AI work into the central team, including business unit projects"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Removing all coordination creates inconsistent standards and governance gaps.",
+        "In a hub-and-spoke model, the central hub sets standards, governance, and shared platforms, and business units build and own their use cases. This balances consistency with speed.",
+        "A freeze stops value delivery and does not use the business units' growing skills.",
+        "Centralizing more work makes the bottleneck worse."
+      ]
+    },
+    {
+      "id": "d4-30",
+      "d": 4,
+      "q": "A company launched a new AI tool three months ago. Usage spiked at launch and then declined. Users say that the tool does not fit how they work.\n\nWhich change management action will MOST increase sustained adoption?",
+      "o": [
+        "Send another company-wide launch announcement to remind employees about the tool",
+        "Embed the tool in workflows, train by role, track usage, and act on feedback",
+        "Make the tool optional, and stop promoting it to avoid pressuring staff",
+        "Restrict access to executives so that they can model the desired behavior"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Awareness is not the problem. Users know about the tool but say that it does not fit their work.",
+        "Adoption is sustained when the tool fits the way people work, users get role-specific training and support, usage is measured, and feedback visibly improves the tool.",
+        "Stepping back ignores the fit problem that users reported. Usage would likely keep falling.",
+        "Restricting access removes the tool from the people who need it."
+      ]
+    },
+    {
+      "id": "d4-31",
+      "d": 4,
+      "q": "An organization has identified priority generative AI (GenAI) use cases. It is now running structured pilots and proofs of concept to validate feasibility and business value before any production rollout.\n\nWhich phase of the envision, experiment, launch, scale approach is the organization in?",
+      "o": [
+        "Envision",
+        "Experiment",
+        "Launch",
+        "Scale"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "Envision identifies opportunities and priority use cases. The organization has finished this and is now testing them.",
+        "Experiment runs structured pilots and proofs of concept to reduce uncertainty about feasibility and value. The organization is in this phase.",
+        "Launch moves validated solutions into production with governance and monitoring. No production rollout has happened yet.",
+        "Scale expands proven solutions across the enterprise, and the organization has not validated any solution yet. Note that AWS CAF uses a different sequence: envision, align, launch, scale."
+      ]
+    },
+    {
+      "id": "d4-32",
+      "d": 4,
+      "q": "A company proved value in a pilot and then deployed the solution to production for one business unit, with governance, monitoring, and support in place. It now plans to expand to all business units by using reusable components and a defined operating model.\n\nWhich phase is the company moving INTO?",
+      "o": [
+        "Envision",
+        "Experiment",
+        "Launch",
+        "Scale"
+      ],
+      "a": [
+        3
+      ],
+      "r": [
+        "Envision is about identifying opportunities. The company is well past that stage.",
+        "Experiment covers pilots and proofs of concept, which the company has completed.",
+        "Production deployment for one business unit, with governance and monitoring, is Launch. The company has already done this.",
+        "Expanding enterprise-wide with reusable components, clear roles, and an operating model is Scale, the final phase of envision, experiment, launch, scale."
+      ]
+    },
+    {
+      "id": "d4-33",
+      "d": 4,
+      "q": "Teams in a risk-averse company avoid proposing AI experiments. Past failed projects damaged the careers of the people who led them.\n\nWhich leadership intervention MOST directly addresses this cultural barrier?",
+      "o": [
+        "Mandate that every team launch at least one AI project this quarter",
+        "Sponsor small, time-boxed experiments, and recognize lessons from failures",
+        "Publish a quarterly ranking of teams by the number of AI projects that failed",
+        "Outsource all AI work so that internal teams carry no personal risk"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "A mandate without safety increases pressure and fear. Teams may choose trivial projects to avoid risk.",
+        "The exam guide names risk aversion and fear of failure as cultural barriers. Leaders address them by legitimizing safe-to-fail experiments: small bets, clear learning goals, recognition for learning, and visible role modeling.",
+        "Ranking failures publicly reinforces the fear that blocks experimentation.",
+        "Outsourcing avoids the barrier instead of addressing it, and the company builds no internal capability."
+      ]
+    },
+    {
+      "id": "d4-34",
+      "d": 4,
+      "q": "A bank is expanding an AI-assisted loan servicing workflow from one pilot branch to all 400 branches.\n\nWhich approach BEST protects business continuity and performance during scaling?",
+      "o": [
+        "Switch all 400 branches on the same day, and retire the old process immediately",
+        "Roll out in waves with stage gates, a fallback process, and capacity monitoring",
+        "Scale without monitoring to reduce the operating costs of the expansion",
+        "Delay scaling until the model achieves 100% accuracy in the pilot branch"
+      ],
+      "a": [
+        1
+      ],
+      "r": [
+        "A big-bang cutover concentrates risk. If problems appear, every branch is affected, with no fallback.",
+        "Phased waves with stage gates, a fallback to the existing process, and capacity and cost monitoring protect continuity and performance as volume grows.",
+        "Monitoring is how the bank detects failures and capacity limits during scaling. Removing it increases risk.",
+        "No model reaches 100% accuracy. Waiting for perfection delays value indefinitely."
+      ]
+    },
+    {
+      "id": "d4-35",
+      "d": 4,
+      "q": "A company's AI readiness survey shows modern data platforms and strong executive support. However, 70% of employees say they distrust AI and fear that it will be used to monitor them.\n\nWhich readiness dimension shows the MOST significant gap?",
+      "o": [
+        "Cultural preparedness",
+        "Technical infrastructure",
+        "Leadership alignment",
+        "Data quality"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Cultural preparedness covers trust, attitudes, and willingness to adopt AI. Widespread distrust and fear will block adoption even with strong platforms and sponsorship.",
+        "The survey shows modern data platforms, so infrastructure is not the gap.",
+        "The survey shows strong executive support.",
+        "The scenario does not describe data quality problems."
+      ]
+    },
+    {
+      "id": "d4-36",
+      "d": 4,
+      "q": "A company's executives disagree about AI. The CFO wants AI only for cost cutting, the CMO wants customer growth, and the CIO wants a technology platform first. Funding decisions keep stalling.\n\nWhat should the company do FIRST?",
+      "o": [
+        "Align the executives on shared AI objectives and priorities",
+        "Fund all three agendas equally to avoid further disagreement",
+        "Let the CIO decide, because AI is a technology investment",
+        "Hire an AI vendor to choose the company's priorities for it"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Leadership alignment is a core readiness dimension. Without shared objectives and priorities, funding stalls and efforts fragment. Alignment gives the program one direction.",
+        "Splitting funds three ways avoids the decision and spreads resources thin.",
+        "AI strategy is a business decision. One executive deciding alone does not create alignment.",
+        "A vendor cannot set the company's strategic priorities."
+      ]
+    },
+    {
+      "id": "d4-37",
+      "d": 4,
+      "q": "A company plans its first customer-facing AI launch. A readiness review finds no AI policy, no risk classification, and no defined owner for AI decisions.\n\nWhich readiness dimension needs the MOST attention before launch?",
+      "o": [
+        "Governance frameworks",
+        "Technical infrastructure",
+        "Cultural preparedness",
+        "Data volume"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Governance frameworks define policies, risk classification, and accountability. Launching customer-facing AI without them leaves risks unmanaged.",
+        "The review does not report infrastructure gaps.",
+        "The review does not describe cultural resistance.",
+        "The review does not mention data volume. The gaps are all governance gaps."
+      ]
+    },
+    {
+      "id": "d4-38",
+      "d": 4,
+      "q": "A readiness team is assessing whether the company's technology foundations can support AI.\n\nWhich evidence BEST indicates technical readiness? (Select TWO.)",
+      "o": [
+        "Reliable data pipelines that deliver governed data to where it is needed",
+        "Secure, scalable platforms with identity, logging, and monitoring in place",
+        "The number of AI articles that employees shared on the company intranet",
+        "A list of AI tools that the company plans to buy at some point in the future",
+        "The age of the oldest server that the company still runs in its data center"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "AI depends on data reaching it reliably and under governance. Working pipelines show that data foundations are in place.",
+        "Secure, scalable platforms with identity management, logging, and monitoring are prerequisites for running AI in production.",
+        "Interest in AI articles shows curiosity, not technical capability.",
+        "Planned purchases are intentions, not existing capability.",
+        "The age of one server says little about readiness to support AI."
+      ]
+    },
+    {
+      "id": "d4-39",
+      "d": 4,
+      "q": "A company has five AI solutions in production. Each business unit built its own, with separate tools, separate governance, and no shared learning. Leaders want to reach enterprise-scale AI.\n\nWhat is the MOST appropriate next step?",
+      "o": [
+        "Standardize platforms, governance, and reuse across the business units",
+        "Add a sixth solution in another business unit that uses its own separate tools",
+        "Return all five solutions to the pilot stage and start over",
+        "Stop building AI solutions until a new strategy is written"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Moving from isolated production solutions to enterprise scale requires shared platforms, common governance, and reuse. These let the company scale consistently and efficiently.",
+        "Another siloed solution repeats the pattern that limits scale.",
+        "The solutions already work in production. Restarting them wastes progress.",
+        "Stopping all work loses momentum. Standardization can proceed alongside delivery."
+      ]
+    },
+    {
+      "id": "d4-40",
+      "d": 4,
+      "q": "A company wants to improve its AI capabilities. Leaders cannot agree on where the company stands today or what to do next.\n\nHow can an AI maturity model help?",
+      "o": [
+        "It shows the current level and the capabilities needed for the next level",
+        "It guarantees that the company will reach the highest level within a year",
+        "It replaces the need for an AI strategy or business objectives",
+        "It ranks the company's employees by their individual AI skills"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Maturity models help place an organization on its AI journey, from experimentation to enterprise-scale deployment. They show where the company stands and which capabilities it needs to progress.",
+        "A maturity model describes stages. It does not guarantee progress.",
+        "Maturity models support strategy. They do not replace it.",
+        "Maturity models assess organizational capabilities, not individual employees."
+      ]
+    },
+    {
+      "id": "d4-41",
+      "d": 4,
+      "q": "A company is at the experimentation stage, with a few informal pilots and no production AI. The CEO wants autonomous AI agents running across every department within six months.\n\nWhat is the BEST advice?",
+      "o": [
+        "Build maturity in stages, starting with governed production use cases",
+        "Deploy autonomous agents everywhere now to skip the middle stages",
+        "Stop all AI work until the company reaches a higher maturity level",
+        "Buy a platform that claims it can make any company mature within six months"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Maturity usually progresses step by step. Moving from informal pilots to governed production use cases builds the capabilities that autonomous agents at scale require.",
+        "Skipping stages means running high-risk autonomous agents without governance, operations, or skills in place.",
+        "Maturity comes from doing the work. Stopping prevents progress.",
+        "No platform replaces the organizational capabilities that maturity requires."
+      ]
+    },
+    {
+      "id": "d4-42",
+      "d": 4,
+      "q": "An assessor is comparing the AI maturity of two companies.\n\nWhich characteristic indicates a MORE mature AI organization?",
+      "o": [
+        "A managed portfolio of AI initiatives with value tracked after launch",
+        "Many disconnected pilots that each team runs in its own way",
+        "Heavy use of consumer AI tools that the company has never reviewed or approved",
+        "A single large AI project that has no defined success metrics"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Mature organizations manage AI as a portfolio, track value after launch, and reuse what works. These practices show enterprise-level capability.",
+        "Disconnected pilots are typical of early experimentation.",
+        "Unapproved tool use indicates weak governance, not maturity.",
+        "A project without success metrics cannot show value, which indicates low maturity."
+      ]
+    },
+    {
+      "id": "d4-43",
+      "d": 4,
+      "q": "Employees submit AI ideas by email to whoever they know on the data team. Some good ideas are lost, and others start without review.\n\nWhich capability gap does this show?",
+      "o": [
+        "Process: no intake and prioritization process for AI ideas",
+        "Technology: the email system cannot store enough messages",
+        "People: employees lack the skills to write AI proposals",
+        "Governance: the company has too many AI policies in place"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The problem is how ideas move through the organization. A defined intake and prioritization process captures ideas, reviews them, and decides which to pursue.",
+        "Email capacity is not the problem. The lack of a process is.",
+        "Employees are submitting ideas. The gap is in how the ideas are handled.",
+        "The scenario shows too little structure, not too many policies."
+      ]
+    },
+    {
+      "id": "d4-44",
+      "d": 4,
+      "q": "A company's AI projects have strong data scientists, but no one translates business needs into requirements or owns outcomes after launch.\n\nWhich capability gap should the company close?",
+      "o": [
+        "People: AI product owners who link business needs to technical work",
+        "Technology: more powerful computers for the company's data science team",
+        "Process: fewer meetings between business and technical teams",
+        "Governance: removal of the approval step for AI launches"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The missing role is someone who turns business needs into requirements and owns outcomes. Training or hiring AI product owners closes this people gap.",
+        "The data scientists are strong. Computing power does not fill a missing role.",
+        "Fewer meetings would widen the gap between business and technical teams.",
+        "Removing approvals adds risk and does not create ownership."
+      ]
+    },
+    {
+      "id": "d4-45",
+      "d": 4,
+      "q": "A company wants to compare foundation models and prompt changes before release. It has no way to test outputs systematically, so teams judge quality by reading a few examples.\n\nWhich capability gap is MOST evident?",
+      "o": [
+        "Technology: tools to evaluate model outputs against test sets",
+        "People: too many employees who want to use generative AI",
+        "Governance: too many risk tiers in the classification scheme",
+        "Culture: employees who read AI outputs too carefully"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Without evaluation tooling, teams cannot compare models or prompts reliably. A systematic evaluation capability closes this technology gap.",
+        "Demand for generative AI is not the problem described.",
+        "The scenario does not describe governance complexity.",
+        "Careful reading is good. The gap is the lack of systematic testing."
+      ]
+    },
+    {
+      "id": "d4-46",
+      "d": 4,
+      "q": "A company's AI use cases range from internal drafting tools to credit decisions. All of them go through the same light review. There is no way to tell which ones need stronger controls.\n\nWhich capability gap should the company close?",
+      "o": [
+        "Governance: a risk classification framework for AI use cases",
+        "Technology: a faster network for the company's data center",
+        "People: more employees trained in drafting internal documents",
+        "Process: removal of the light review for all use cases"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A risk classification framework identifies which use cases need stronger controls, such as credit decisions, and which can keep a light review.",
+        "Network speed does not identify high-risk use cases.",
+        "Drafting skills do not address governance of high-risk AI.",
+        "Removing the review leaves high-risk use cases with no controls at all."
+      ]
+    },
+    {
+      "id": "d4-47",
+      "d": 4,
+      "q": "A company has five priority AI use cases. Four of them are blocked by the same gap: customer data that is not integrated. The fifth is blocked by a skills gap in one team.\n\nWhich investment should the company prioritize?",
+      "o": [
+        "Integrating customer data, which unblocks four use cases",
+        "Closing the skills gap first, because it affects only one team",
+        "Splitting the budget evenly across all five of the priority use cases",
+        "Buying a new AI model for each of the five use cases"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Capability investments should follow strategic priorities and current gaps. Fixing the shared data gap unblocks four priority use cases at once, which gives the highest return.",
+        "The skills gap matters, but it blocks only one use case.",
+        "An even split ignores that one investment unblocks most of the portfolio.",
+        "New models do not fix the missing data integration."
+      ]
+    },
+    {
+      "id": "d4-48",
+      "d": 4,
+      "q": "A company has assessed its AI maturity and identified gaps. Leaders ask for a plan to build capabilities over the next two years.\n\nWhich plan is MOST appropriate?",
+      "o": [
+        "A staged roadmap of capability milestones tied to priority use cases",
+        "A single purchase of every AI tool on the market in the first month",
+        "A list of capabilities with no order, owners, or target dates",
+        "A plan to address all gaps at once in the first quarter"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A progression pathway sequences capability building in stages, tied to the use cases that need each capability. Milestones and owners make progress measurable.",
+        "Buying every tool does not build skills, processes, or governance.",
+        "A list without order or owners is not a plan.",
+        "Trying to close every gap at once overloads the organization."
+      ]
+    },
+    {
+      "id": "d4-49",
+      "d": 4,
+      "q": "A company's AI budget for next year could go entirely to a data platform that will take 18 months to deliver value. The board also expects visible results this year.\n\nHow should the company allocate the investment?",
+      "o": [
+        "Fund the platform, plus a few quick wins that use data that is ready",
+        "Fund only quick wins, and postpone the data platform indefinitely",
+        "Fund only the platform, and show the board no results this year",
+        "Fund neither, and wait for AI technology to become cheaper"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Balancing foundation investments with near-term wins builds long-term capability while keeping sponsorship. Quick wins on data that is already ready show value this year.",
+        "Postponing the platform leaves the gaps that block larger use cases.",
+        "A year without results risks losing the board's support.",
+        "Waiting delays both foundations and value."
+      ]
+    },
+    {
+      "id": "d4-50",
+      "d": 4,
+      "q": "A company's customer interaction history is stored in a vendor's system. The vendor provides no export or API access, so the data cannot be used for AI.\n\nWhich data readiness issue does this describe?",
+      "o": [
+        "Accessibility",
+        "Accuracy",
+        "Timeliness",
+        "Representativeness"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Accessibility is whether teams can actually use the data they need. Data locked in a system with no export or API is inaccessible for AI.",
+        "The scenario does not say that the data is wrong.",
+        "The scenario does not say that the data is out of date.",
+        "Representativeness concerns whether data reflects the population. The problem is that the data cannot be reached at all."
+      ]
+    },
+    {
+      "id": "d4-51",
+      "d": 4,
+      "q": "A company plans an AI project that depends on its product catalog data. No one knows how complete or accurate the catalog is.\n\nWhat should the company do FIRST?",
+      "o": [
+        "Profile the data to measure completeness, duplicates, and errors",
+        "Start training the model, and assess data quality from the results",
+        "Buy more catalog data from a third party to increase its volume",
+        "Assume that the data is good, because the catalog is used daily"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Data profiling measures quality before investment. It shows whether the catalog is complete and accurate enough, and what must be fixed first.",
+        "Training on unknown data wastes effort, and poor results would be hard to diagnose.",
+        "More data does not fix unknown quality problems in the existing data.",
+        "Daily use does not prove quality. Users may be working around errors."
+      ]
+    },
+    {
+      "id": "d4-52",
+      "d": 4,
+      "q": "A bank's AI model predicts which customers need financial help. The model uses only checking account data, because savings, loan, and card data sit in separate systems.\n\nWhat is the MOST likely effect on the model?",
+      "o": [
+        "It misses signals from other products, which limits its accuracy",
+        "It performs better, because fewer data sources reduce noise",
+        "It runs slower, because it must read from several systems",
+        "It becomes more fair, because it uses only one type of customer account"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Data silos give AI an incomplete view. Loan and card behavior often signal financial stress, so the model misses important patterns.",
+        "Leaving out relevant data usually reduces accuracy.",
+        "The model reads from only one system, so it would not be slower for this reason.",
+        "Using less data does not make a model fair, and it can hide patterns that matter."
+      ]
+    },
+    {
+      "id": "d4-53",
+      "d": 4,
+      "q": "Two departments define an active customer differently, and AI models trained on their data disagree. No one has authority to set a single definition.\n\nWhich action BEST addresses the root cause?",
+      "o": [
+        "Assign a data owner who sets and maintains the shared definition",
+        "Let each department keep its own definition for its own models",
+        "Average the two definitions into a new definition for all models",
+        "Ask the AI models to decide which definition is correct"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Data ownership assigns accountability for definitions and quality. An owner with authority sets one definition that every model can use.",
+        "Separate definitions keep the models in conflict.",
+        "Averaging definitions creates a third definition without accountability.",
+        "Models cannot decide business definitions."
+      ]
+    },
+    {
+      "id": "d4-54",
+      "d": 4,
+      "q": "Business units refuse to share customer data with each other because they fear misuse and privacy breaches. A company-wide AI initiative needs the combined data.\n\nWhich approach BEST enables sharing?",
+      "o": [
+        "A data sharing framework that sets rules for access, use, and privacy",
+        "An executive order that all units must share all data without rules",
+        "A copy of every unit's data on a shared drive that anyone can open",
+        "Separate AI models in each unit, with no sharing between them"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A data sharing framework addresses the units' concerns by defining who can access which data, for what purpose, and with which privacy protections. Trust grows when the rules are clear.",
+        "Forcing sharing without rules increases the misuse and privacy risks that the units fear.",
+        "An open shared drive exposes sensitive data to everyone.",
+        "Separate models cannot see the combined data that the initiative needs."
+      ]
+    },
+    {
+      "id": "d4-55",
+      "d": 4,
+      "q": "A company has limited budget for data improvements. It has dozens of datasets of varying quality. Its AI strategy names three priority use cases.\n\nHow should the company prioritize data investments?",
+      "o": [
+        "Improve the datasets that the three priority use cases depend on",
+        "Improve every dataset equally, starting with the oldest ones",
+        "Improve whichever datasets are easiest to clean, regardless of use",
+        "Delay data work until the AI use cases are already in production"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A data strategy should serve business priorities. Investing first in the data that priority use cases need gives the fastest return.",
+        "Spreading the budget across all datasets dilutes it on data that no priority use case needs.",
+        "Easy wins on unused data create little value.",
+        "AI use cases cannot reach production without their data foundations."
+      ]
+    },
+    {
+      "id": "d4-56",
+      "d": 4,
+      "q": "A retailer wants to share sales data with a supplier to improve joint demand forecasts. The data includes customer-level purchase details.\n\nWhich approach is MOST appropriate?",
+      "o": [
+        "A governed agreement that shares aggregated data for a defined purpose",
+        "Full customer-level data sent to the supplier by email each week",
+        "No data sharing, because data can never be shared with partners",
+        "Customer-level data shared with any partner who requests it"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Data sharing frameworks extend to partners. A governed agreement that limits use and shares aggregated data supports the forecasts without exposing customer-level details.",
+        "Emailing customer-level data exposes personal information and gives no control over its use.",
+        "Data can be shared with partners under the right safeguards.",
+        "Sharing with anyone who asks removes control and creates privacy risk."
+      ]
+    },
+    {
+      "id": "d4-57",
+      "d": 4,
+      "q": "A company wants to launch generative AI (GenAI) applications within six months. It has no team with experience running machine learning infrastructure. It is considering building its own graphics processing unit (GPU) clusters.\n\nWhich infrastructure decision is MOST appropriate?",
+      "o": [
+        "Use managed AI services so that the company does not run the infrastructure",
+        "Build its own GPU clusters, and hire an infrastructure team to run them",
+        "Delay all GenAI work until the company has built and staffed its own data center",
+        "Run the applications on employees' laptops to avoid infrastructure costs"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Assessing infrastructure foundations includes matching them to the company's skills and timeline. Managed services, such as Amazon Bedrock, remove the need to run model infrastructure, which fits a six-month goal with no infrastructure team.",
+        "Building and staffing GPU clusters takes time and expertise that the company lacks.",
+        "Building a data center delays value for years.",
+        "Laptops cannot securely or reliably run production AI applications."
+      ]
+    },
+    {
+      "id": "d4-58",
+      "d": 4,
+      "q": "A company plans an AI assistant for customers on three continents. Customers expect answers within two seconds, and volume will triple during seasonal peaks.\n\nWhich infrastructure considerations are MOST important? (Select TWO.)",
+      "o": [
+        "Hosting in Regions close to customers to keep response times low",
+        "Capacity that can scale to handle the seasonal peaks in volume",
+        "A single server in the head office to keep all traffic in one place",
+        "Fixed capacity sized for the average day, with no room for peaks",
+        "Manual deployment of each update by one engineer on weekends"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Distance adds latency. Serving customers from nearby Regions helps meet the two-second target.",
+        "Scalable capacity absorbs seasonal peaks without slowing down or failing.",
+        "A single server far from most customers adds latency and is a single point of failure.",
+        "Fixed average capacity would fail during peaks, when volume triples.",
+        "Manual weekend deployments by one person are slow and risky. They do not address performance or scale."
+      ]
+    },
+    {
+      "id": "d4-59",
+      "d": 4,
+      "q": "A company wants an AI agent that updates orders in its enterprise resource planning (ERP) system and records notes in its customer relationship management (CRM) system. Neither system exposes APIs today.\n\nWhich foundation must the company address FIRST?",
+      "o": [
+        "Secure API access to the ERP and CRM systems for the agent to use",
+        "A larger foundation model so that the agent can reason about orders",
+        "A chatbot interface so that customers can talk to the agent directly",
+        "A marketing campaign that announces the agent to customers"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "An agent can act only through the systems that it can reach. Secure, governed API access to the ERP and CRM systems is an integration foundation that must exist before the agent can work.",
+        "Better reasoning does not help if the agent cannot reach the systems.",
+        "A chat interface does not give the agent access to the systems that it must update.",
+        "Announcing an agent that cannot work yet creates expectations that the company cannot meet."
+      ]
+    },
+    {
+      "id": "d4-60",
+      "d": 4,
+      "q": "A company is preparing to deploy its first AI applications. An infrastructure review finds shared administrator accounts, no central logging, and no monitoring of access to data.\n\nWhat should the company address BEFORE deploying AI?",
+      "o": [
+        "Individual identities with least-privilege access, plus central logging",
+        "A faster internet connection for the office building that hosts the servers",
+        "A larger budget for foundation model usage in the first year",
+        "An AI chatbot that answers employee questions about security"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "AI applications inherit the security of the platform they run on. Individual identities, least-privilege access, and central logging and monitoring are foundations that must exist before AI handles company data.",
+        "Connection speed does not fix shared accounts or missing logs.",
+        "Budget does not address the security gaps.",
+        "A chatbot does not fix the underlying security foundations."
+      ]
+    },
+    {
+      "id": "d4-61",
+      "d": 4,
+      "q": "A company appoints an executive sponsor for its AI program. The sponsor asks what the role involves.\n\nWhich responsibilities BEST describe the executive sponsor's role?",
+      "o": [
+        "Securing funding, removing blockers, and aligning AI with strategy",
+        "Writing the code for each AI solution and deploying it personally",
+        "Reviewing every individual prompt that employees send to AI tools",
+        "Approving vacation requests for the members of the AI project team"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Executive sponsors provide direction, funding, and authority. They remove organizational blockers and keep AI aligned with strategy, which the exam guide ties to momentum.",
+        "Sponsors lead at the organizational level. They do not build solutions.",
+        "Reviewing individual prompts is not a leadership role and does not scale.",
+        "Administrative approvals are not what sponsorship means."
+      ]
+    },
+    {
+      "id": "d4-62",
+      "d": 4,
+      "q": "A company is launching an AI champions network. Some managers want to appoint whoever is most enthusiastic about AI, with no change to their workload.\n\nWhich approach will make the network MOST effective?",
+      "o": [
+        "Choose respected practitioners, and give them dedicated time for the role",
+        "Choose only the most enthusiastic employees, with no extra time allowed",
+        "Choose only senior executives, because they have the most authority",
+        "Choose employees at random so that every team is represented fairly"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Champions influence colleagues through credibility in their own work. Respected practitioners with dedicated time can help others, share lessons, and surface concerns.",
+        "Enthusiasm helps, but without credibility and time, champions cannot support their teams.",
+        "Champions work alongside colleagues. Executives provide sponsorship, which is a different role.",
+        "Random selection ignores credibility and interest, which drive a champion's influence."
+      ]
+    },
+    {
+      "id": "d4-63",
+      "d": 4,
+      "q": "Employees see AI projects as scattered experiments with no clear purpose. The executive sponsor wants to build support for the program.\n\nWhich action is MOST effective?",
+      "o": [
+        "Communicate a clear story that links AI initiatives to company goals",
+        "Stop all communication about AI until every project has finished",
+        "Send employees a full list of the AI vendors that the company is evaluating",
+        "Ask each project team to promote its own work separately"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A clear narrative that connects AI to company goals shows employees why the work matters and how the pieces fit together. It is a key way for sponsors to build support.",
+        "Silence reinforces the impression of scattered, purposeless work.",
+        "A vendor list does not explain the purpose of the program.",
+        "Separate promotion reinforces the impression of disconnected projects."
+      ]
+    },
+    {
+      "id": "d4-64",
+      "d": 4,
+      "q": "A cross-functional AI team includes business, data science, legal, and IT members. Decisions stall because everyone is consulted but no one decides.\n\nWhich change BEST resolves this issue?",
+      "o": [
+        "Name one accountable owner, and define each member's role",
+        "Add more members so that more perspectives are considered",
+        "Remove legal from the team to speed up its decisions",
+        "Require every decision to be approved by every member"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Cross-functional teams need clear accountability standards. One accountable owner, with defined roles for others, keeps expertise involved while ensuring that decisions get made.",
+        "More members add more voices without resolving who decides.",
+        "Removing legal speeds decisions but adds compliance risk.",
+        "Requiring unanimous approval makes stalls more likely."
+      ]
+    },
+    {
+      "id": "d4-65",
+      "d": 4,
+      "q": "A company's AI projects keep failing compliance review just before launch. Legal and compliance staff join each project only at the final review.\n\nWhich change will MOST reduce late failures?",
+      "o": [
+        "Include legal and compliance experts in the project team from the start",
+        "Move the compliance review to after launch to avoid delaying projects",
+        "Shorten the compliance review so that it approves projects more quickly",
+        "Let project teams decide which compliance rules apply to their work"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The exam guide lists legal and compliance among the expertise for cross-functional teams. Involving them from the start builds requirements into the design, so projects pass review.",
+        "Reviewing after launch means that noncompliant solutions reach users.",
+        "A shorter review does not fix designs that already break the rules.",
+        "Teams without compliance expertise cannot reliably decide which rules apply."
+      ]
+    },
+    {
+      "id": "d4-66",
+      "d": 4,
+      "q": "A company is staffing a team to launch a customer-facing generative AI (GenAI) assistant for its online store.\n\nWhich team composition is MOST appropriate?",
+      "o": [
+        "Business owner, technical experts, legal and compliance, and support staff",
+        "Data scientists only, because they understand the technology best",
+        "The marketing team only, because it owns the customer relationship",
+        "An external vendor only, with no involvement from company staff"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "A customer-facing assistant needs business ownership, technical skill, legal and compliance review, and the support staff who handle escalations. Each brings expertise that the others lack.",
+        "Data scientists alone lack business, legal, and support perspectives.",
+        "Marketing alone lacks technical and compliance expertise.",
+        "A vendor cannot own the company's customer relationship or its accountability."
+      ]
+    },
+    {
+      "id": "d4-67",
+      "d": 4,
+      "q": "A company is rolling out an AI assistant for claims staff. Early accuracy is expected to be lower than it will be after a few months of feedback. Leaders are drafting the launch message.\n\nWhich message is MOST appropriate?",
+      "o": [
+        "Explain that results will improve with feedback, and set realistic goals",
+        "Promise that the assistant will be perfectly accurate from the first day of use",
+        "Say nothing about accuracy, so that staff do not lose confidence",
+        "Tell staff that the assistant will replace their judgment entirely"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Transparent communication about outcome expectations is a skill in the exam guide. Setting realistic expectations, and explaining how feedback improves results, protects trust when early errors appear.",
+        "Overpromising damages trust as soon as the first errors appear.",
+        "Silence leaves staff unprepared for early errors.",
+        "Claiming that AI replaces judgment misstates its role and increases fear."
+      ]
+    },
+    {
+      "id": "d4-68",
+      "d": 4,
+      "q": "A company's AI initiative will change how its accounts payable team works over the next year. Rumors are spreading that the whole team will be cut.\n\nWhich communication approach is MOST effective?",
+      "o": [
+        "Share specific role changes, the timeline, and support for affected staff",
+        "Deny that any roles will change, even though some tasks will be automated",
+        "Wait until the changes are complete before telling the team anything",
+        "Share the plan only with managers, and ask them to keep it confidential"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Transparent communication addresses workforce concerns directly. Specific role changes, a clear timeline, and support such as reskilling replace rumors with facts.",
+        "Denial destroys trust when the changes become visible.",
+        "Silence lets rumors grow and increases anxiety.",
+        "Keeping the plan secret fuels rumors and undermines trust in managers."
+      ]
+    },
+    {
+      "id": "d4-69",
+      "d": 4,
+      "q": "Employees have many questions about a new AI program, but communication so far has been one-way announcements.\n\nWhich action BEST improves communication?",
+      "o": [
+        "Add two-way channels, such as open Q&A sessions and a feedback forum",
+        "Send the same announcement again, with larger fonts and more images this time",
+        "Limit questions to written forms that are reviewed once each year",
+        "Stop answering questions until the program has fully launched"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Two-way channels let employees raise concerns and get answers. They surface resistance early and build trust.",
+        "Repeating a one-way message does not answer employees' questions.",
+        "Yearly review of questions is far too slow.",
+        "Refusing to answer questions increases uncertainty and resistance."
+      ]
+    },
+    {
+      "id": "d4-70",
+      "d": 4,
+      "q": "Staff at a highly regulated company avoid trying AI tools because they fear breaking compliance rules. Leaders want safe experimentation.\n\nWhich intervention BEST addresses this barrier?",
+      "o": [
+        "Provide a governed sandbox with approved tools and clear usage rules",
+        "Tell staff that compliance rules no longer apply to any AI experiments at all",
+        "Require staff to experiment with AI on their personal devices",
+        "Punish staff who have not yet tried any AI tools at work"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Risk aversion is a cultural barrier named in the exam guide. A governed sandbox with approved tools and clear rules lets staff experiment without fear of breaking compliance.",
+        "Compliance rules still apply. Saying otherwise creates real risk.",
+        "Personal devices sit outside company controls, which increases compliance risk.",
+        "Punishment increases fear, which is the barrier to address."
+      ]
+    },
+    {
+      "id": "d4-71",
+      "d": 4,
+      "q": "Senior underwriters resist a new AI tool. They say that AI cannot understand the nuances of their work.\n\nWhich leadership intervention is MOST effective?",
+      "o": [
+        "Involve the underwriters in testing the tool and defining where it helps",
+        "Deploy the tool without their input to prove that they are wrong",
+        "Replace the senior underwriters with less experienced staff who accept AI",
+        "Ignore the objections, because experts always resist new tools"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Resistance to change often comes from the experts who know the work best. Involving them in testing uses their knowledge, shows where the tool helps, and builds ownership.",
+        "Deploying without the experts' input deepens resistance and misses their insight.",
+        "Replacing experts loses critical knowledge.",
+        "Ignoring objections leaves resistance in place and may miss real limitations."
+      ]
+    },
+    {
+      "id": "d4-72",
+      "d": 4,
+      "q": "Teams in a company rarely share what they learn from AI projects. Successful approaches in one team are unknown to others.\n\nWhich action BEST addresses this cultural barrier?",
+      "o": [
+        "Create forums where teams share AI results, lessons, and assets",
+        "Keep each team's AI work confidential from the other teams in the company",
+        "Rank teams against each other by the number of AI projects that they run",
+        "Require every team to build its own tools without borrowing from others"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Communities of practice and sharing forums spread what works across the company. Sharing results and reusable assets speeds up every team.",
+        "Confidentiality between teams deepens the silos.",
+        "Competitive rankings discourage sharing.",
+        "Forcing each team to rebuild wastes effort and blocks reuse."
+      ]
+    },
+    {
+      "id": "d4-73",
+      "d": 4,
+      "q": "A company wants business staff to build practical AI skills, not just attend lectures. It also wants to find promising use cases.\n\nWhich workforce development approach BEST meets both goals?",
+      "o": [
+        "A time-boxed proof of concept program with business sponsors",
+        "An annual lecture about AI history for all employees",
+        "A policy that bans employees from using AI until they are trained",
+        "A reading list of AI books with no practical exercises"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Proof of concept programs let staff build skills by solving real problems, and they surface promising use cases. The exam guide lists POC programs as a workforce development approach.",
+        "A lecture about history does not build practical skills or find use cases.",
+        "Banning use until training is complete prevents the hands-on practice that builds skills.",
+        "Reading without practice builds little practical skill."
+      ]
+    },
+    {
+      "id": "d4-74",
+      "d": 4,
+      "q": "A company is giving all employees access to a generative AI (GenAI) assistant next month. Leaders are concerned about misuse of customer data.\n\nWhich workforce action is MOST important before access is granted?",
+      "o": [
+        "Responsible AI training on data handling, limits, and acceptable use",
+        "Training on how to write the longest possible prompts for any task",
+        "A contest that rewards employees who use the assistant most often",
+        "A briefing on the technical architecture of the underlying model"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The exam guide lists responsible AI training as a workforce development approach. Training on data handling, limitations, and acceptable use reduces misuse from the start.",
+        "Longer prompts are not better, and this training does not address misuse.",
+        "Rewarding volume encourages use without care.",
+        "Architecture details do not teach employees how to use the assistant responsibly."
+      ]
+    },
+    {
+      "id": "d4-75",
+      "d": 4,
+      "q": "A company's single AI training course bores technical staff and overwhelms non-technical staff.\n\nWhich approach will BEST improve the training program?",
+      "o": [
+        "Role-based learning paths with depth matched to each audience",
+        "One longer course that every employee must complete twice a year",
+        "No training, so that employees can learn AI on their own",
+        "A technical course for everyone, because AI is technical"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Different roles need different depth. Role-based paths give leaders, practitioners, and users the right level, which improves both engagement and results.",
+        "A longer course repeats the same mismatch.",
+        "Self-learning without structure leaves gaps and inconsistent practices.",
+        "A technical course would overwhelm non-technical staff even more."
+      ]
+    },
+    {
+      "id": "d4-76",
+      "d": 4,
+      "q": "An AI literacy program reports a 95% course completion rate. Managers see little change in how their teams work.\n\nHow should the company measure the program's effectiveness?",
+      "o": [
+        "Measure whether employees apply AI skills in their work and outcomes",
+        "Measure course completion rates more often, such as once every week",
+        "Measure how many pages of material the course contains in each module",
+        "Measure how many employees liked the visual design of the course"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Completion shows attendance, not capability. Measuring whether employees apply AI in their work, and the outcomes that follow, shows whether the program is effective.",
+        "More frequent completion data still measures attendance.",
+        "Course length does not show effectiveness.",
+        "Liking the design does not show that skills changed."
+      ]
+    },
+    {
+      "id": "d4-77",
+      "d": 4,
+      "q": "AI will handle most routine data entry for a claims processing team. Leaders want to redeploy the team rather than reduce it.\n\nWhich role redesign is MOST appropriate?",
+      "o": [
+        "Shift staff to exceptions, quality review, and customer help",
+        "Keep staff entering the same data by hand alongside the AI system",
+        "Assign staff to monitor the AI by watching every transaction live",
+        "Leave staff with no defined role until new work appears on its own"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The exam guide describes moving people from manual operations to oversight of and collaboration with AI. Exception handling, quality review, and customer help use human judgment where it adds the most value.",
+        "Duplicating the AI's work by hand wastes the capacity that the AI frees.",
+        "Watching every transaction is not a scalable form of oversight.",
+        "Undefined roles create anxiety and waste the team's skills."
+      ]
+    },
+    {
+      "id": "d4-78",
+      "d": 4,
+      "q": "A company uses AI to handle routine customer service questions. Leaders are deciding which work to keep with human agents.\n\nWhich work is BEST suited to human agents?",
+      "o": [
+        "Complex complaints that need empathy, judgment, and discretion",
+        "Password reset requests that follow the same steps every time",
+        "Order status questions that the system can look up instantly",
+        "Store opening hours that rarely change during the year"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The exam guide highlights human strengths such as critical thinking, empathy, and creativity. Complex, emotional complaints need these strengths more than routine questions do.",
+        "Password resets are routine and well suited to automation.",
+        "Order status lookups are routine and well suited to AI.",
+        "Store hours are simple facts that AI can answer reliably."
+      ]
+    },
+    {
+      "id": "d4-79",
+      "d": 4,
+      "q": "AI will change the day-to-day work of a company's 300 finance clerks over the next two years. Many clerks want to stay with the company.\n\nWhich workforce approach is MOST appropriate?",
+      "o": [
+        "Create reskilling paths toward analysis and AI oversight roles",
+        "Announce layoffs now, before the changes are fully understood",
+        "Offer no training, and let clerks find new roles on their own",
+        "Keep the clerks' roles unchanged, and ignore the new AI tools"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Reskilling paths move people toward work that AI creates or enhances, such as analysis and oversight. They retain experienced staff and support adoption.",
+        "Premature layoffs damage trust and lose knowledge before the impact is clear.",
+        "Without support, many clerks will struggle to move into new roles.",
+        "Ignoring the tools gives up the value and leaves the clerks unprepared."
+      ]
+    },
+    {
+      "id": "d4-80",
+      "d": 4,
+      "q": "A company is in the envision phase of its generative AI (GenAI) journey.\n\nWhich activity BEST fits this phase?",
+      "o": [
+        "Identifying priority use cases and the value that each could create",
+        "Monitoring production systems for drift and cost overruns",
+        "Expanding a proven solution to every business unit in the company",
+        "Running structured pilots to test the technical feasibility of ideas"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Envision is about identifying opportunities, priority use cases, and the value they could create, aligned with strategy.",
+        "Production monitoring happens after launch.",
+        "Expanding proven solutions belongs to the scale phase.",
+        "Structured pilots belong to the experiment phase."
+      ]
+    },
+    {
+      "id": "d4-81",
+      "d": 4,
+      "q": "A company's pilot succeeded, and it is moving the solution into production for one business unit.\n\nWhich requirement is MOST characteristic of this launch phase?",
+      "o": [
+        "Production governance, monitoring, and support processes",
+        "Brainstorming a long list of possible AI use cases",
+        "A proof of concept that uses a small test dataset",
+        "Reusable platforms for every business unit in the company"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "Launch moves a validated solution into production. It requires governance, monitoring, and support processes that a pilot does not.",
+        "Brainstorming use cases belongs to the envision phase.",
+        "Proofs of concept belong to the experiment phase.",
+        "Enterprise-wide reusable platforms are a focus of the scale phase."
+      ]
+    },
+    {
+      "id": "d4-82",
+      "d": 4,
+      "q": "A company identified a promising use case and wants to skip pilots and go straight to an enterprise-wide launch to save time.\n\nWhat is the MAIN risk of skipping the experiment phase?",
+      "o": [
+        "Untested assumptions about value and feasibility fail at full scale",
+        "The company will finish the project faster than its competitors do",
+        "The company will spend too little on the initiative in its first year",
+        "The company will collect too much evidence for leaders to review"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The experiment phase reduces uncertainty through pilots. Skipping it means that flawed assumptions about value, feasibility, or adoption are discovered only at full scale, when failure is most expensive.",
+        "Finishing faster is not a risk, and skipping pilots often slows projects down through rework.",
+        "Skipping pilots tends to increase costs when problems appear at scale.",
+        "Skipping the experiment phase produces less evidence, not more."
+      ]
+    },
+    {
+      "id": "d4-83",
+      "d": 4,
+      "q": "A company wants to fund a multi-year AI transformation. Leadership will approve more budget only after it sees results.\n\nWhich scaling approach BEST fits this situation?",
+      "o": [
+        "Start with short-term wins that prove value and fund the later phases",
+        "Start with the largest and longest project to show the company's ambition",
+        "Request the full multi-year budget up front with no milestones",
+        "Pause all AI work until leadership approves the full budget"
+      ],
+      "a": [
+        0
+      ],
+      "r": [
+        "The exam guide describes scaling methods that start with short-term wins and build toward enterprise-wide deployment. Early results earn the budget for later phases.",
+        "The largest project takes longest to show results, which leadership needs first.",
+        "Leadership has said that it will fund only after seeing results.",
+        "Pausing produces no results, so the budget never arrives."
+      ]
+    },
+    {
+      "id": "d4-84",
+      "d": 4,
+      "q": "A company's AI center of excellence (CoE) wants business units to bring AI ideas early and learn from each other.\n\nWhich collaboration mechanisms BEST support this goal? (Select TWO.)",
+      "o": [
+        "A shared intake process where units submit and prioritize AI ideas",
+        "A community of practice where teams share lessons and reusable assets",
+        "A rule that business units may not contact the CoE team directly at all",
+        "A policy that every unit must keep its AI ideas confidential from others",
+        "A yearly meeting that is the only time units can raise AI ideas"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "A shared intake process gives units a clear path to bring ideas early and lets the CoE prioritize them across the company.",
+        "Communities of practice help teams learn from each other and reuse what works.",
+        "Blocking contact prevents the collaboration that the CoE wants.",
+        "Confidentiality stops units from learning from each other.",
+        "A single yearly meeting is too infrequent to capture ideas early."
+      ]
+    },
+    {
+      "id": "d4-85",
+      "d": 4,
+      "q": "A company's AI pilot ran on a data scientist's workstation with manual steps. It will now serve 5,000 users every day.\n\nWhich requirements must be in place for production-grade operation? (Select TWO.)",
+      "o": [
+        "Automated deployment, monitoring, and a defined support and on-call model",
+        "Service levels, incident management, and governance approvals",
+        "The same manual steps, performed by the data scientist each morning",
+        "A policy that users report outages by email to the data scientist",
+        "The pilot workstation, kept under the data scientist's desk"
+      ],
+      "a": [
+        0,
+        1
+      ],
+      "r": [
+        "Production systems need automated, repeatable deployment and monitoring, plus a clear support model so that someone responds when problems occur.",
+        "Service levels, incident management, and governance approvals are part of moving from experimental to production-grade operation, as the exam guide describes.",
+        "Manual steps by one person do not scale and create a single point of failure.",
+        "Email to one person is not an incident management process.",
+        "A single workstation cannot reliably serve 5,000 daily users."
+      ]
+    }
+  ]
+}
