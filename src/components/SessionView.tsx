@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   Attempt,
   AttemptResult,
@@ -8,6 +8,7 @@ import type {
   SaveResponseInput,
   StudyLocale,
 } from "../../shared/types.ts";
+import { forgetNoteDraft, rememberNoteDraft } from "../note-recovery.ts";
 import { localizedDomainName } from "../localization/content.pt-BR.ts";
 import { hasLocalizedSafeQuestion, localizeSafeQuestion } from "../localization/questions.pt-BR.ts";
 import { QuestionInput } from "./QuestionInput.tsx";
@@ -78,11 +79,11 @@ export function SessionView({
   const pendingMapFocus = useRef<"trigger" | "question" | null>(null);
   const noteDraftsRef = useRef(noteDrafts);
   const savedNotesRef = useRef(savedNotes);
-  const pendingNoteRef = useRef<Promise<void> | null>(null);
+  const noteQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const noteTimersRef = useRef(new Map<string, number>());
+  const [noteErrors, setNoteErrors] = useState<Set<string>>(() => new Set());
   const submittingRef = useRef(false);
   const saveNoteRef = useRef(onSaveNote);
-  noteDraftsRef.current = noteDrafts;
-  savedNotesRef.current = savedNotes;
   saveNoteRef.current = onSaveNote;
   const [confirming, setConfirming] = useState(false);
   const [operationError, setOperationError] = useState<string | null>(null);
@@ -98,6 +99,75 @@ export function SessionView({
   const domainTitle = locale === "pt-BR" && question
     ? localizedDomainName(attempt.certificationId, question.domainId, fallbackDomainTitle)
     : fallbackDomainTitle;
+
+  const saveDraft = useCallback((id: string) => {
+    const timer = noteTimersRef.current.get(id);
+    if (timer !== undefined) window.clearTimeout(timer);
+    noteTimersRef.current.delete(id);
+    const note = noteDraftsRef.current[id] ?? "";
+    const task = noteQueueRef.current.then(async () => {
+      if (noteDraftsRef.current[id] !== note) return;
+      if (savedNotesRef.current[id] === note) {
+        forgetNoteDraft(attempt.id, id, note);
+        setNoteErrors((current) => { const next = new Set(current); next.delete(id); return next; });
+        return;
+      }
+      setSavingNote(true);
+      try {
+        await saveNoteRef.current(id, note);
+        savedNotesRef.current = { ...savedNotesRef.current, [id]: note };
+        setSavedNotes(savedNotesRef.current);
+        setNoteErrors((current) => { const next = new Set(current); next.delete(id); return next; });
+      } catch (error) {
+        setNoteErrors((current) => new Set(current).add(id));
+        throw error;
+      } finally {
+        setSavingNote(false);
+      }
+    });
+    noteQueueRef.current = task.catch(() => {});
+    return task;
+  }, [attempt.id]);
+
+  const flushNotes = useCallback(async () => {
+    for (const timer of noteTimersRef.current.values()) window.clearTimeout(timer);
+    noteTimersRef.current.clear();
+    await noteQueueRef.current;
+    for (const id of Object.keys(noteDraftsRef.current)) {
+      if (noteDraftsRef.current[id] !== savedNotesRef.current[id]) await saveDraft(id);
+    }
+  }, [saveDraft]);
+
+  function updateNote(id: string, note: string) {
+    noteDraftsRef.current = { ...noteDraftsRef.current, [id]: note };
+    setNoteDrafts(noteDraftsRef.current);
+    rememberNoteDraft(attempt.id, id, note);
+    const previous = noteTimersRef.current.get(id);
+    if (previous !== undefined) window.clearTimeout(previous);
+    noteTimersRef.current.set(id, window.setTimeout(() => {
+      void saveDraft(id).catch(() => {});
+    }, 500));
+  }
+
+  useEffect(() => {
+    if (!notesOpen) void flushNotes().catch(() => {});
+  }, [notesOpen, flushNotes]);
+
+  useEffect(() => {
+    void flushNotes().catch(() => {});
+  }, [question?.id, flushNotes]);
+
+  useEffect(() => {
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") void flushNotes().catch(() => {});
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      for (const timer of noteTimersRef.current.values()) window.clearTimeout(timer);
+      noteTimersRef.current.clear();
+    };
+  }, [flushNotes]);
 
   useEffect(() => {
     if (!hasUnsavedNotes) return;
@@ -226,10 +296,7 @@ export function SessionView({
     setOperationError(null);
     try {
       if (pendingAnswerRef.current) await pendingAnswerRef.current;
-      if (pendingNoteRef.current) await pendingNoteRef.current;
-      for (const [id, note] of Object.entries(noteDraftsRef.current)) {
-        if (note !== savedNotesRef.current[id]) await saveNoteRef.current(id, note);
-      }
+      await flushNotes();
       await onSubmit();
     } catch {
       setOperationError(copy.submitFailed);
@@ -319,7 +386,7 @@ export function SessionView({
               {formatTime(remaining)}
             </strong>
           )}
-          <button ref={submitTriggerRef} className="button secondary compact" disabled={savingNote} onClick={() => setConfirming(true)}>
+          <button ref={submitTriggerRef} className="button secondary compact" onClick={() => setConfirming(true)}>
             {copy.submit}
           </button>
         </div>
@@ -415,27 +482,22 @@ export function SessionView({
                 disabled={position === attempt.questions.length - 1}
                 onClick={() => setPosition((current) => current + 1)}
               >{copy.next}</button>
-              <button className="button secondary compact mobile-submit" disabled={savingNote} onClick={() => setConfirming(true)}>{copy.submitSession}</button>
+              <button className="button secondary compact mobile-submit" onClick={() => setConfirming(true)}>{copy.submitSession}</button>
             </div>
           </div>
           {hasUnsavedNotes && <p className="note-draft-status" lang={locale} role="status">{locale === "pt-BR" ? "Há anotações não salvas nesta sessão." : "Unsaved notes in this session."}</p>}
           {notesOpen && <section className="question-notes" lang={locale} aria-label={locale === "pt-BR" ? "Anotações da questão" : "Question notes"}>
             <label htmlFor="question-note">{locale === "pt-BR" ? "Sua anotação" : "Your note"}</label>
-            <textarea ref={noteInputRef} id="question-note" maxLength={5000} rows={3} value={noteDrafts[question.id] ?? ""} disabled={savingNote || submitting} placeholder={locale === "pt-BR" ? "Escreva algo para revisar depois…" : "Write something to review later…"} onChange={(event) => setNoteDrafts((current) => ({ ...current, [question.id]: event.target.value }))} />
+            <textarea ref={noteInputRef} id="question-note" maxLength={5000} rows={3} value={noteDrafts[question.id] ?? ""} disabled={submitting} placeholder={locale === "pt-BR" ? "Escreva algo para revisar depois…" : "Write something to review later…"} onChange={(event) => updateNote(question.id, event.target.value)} />
             <div className="question-notes-actions">
-              <span role="status">{noteDrafts[question.id] !== savedNotes[question.id] ? (locale === "pt-BR" ? "Anotação não salva" : "Unsaved note") : (locale === "pt-BR" ? "Anotações salvas aparecem no relatório." : "Saved notes appear in your report.")}</span>
-              <button type="button" className="button secondary compact" disabled={savingNote || submitting || noteDrafts[question.id] === savedNotes[question.id]} onClick={() => {
-                const id = question.id;
-                const note = noteDrafts[id] ?? "";
-                setSavingNote(true);
-                setOperationError(null);
-                const pending = onSaveNote(id, note).then(() => {
-                  savedNotesRef.current = { ...savedNotesRef.current, [id]: note };
-                  setSavedNotes(savedNotesRef.current);
-                });
-                pendingNoteRef.current = pending;
-                void pending.catch(() => setOperationError(locale === "pt-BR" ? "Não foi possível salvar a anotação. Tente novamente." : "Could not save your note. Try again.")).finally(() => { if (pendingNoteRef.current === pending) pendingNoteRef.current = null; setSavingNote(false); });
-              }}>{savingNote ? (locale === "pt-BR" ? "Salvando…" : "Saving…") : (locale === "pt-BR" ? "Salvar anotação" : "Save note")}</button>
+              <span role="status" aria-live="polite">{noteErrors.has(question.id)
+                ? (locale === "pt-BR" ? "Não foi possível salvar a anotação." : "Could not save your note.")
+                : noteDrafts[question.id] !== savedNotes[question.id] || savingNote
+                  ? (locale === "pt-BR" ? "Salvando anotação…" : "Saving note…")
+                  : noteDrafts[question.id]
+                    ? (locale === "pt-BR" ? "Anotação salva." : "Note saved.")
+                    : (locale === "pt-BR" ? "As anotações são salvas automaticamente." : "Notes save automatically.")}</span>
+              {noteErrors.has(question.id) && <button type="button" className="button secondary compact" onClick={() => void saveDraft(question.id).catch(() => {})}>{locale === "pt-BR" ? "Tentar novamente" : "Retry"}</button>}
             </div>
           </section>}
         </article>
@@ -455,7 +517,7 @@ export function SessionView({
             {hasUnsavedNotes && <p>{locale === "pt-BR" ? "As anotações pendentes serão salvas antes da entrega." : "Unsaved notes will be saved before submission."}</p>}
             <div className="modal-actions">
               <button ref={cancelSubmitRef} className="button secondary" onClick={() => { setConfirming(false); submitTriggerRef.current?.focus(); }}>{copy.keepWorking} <kbd>Esc</kbd></button>
-              <button className="button primary" disabled={submitting || savingNote} onClick={() => void submitSession()}>{submitting ? copy.submitting : copy.submitNow}</button>
+              <button className="button primary" disabled={submitting} onClick={() => void submitSession()}>{submitting ? copy.submitting : copy.submitNow}</button>
             </div>
           </section>
         </div>

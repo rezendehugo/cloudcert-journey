@@ -21,6 +21,7 @@ export function ResultsView({
   locale: StudyLocale;
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [includeNotes, setIncludeNotes] = useState(true);
   const pt = locale === "pt-BR";
   if (!result) {
     return (
@@ -58,9 +59,10 @@ export function ResultsView({
               : "AWS reports a scaled 100–1,000 score. This local result is a raw practice percentage and does not predict an official score."}
           </small>
           <div className="result-export-actions">
+            <label className="export-notes-option"><input type="checkbox" data-testid="include-report-notes" checked={includeNotes} onChange={(event) => setIncludeNotes(event.target.checked)} />{pt ? "Incluir minhas anotações" : "Include my notes"}</label>
             <button
               className="button export-primary"
-              onClick={() => downloadText(`${result.certificationId}-study-report-${result.attemptId.slice(0, 8)}${pt ? "-pt-BR" : ""}.md`, buildAiStudyBrief(result, locale), "text/markdown")}
+              onClick={() => downloadText(`${result.certificationId}-study-report-${result.attemptId.slice(0, 8)}${pt ? "-pt-BR" : ""}.md`, buildAiStudyBrief(result, locale, { includeNotes }), "text/markdown")}
             >
               {pt ? "Baixar relatório de estudo" : "Download study report"}
             </button>

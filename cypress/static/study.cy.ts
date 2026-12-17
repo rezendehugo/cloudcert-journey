@@ -157,6 +157,37 @@ describe("Solutions Architect language notice", () => {
 });
 
 describe("automatic notes and report export", () => {
+  it("recovers a pending edit after reload and saves a cleared note", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".jump-back-grid").contains("button", "Practice").click();
+    cy.contains("button", "Start practice").click();
+    cy.get(".note-toggle").click();
+    cy.clock(Date.now(), ["setTimeout", "clearTimeout"]);
+    cy.get("#question-note").type("Pending recovery");
+    cy.window().then((win) => {
+      expect(Object.keys(win.localStorage).some((key) => key.includes(":note-draft:"))).to.equal(true);
+    });
+    cy.reload();
+    cy.contains("button", "Resume").click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").should("have.value", "Pending recovery").clear();
+    cy.contains(".question-notes [role=status]", "Notes save automatically.").should("be.visible");
+    cy.reload();
+    cy.contains("button", "Resume").click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").should("have.value", "");
+  });
+
+  it("shows localized automatic note status", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get(".jump-back-grid").contains("button", /prática/i).click();
+    cy.contains("button", /Começar a prática/).click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").type("Revisar conceitos");
+    cy.contains(".question-notes [role=status]", "Anotação salva.").should("be.visible");
+  });
+
   for (const mode of ["practice", "simulation"] as const) {
     it(`autosaves and exports notes for ${mode}`, () => {
       cy.visit(Cypress.config("baseUrl") as string);
