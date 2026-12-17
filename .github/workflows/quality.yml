@@ -3,11 +3,16 @@ name: Quality and Pages
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'beta/**']
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Only one Pages snapshot may be assembled or deployed at a time.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('quality-pr-{0}', github.event.pull_request.number) || 'pages-release' }}
+  cancel-in-progress: true
 
 jobs:
   quality:
@@ -46,22 +51,72 @@ jobs:
           name: cypress-failure-screenshots
           path: cypress/screenshots-static
           if-no-files-found: ignore
-      - name: Upload tested site
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+  assemble:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/beta/'))
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Select stable and latest beta
+        id: refs
+        run: node --experimental-strip-types scripts/select-release.ts
+      - name: Build and verify both versions
+        env:
+          STABLE_SHA: ${{ steps.refs.outputs.stable_sha }}
+          BETA_SHA: ${{ steps.refs.outputs.beta_sha }}
+          BETA_REF: ${{ steps.refs.outputs.beta_ref }}
+          SITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          echo "Stable: $STABLE_SHA; beta: $BETA_REF ($BETA_SHA)"
+          for channel in stable beta; do
+            if [ "$channel" = stable ]; then
+              sha="$STABLE_SHA"
+              base="$SITE_BASE"
+            else
+              sha="$BETA_SHA"
+              base="${SITE_BASE}beta/"
+            fi
+            dir="$RUNNER_TEMP/$channel"
+            git worktree add --detach "$dir" "$sha"
+            (
+              cd "$dir"
+              export STUDY_BASE_PATH="$base"
+              export CYPRESS_SCREENSHOTS_FOLDER="$RUNNER_TEMP/screenshots-$channel"
+              npm run scan:secrets
+              npm run audit:dependencies
+              npm ci --no-audit
+              npm run typecheck
+              npm run typecheck:cypress
+              npm run lint
+              npm test
+              npm run build
+              npm run e2e:static
+            )
+          done
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp -a "$RUNNER_TEMP/stable/dist/." "$RUNNER_TEMP/pages/"
+          mkdir -p "$RUNNER_TEMP/pages/beta"
+          cp -a "$RUNNER_TEMP/beta/dist/." "$RUNNER_TEMP/pages/beta/"
+      - name: Upload tested Pages bundle
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist
+          path: ${{ runner.temp }}/pages
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: quality
+    needs: assemble
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

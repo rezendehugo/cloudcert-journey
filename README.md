@@ -9,8 +9,19 @@ I built this project during my AWS certification journey. I’m sharing the
 study tools, lessons and practice questions in the hope they help someone else
 on their journey too. Contributions and corrections are welcome.
 
-[Open the study app](https://rezendehugo.github.io/cloudcert-journey/) ·
+[Stable app](https://rezendehugo.github.io/cloudcert-journey/) ·
+[Beta preview](https://rezendehugo.github.io/cloudcert-journey/beta/) ·
 [Contribute](CONTRIBUTING.md) · [Explore resources](docs/RESOURCES.md)
+
+## Release channels
+
+The stable site follows `main`. The beta preview follows the newest
+`beta/*` branch by commit timestamp, with branch name as the tie breaker.
+Use `beta/next` for everyday integration. Both versions pass the full quality
+gate before Pages is updated. Promote a tested beta through a pull request to
+`main`. See [the release workflow](docs/RELEASES.md).
+
+Beta and stable keep separate browser-local study histories.
 
 ## AWS certification study tracks
 
