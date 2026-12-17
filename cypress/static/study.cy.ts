@@ -178,7 +178,8 @@ describe("automatic notes and report export", () => {
       cy.contains(mode === "practice" ? "Practice complete" : "Simulation complete").should("be.visible");
       cy.get("[data-testid=include-report-notes]").should("be.checked");
       cy.window().then((win) => {
-        cy.stub(win.URL, "createObjectURL").returns("blob:report-test").as("reportUrl");
+        cy.stub(win.URL, "createObjectURL").returns("blob:report-test");
+        cy.wrap(win.URL.createObjectURL).as("reportUrl");
       });
       cy.contains("button", "Download study report").click();
       cy.get("@reportUrl").then((stub: unknown) => {
