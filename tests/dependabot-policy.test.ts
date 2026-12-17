@@ -15,13 +15,14 @@ test("only verified patch and minor updates are eligible", () => {
 test("requires signed bot commits, compatible metadata and dependency-only files", () => {
   const sha = "a".repeat(40);
   const pr = { state: "open", draft: false, user: { login: "dependabot[bot]" },
-    base: { ref: "main" }, head: { sha, repo: { full_name: "owner/repo" } }, body: "" };
+    base: { ref: "beta/next" }, head: { sha, repo: { full_name: "owner/repo" } }, body: "" };
   const commit = { sha, author: { login: "dependabot[bot]" }, commit: {
     verification: { verified: true },
     message: "Update\n---\nupdated-dependencies:\n- dependency-name: example\n  update-type: version-update:semver-minor\n..."
   } };
   const files = [{ filename: "package-lock.json", status: "modified" }];
   assert.equal(eligiblePullRequest(pr, [commit], files, "owner/repo", sha), true);
+  assert.equal(eligiblePullRequest({ ...pr, base: { ref: "main" } }, [commit], files, "owner/repo", sha), false);
   assert.equal(eligiblePullRequest(pr, [{ ...commit, author: { login: "person" } }], files, "owner/repo", sha), false);
   assert.equal(eligiblePullRequest(pr, [{ ...commit, commit: { ...commit.commit, verification: { verified: false } } }], files, "owner/repo", sha), false);
   assert.equal(eligiblePullRequest(pr, [{ ...commit, commit: { ...commit.commit, message: commit.commit.message.replace("minor", "major") } }], files, "owner/repo", sha), false);

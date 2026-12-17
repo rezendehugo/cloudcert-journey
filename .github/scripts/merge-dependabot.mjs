@@ -20,7 +20,7 @@ if (process.env.GITHUB_EVENT_NAME === "workflow_run") {
   if (!/^[a-f0-9]{40}$/.test(sha ?? "")) throw new Error("Invalid head SHA");
   const matches = api(`repos/${repo}/commits/${sha}/pulls`).filter(pr =>
     pr.state === "open" && pr.user?.login === "dependabot[bot]" && pr.head?.sha === sha &&
-    pr.head?.repo?.full_name === repo && pr.base?.ref === "main");
+    pr.head?.repo?.full_name === repo && pr.base?.ref === "beta/next");
   if (matches.length !== 1) { console.log("No matching Dependabot PR."); process.exit(0); }
   number = matches[0].number;
 } else if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
@@ -50,5 +50,5 @@ if (mergeState !== "CLEAN") {
 }
 gh(["pr", "merge", String(number), "--squash", "--match-head-commit", sha]);
 // Token-triggered merges do not trigger push workflows.
-gh(["workflow", "run", "quality.yml", "--ref", "main"]);
+gh(["workflow", "run", "quality.yml", "--ref", "beta/next"]);
 console.log(`Merged verified Dependabot PR #${number} and dispatched Pages.`);

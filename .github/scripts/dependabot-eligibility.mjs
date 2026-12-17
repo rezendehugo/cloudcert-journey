@@ -18,7 +18,7 @@ function compatibleCommit(commit) {
 
 export function eligiblePullRequest(pr, commits, files, repo, sha) {
   if (!pr || pr.state !== "open" || pr.draft || pr.user?.login !== "dependabot[bot]" ||
-      pr.base?.ref !== "main" || pr.head?.repo?.full_name !== repo || pr.head?.sha !== sha) return false;
+      pr.base?.ref !== "beta/next" || pr.head?.repo?.full_name !== repo || pr.head?.sha !== sha) return false;
   if (!Array.isArray(commits) || !commits.length || commits.at(-1)?.sha !== sha || !commits.every(compatibleCommit)) return false;
   return Array.isArray(files) && files.length > 0 && files.every(file =>
     file.status === "modified" &&
