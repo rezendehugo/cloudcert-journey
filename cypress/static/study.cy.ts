@@ -162,11 +162,12 @@ describe("automatic notes and report export", () => {
     cy.get(".jump-back-grid").contains("button", "Practice").click();
     cy.contains("button", "Start practice").click();
     cy.get(".note-toggle").click();
-    cy.clock(Date.now(), ["setTimeout", "clearTimeout"]);
+    cy.clock(Date.now(), ["setTimeout", "clearTimeout"]).as("noteClock");
     cy.get("#question-note").type("Pending recovery");
     cy.window().then((win) => {
       expect(Object.keys(win.localStorage).some((key) => key.includes(":note-draft:"))).to.equal(true);
     });
+    cy.get("@noteClock").then((clock: unknown) => (clock as { restore: () => void }).restore());
     cy.reload();
     cy.contains("button", "Resume").click();
     cy.get(".note-toggle").click();
@@ -181,7 +182,7 @@ describe("automatic notes and report export", () => {
   it("shows localized automatic note status", () => {
     cy.visit(Cypress.config("baseUrl") as string);
     cy.get(".main-toolbar select.language-switch").select("pt-BR");
-    cy.get(".jump-back-grid").contains("button", /prática/i).click();
+    cy.get(".jump-back-grid").contains("button", /Praticar/i).click();
     cy.contains("button", /Começar a prática/).click();
     cy.get(".note-toggle").click();
     cy.get("#question-note").type("Revisar conceitos");
