@@ -30,7 +30,7 @@ export function noteDrafts() {
       try {
         const note = window.localStorage.getItem(id);
         if (note !== null && note.length <= 5000) drafts.push({
-          attemptId: decodeURIComponent(parts[0]), questionId: decodeURIComponent(parts[1]), note,
+          attemptId: decodeURIComponent(parts[0]!), questionId: decodeURIComponent(parts[1]!), note,
         });
       } catch { /* Ignore malformed journal entries. */ }
     }
