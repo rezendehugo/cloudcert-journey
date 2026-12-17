@@ -57,3 +57,15 @@ test("timed practice expires on reload and rejects further answers", async () =>
   await assert.rejects(service.saveResponse(attempt.id, { questionId: attempt.questions[0]!.id, response: ["a"] }));
   assert.equal((await service.getResult(attempt.id)).elapsedSeconds, 60);
 });
+
+test("study reports include notes by default and can omit them in both languages", async () => {
+  const { buildAiStudyBrief } = await import("../src/resultExport.ts");
+  const service = createStudyService(new MemoryStore(), bank);
+  const attempt = await service.startAttempt({ mode: "practice", certificationId: "aif-c01", domainIds: [1], questionCount: 10 });
+  await service.saveNote(attempt.id, attempt.questions[0]!.id, "Private review note");
+  const result = await service.submit(attempt.id);
+  for (const locale of ["en", "pt-BR"] as const) {
+    assert.match(buildAiStudyBrief(result, locale), /Private review note/);
+    assert.doesNotMatch(buildAiStudyBrief(result, locale, { includeNotes: false }), /Private review note/);
+  }
+});

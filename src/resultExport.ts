@@ -145,7 +145,7 @@ function reviewIndex(result: AttemptResult, locale: StudyLocale): string {
   return `## ${locale === "pt-BR" ? "Índice de revisão e busca" : "Review and search index"}\n\n${locale === "pt-BR" ? "Use os códigos e termos abaixo para localizar os tópicos no material de estudo e as referências de questões no app. O relatório não inclui enunciados, alternativas ou respostas." : "Use the codes and terms below to find topics in the study material and question references in the app. This report does not include question wording, choices, or answers."}\n\n${rows.join("\n\n")}`;
 }
 
-export function buildAiStudyBrief(result: AttemptResult, locale: StudyLocale = "en"): string {
+export function buildAiStudyBrief(result: AttemptResult, locale: StudyLocale = "en", options: { includeNotes?: boolean } = {}): string {
   const certification = certificationById(result.certificationId);
   const pt = locale === "pt-BR";
   const domainTable = result.domainScores
@@ -157,7 +157,7 @@ export function buildAiStudyBrief(result: AttemptResult, locale: StudyLocale = "
     .join("\n");
   const recommendationText = uniqueText(result.recommendations).map((item) => `- ${pt ? localizeRecommendation(item, result.certificationId) : item}`).join("\n");
   const flaggedCount = result.questions.filter((question) => question.flagged).length;
-  const notes = result.questions.filter((question) => question.note?.trim()).map((question) =>
+  const notes = (options.includeNotes === false ? [] : result.questions).filter((question) => question.note?.trim()).map((question) =>
     `### ${pt ? "Questão" : "Question"} ${question.position} · \`${question.id}\`\n\n${question.note!.split(/\r?\n/).map((line) => `> ${line}`).join("\n")}`,
   );
   const optionalSections = [

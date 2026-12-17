@@ -35,8 +35,7 @@ describe("static learner experience", () => {
     answerCurrentQuestion();
     cy.get(".question-footer .note-toggle").click();
     cy.get("#question-note").type("Review this topic");
-    cy.contains("button", "Save note").click();
-    cy.contains("Saved notes appear in your report.").should("be.visible");
+    cy.contains(".question-notes [role=status]", "Note saved.").should("be.visible");
     cy.reload();
     cy.contains("button", "Resume").click();
     cy.get(".session-progress-summary").should("contain.text", "1/");
@@ -155,4 +154,76 @@ describe("Solutions Architect language notice", () => {
     cy.get("[role=tablist]").should("be.visible");
     cy.contains("As lições e questões SAA-C03 estão disponíveis em inglês.").should("not.exist");
   });
+});
+
+describe("automatic notes and report export", () => {
+  it("recovers a pending edit after reload and saves a cleared note", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".jump-back-grid").contains("button", "Practice").click();
+    cy.contains("button", "Start practice").click();
+    cy.get(".note-toggle").click();
+    cy.clock(Date.now(), ["setTimeout", "clearTimeout"]).as("noteClock");
+    cy.get("#question-note").type("Pending recovery");
+    cy.window().then((win) => {
+      expect(Object.keys(win.localStorage).some((key) => key.includes(":note-draft:"))).to.equal(true);
+    });
+    cy.get("@noteClock").then((clock: unknown) => (clock as { restore: () => void }).restore());
+    cy.reload();
+    cy.contains("button", "Resume").click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").should("have.value", "Pending recovery").clear();
+    cy.contains(".question-notes [role=status]", "Notes save automatically.").should("be.visible");
+    cy.reload();
+    cy.contains("button", "Resume").click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").should("have.value", "");
+  });
+
+  it("shows localized automatic note status", () => {
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get(".jump-back-grid").contains("button", /Praticar/i).click();
+    cy.contains("button", /Começar a prática/).click();
+    cy.get(".note-toggle").click();
+    cy.get("#question-note").type("Revisar conceitos");
+    cy.contains(".question-notes [role=status]", "Anotação salva.").should("be.visible");
+  });
+
+  for (const mode of ["practice", "simulation"] as const) {
+    it(`autosaves and exports notes for ${mode}`, () => {
+      cy.visit(Cypress.config("baseUrl") as string);
+      cy.get(".jump-back-grid").contains("button", new RegExp(mode, "i")).click();
+      cy.contains("button", mode === "practice" ? "Start practice" : /Begin .*minute simulation/).click();
+      cy.get(".question-footer .note-toggle").click();
+      cy.get("#question-note").type("Review architecture tradeoffs");
+      cy.contains(".question-notes [role=status]", "Note saved.").should("be.visible");
+      cy.contains("button", "Save note").should("not.exist");
+      cy.get(".question-footer").contains("button", /^Next$/).click();
+      cy.get(".question-footer .note-toggle").click();
+      cy.get(".question-footer").contains("button", /^Previous$/).click();
+      cy.get(".question-footer .note-toggle").then(($toggle) => {
+        if ($toggle.attr("aria-expanded") !== "true") cy.wrap($toggle).click();
+      });
+      cy.get("#question-note").should("have.value", "Review architecture tradeoffs");
+      cy.get(".session-header").contains("button", /^Submit$/).click();
+      cy.contains("button", "Submit now").click();
+      cy.contains(mode === "practice" ? "Practice complete" : "Simulation complete").should("be.visible");
+      cy.get("[data-testid=include-report-notes]").should("be.checked");
+      cy.window().then((win) => {
+        cy.stub(win.URL, "createObjectURL").returns("blob:report-test");
+        cy.wrap(win.URL.createObjectURL).as("reportUrl");
+      });
+      cy.contains("button", "Download study report").click();
+      cy.get("@reportUrl").then((stub: unknown) => {
+        const blob = (stub as sinon.SinonStub).firstCall.args[0] as Blob;
+        return blob.text();
+      }).should("contain", "Review architecture tradeoffs");
+      cy.get("[data-testid=include-report-notes]").uncheck();
+      cy.contains("button", "Download study report").click();
+      cy.get("@reportUrl").then((stub: unknown) => {
+        const blob = (stub as sinon.SinonStub).secondCall.args[0] as Blob;
+        return blob.text();
+      }).should("not.contain", "Review architecture tradeoffs");
+    });
+  }
 });
