@@ -1,3 +1,5 @@
+import { FocusTimer } from "./components/FocusTimer.tsx";
+import { createFocusTimer, readFocusTimer, saveFocusTimer, toggleFocusTimer, type FocusState } from "./focus-timer.ts";
 import type { ReviewCard, ReviewItem } from "../shared/review.ts";
 import { StudyToday, ReviewSession } from "./components/StudyToday.tsx";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -57,6 +59,16 @@ export function App() {
   const localizedContent = data ? localizeContentSections(data.content, locale) : [];
   const [view, setView] = useState<View>("home");
   const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [focus, setFocus] = useState(readFocusTimer);
+  function changeFocus(state: FocusState) {
+    saveFocusTimer(state);
+    setFocus(state);
+  }
+  function activateAttempt(active: Attempt) {
+    if (active.deadlineAt && focus.endsAt !== null) changeFocus(toggleFocusTimer(focus, Date.now()));
+    setAttempt(active);
+  }
+  const focusTimer = <FocusTimer state={focus} onChange={changeFocus} locale={locale} />;
   const [reviewItems, setReviewItems] = useState<ReviewItem[]>([]);
   const [reviewCards, setReviewCards] = useState<ReviewCard[]>([]);
   const [resultReviewCards, setResultReviewCards] = useState<ReviewCard[]>([]);
@@ -164,7 +176,7 @@ export function App() {
     setError(null);
     try {
       const next = await api.startAttempt(input);
-      setAttempt(next);
+      activateAttempt(next);
     } catch (caught) {
       setError(locale === "en" && caught instanceof Error ? caught.message : copy.startFailed);
     } finally {
@@ -238,6 +250,8 @@ export function App() {
     setAttempt(null);
     setResult(null);
     setReviewItems([]);
+    saveFocusTimer(null);
+    setFocus(createFocusTimer());
     setReviewCards([]);
     setResultReviewCards([]);
     setError(null);
@@ -248,7 +262,7 @@ export function App() {
     return <div className="fatal" lang={locale}><strong>{copy.fatal}</strong><p>{error}</p><button className="button primary" onClick={() => { setError(null); void refresh().catch((caught) => reportError(caught, copy.loadFailed)); }}>{copy.retry}</button></div>;
   }
   if (!data || !localeResourcesReady) return <div className="loading" lang={locale} role="status" aria-live="polite">{copy.loading}</div>;
-  if (reviewItems.length) return <ReviewSession items={reviewItems} locale={locale} onExit={() => {
+  if (reviewItems.length) return <ReviewSession items={reviewItems} tools={focusTimer} locale={locale} onExit={() => {
     setReviewItems([]);
     setReviewRefresh((value) => value + 1);
   }} />;
@@ -256,6 +270,7 @@ export function App() {
     return (
       <SessionView
         attempt={attempt}
+        focusTimer={attempt.deadlineAt ? undefined : focusTimer}
         domains={data.certifications.find((item) => item.id === attempt.certificationId)?.domains ?? []}
         onSave={saveResponse}
         onSaveNote={async (questionId, note) => { await api.saveNote(attempt.id, questionId, note); }}
@@ -283,10 +298,10 @@ export function App() {
           locale={locale}
           onNavigate={setView}
           onLearn={(domainId) => { setLearnDomainId(domainId); setView("learn"); }}
-          onResume={(active) => setAttempt(active)}
+          onResume={activateAttempt}
           onSelectCertification={selectCertification}
           studyToday={<StudyToday cards={reviewCards.filter((card) => card.certificationId === certificationId)}
-            locale={locale} busy={busy} onReview={() => void startReview(certificationId)}
+            locale={locale} busy={busy} tools={focusTimer} onReview={() => void startReview(certificationId)}
             onPractice={() => void startAttempt({ mode: "practice", certificationId, questionCount: 10, mixed: true,
               domainIds: data.certifications.find((item) => item.id === certificationId)?.domains.map((domain) => domain.id) })} />}
         />

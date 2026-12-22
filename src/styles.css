@@ -870,3 +870,7 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .study-today h2 { margin: 0; }
 .study-today p { margin-block: .4rem .75rem; }
 .study-today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.focus-timer { display: grid; gap: .45rem; padding: .65rem; }
+.focus-timer label { display: flex; align-items: center; gap: .5rem; }
+.focus-timer [role="timer"] { font-variant-numeric: tabular-nums; min-width: 3ch; }
+.session-focus { max-width: 1040px; margin: .5rem auto; padding-inline: 1rem; }
