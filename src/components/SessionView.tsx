@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   Attempt,
@@ -43,6 +44,7 @@ const SESSION_COPY = {
 
 export function SessionView({
   attempt,
+  focusTimer,
   domains,
   onSave,
   onSaveNote,
@@ -53,6 +55,7 @@ export function SessionView({
   onLocaleChange,
 }: {
   attempt: Attempt;
+  focusTimer?: ReactNode;
   domains: Array<{ id: number; title: string }>;
   onSave: (input: SaveResponseInput) => Promise<Attempt>;
   onSaveNote: (questionId: string, note: string) => Promise<void>;
@@ -394,6 +397,7 @@ export function SessionView({
 
       {locale === "pt-BR" && attempt.certificationId !== "saa-c03" && <p className="locale-preview-notice session-locale-notice" lang="pt-BR" role="status">{copy.preview}</p>}
       <div className="session-body">
+        {focusTimer && <div className="session-focus">{focusTimer}</div>}
         <SessionProgress answered={answered} questionCount={attempt.questionCount} position={position}
           locale={locale} mapOpen={mapOpen} onNavigate={setPosition} onOpenMap={() => setMapOpen(true)} />
 

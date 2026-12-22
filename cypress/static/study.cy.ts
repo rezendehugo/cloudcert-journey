@@ -43,6 +43,20 @@ describe("static learner experience", () => {
     cy.get(".study-today").should("contain.text", "Next review on");
   });
 
+  it("restores the focus timer and starts the break after expiry", () => {
+    cy.clock(Date.now(), ["Date", "setInterval", "clearInterval"]);
+    cy.get(".focus-timer").contains("button", /^Start$/).click();
+    cy.tick(60_000);
+    cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
+    cy.get(".focus-timer").contains("button", "Pause").click();
+    cy.reload();
+    cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
+    cy.get(".focus-timer").contains("button", "Resume").click();
+    cy.tick(24 * 60_000);
+    cy.get(".focus-timer").contains("button", "Start break").click();
+    cy.get(".focus-timer [role=timer]").should("have.text", "5:00");
+  });
+
   it("saves answers and notes across reload, then scores a practice session", () => {
     cy.visit(Cypress.config("baseUrl") as string);
     cy.get(".jump-back-grid").should("be.visible");
