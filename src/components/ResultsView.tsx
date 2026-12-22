@@ -1,3 +1,5 @@
+import { AnkiExport } from "./AnkiExport.tsx";
+import { questionCard } from "../anki-export.ts";
 import type { ReviewCard } from "../../shared/review.ts";
 import { useState } from "react";
 import type { AttemptResult, CertificationId, DomainId, StudyLocale } from "../../shared/types.ts";
@@ -75,6 +77,11 @@ export function ResultsView({
             >
               {pt ? "Baixar relatório de estudo" : "Download study report"}
             </button>
+            <AnkiExport key={`${result.attemptId}:${locale}`} locale={locale} allowNotes
+              filename={`${result.certificationId}-attempt-${result.attemptId.slice(0, 8)}-${locale}.tsv`}
+              loadCards={(notes) => result.questions.filter((question) => question.flagged ||
+                (question.response !== null && (!question.feedback.correct || question.confidence === "low")))
+                .map((question) => questionCard(question, locale, notes))} />
           </div>
         </div>
       </header>

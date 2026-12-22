@@ -32,6 +32,7 @@ async function loadStudyApi(): Promise<StudyApi> {
 
 const localApi: StudyApi = {
   listReviews: async (...args) => (await loadStudyApi()).listReviews(...args),
+  reviewExportQuestions: async (...args) => (await loadStudyApi()).reviewExportQuestions(...args),
   reviewBatch: async (...args) => (await loadStudyApi()).reviewBatch(...args),
   addReview: async (...args) => (await loadStudyApi()).addReview(...args),
   gradeReview: async (...args) => (await loadStudyApi()).gradeReview(...args),

@@ -874,3 +874,7 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .focus-timer label { display: flex; align-items: center; gap: .5rem; }
 .focus-timer [role="timer"] { font-variant-numeric: tabular-nums; min-width: 3ch; }
 .session-focus { max-width: 1040px; margin: .5rem auto; padding-inline: 1rem; }
+.anki-export { max-inline-size: 100%; }
+.anki-preview { max-inline-size: 33rem; margin-block-start: .6rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.anki-preview dd { margin: .25rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.anki-preview a { display: block; margin-block-start: .5rem; }
