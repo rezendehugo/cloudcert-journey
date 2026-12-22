@@ -286,7 +286,7 @@ export function App() {
   }
 
   return (
-    <Shell view={view} onNavigate={setView} certifications={data.certifications} certificationId={certificationId} onCertificationChange={selectCertification} atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} locale={locale} onLocaleChange={changeLocale} onClearHistory={clearHistory} studyActionPending={busy}>
+    <Shell view={view} onNavigate={setView} certifications={data.certifications} certificationId={certificationId} onCertificationChange={selectCertification} atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} locale={locale} onLocaleChange={changeLocale} onClearHistory={clearHistory} studyActionPending={busy} focusTimer={focusTimer}>
       {error && (
         <div className="error-banner" role="alert">
           <span>{error}</span>
@@ -304,7 +304,6 @@ export function App() {
           onSelectCertification={selectCertification}
           studyToday={<StudyToday cards={reviewCards.filter((card) => card.certificationId === certificationId)}
             locale={locale} busy={busy} tools={<>
-              {focusTimer}
               {reviewCards.some((card) => card.certificationId === certificationId) &&
                 <AnkiExport key={certificationId} locale={locale} filename={`${certificationId}-review-${locale}.tsv`}
                   loadCards={async () => (await api.reviewExportQuestions(certificationId)).map((question) => questionCard(question, locale, false))} />}

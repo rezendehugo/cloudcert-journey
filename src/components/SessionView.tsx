@@ -383,6 +383,7 @@ export function SessionView({
           <strong>{copy.question} {position + 1} {copy.of} {attempt.questionCount}</strong>
         </div>
         <div className="session-status">
+          {focusTimer}
           <div className="locale-toggle" lang={locale}><span>{locale === "pt-BR" ? "Idioma" : "Language"}</span><LanguageSwitch locale={locale} onChange={onLocaleChange} /></div>
           {attempt.deadlineAt && (
             <strong className={remaining <= 300 ? "timer urgent" : "timer"}>
@@ -397,7 +398,6 @@ export function SessionView({
 
       {locale === "pt-BR" && attempt.certificationId !== "saa-c03" && <p className="locale-preview-notice session-locale-notice" lang="pt-BR" role="status">{copy.preview}</p>}
       <div className="session-body">
-        {focusTimer && <div className="session-focus">{focusTimer}</div>}
         <SessionProgress answered={answered} questionCount={attempt.questionCount} position={position}
           locale={locale} mapOpen={mapOpen} onNavigate={setPosition} onOpenMap={() => setMapOpen(true)} />
 
