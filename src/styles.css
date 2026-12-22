@@ -469,11 +469,19 @@ a { color: inherit; text-decoration: none; }
 .control-grid > label:not(.toggle-row), .matching-list label { display: grid; gap: 7px; }
 select { background: #fff; border: 1px solid #bbb8b0; border-radius: 7px; color: var(--ink); min-height: 42px; padding: 8px 10px; }
 .start-row { display: flex; justify-content: flex-end; margin-top: 18px; }
-.simulation-setup { display: grid; gap: 28px; }
-.exam-lockup { align-items: baseline; display: flex; gap: 12px; }
-.exam-lockup > span { font-family: "Manrope"; font-size: 22px; margin-right: auto; }
-.exam-lockup strong { font-size: 64px; line-height: 1; }
-.simulation-facts { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); padding: 20px 0; }
+.simulation-page .page-header h1 {
+  font-size: clamp(1.875rem, 4vw, 3rem); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere;
+}
+.simulation-setup { display: grid; gap: clamp(1rem, 3vw, 1.75rem); padding: clamp(1rem, 4vw, 1.875rem); }
+.exam-lockup { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .625rem 1.25rem; min-width: 0; }
+.exam-lockup > h2 {
+  flex: 1 1 13rem; min-width: 0; margin: 0; font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 700; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere;
+}
+.exam-question-count { display: inline-flex; align-items: baseline; gap: .4rem; }
+.exam-question-count strong { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1; }
+.exam-question-count small { color: var(--muted); }
+.simulation-facts { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 20px 0; }
 .simulation-facts div { display: grid; gap: 4px; padding: 0 18px; }
 .simulation-facts div + div { border-left: 1px solid var(--line); }
 .simulation-facts span { color: var(--muted); font-size: 13px; }
@@ -748,7 +756,7 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
   .domain-card { min-height: 220px; }
   .simulation-facts { grid-template-columns: 1fr; }
   .simulation-facts div + div { border-left: 0; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
-  .exam-lockup { align-items: start; flex-direction: column; }
+  .exam-lockup > h2 { flex-basis: 100%; }
   .session-status { gap: 7px; }
   .session-status .button { display: none; }
   .mobile-submit { display: inline-flex; }
