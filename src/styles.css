@@ -913,3 +913,6 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
   min-height: 40px; padding-inline: .75rem; border: 1px solid var(--line); border-radius: 8px;
   color: var(--ink); background: var(--surface); font: inherit; cursor: pointer;
 }
+
+.schedule-encouragement { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.schedule-encouragement p { margin: 0 0 .5rem; }
