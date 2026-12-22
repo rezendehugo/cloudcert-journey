@@ -46,3 +46,8 @@ export function saveFocusTimer(state: FocusState | null) {
     else localStorage.removeItem(storageKey());
   } catch { /* Timer remains usable for this page visit. */ }
 }
+
+export function timerForAttempt(state: FocusState, mode: "practice" | "simulation", timed: boolean, now: number): FocusState {
+  if (mode === "simulation") return createFocusTimer(state.preset);
+  return timed && state.endsAt !== null ? toggleFocusTimer(state, now) : state;
+}

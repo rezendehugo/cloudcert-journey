@@ -66,12 +66,12 @@ export function SetupView({
         <span className="eyebrow">{simulation ? (pt ? "Simulado" : "Exam simulation") : (pt ? "Prática" : "Practice")}</span>
         <h1>
           {simulation
-            ? pt ? "Pratique no ritmo da prova." : "Rehearse the real exam rhythm."
+            ? certification.name
             : pt ? "Monte uma sessão de estudo focada." : "Shape a focused retrieval session."}
         </h1>
         <p>
           {simulation
-            ? pt ? "Respostas e explicações ficam ocultas até você finalizar ou o tempo acabar." : "Answers and explanations stay hidden until you submit or time expires."
+            ? pt ? "Pratique em uma simulação cronometrada para avaliar sua preparação para a prova. As explicações aparecem ao final." : "Practice with a timed simulation to assess your exam preparation. Explanations appear after you finish."
             : pt ? "Confirme cada resposta para receber feedback imediato com indicação das fontes." : "Commit each answer to see immediate, source-mapped feedback."}
         </p>
       </header>
@@ -79,7 +79,6 @@ export function SetupView({
       {simulation ? (
         <section className="setup-card simulation-setup">
           <div className="exam-lockup">
-            <h2>{pt ? `Simulado completo — ${certification.shortName}` : `Full ${certification.shortName} simulation`}</h2>
             <div className="exam-question-count">
               <strong>{certification.examQuestionCount}</strong>
               <small>{pt ? "questões" : "questions"}</small>

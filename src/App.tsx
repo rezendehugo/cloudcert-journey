@@ -1,7 +1,7 @@
 import { AnkiExport } from "./components/AnkiExport.tsx";
 import { questionCard } from "./anki-export.ts";
 import { FocusTimer } from "./components/FocusTimer.tsx";
-import { createFocusTimer, readFocusTimer, saveFocusTimer, toggleFocusTimer, type FocusState } from "./focus-timer.ts";
+import { createFocusTimer, readFocusTimer, saveFocusTimer, timerForAttempt, type FocusState } from "./focus-timer.ts";
 import type { ReviewCard, ReviewItem } from "../shared/review.ts";
 import { StudyToday, ReviewSession } from "./components/StudyToday.tsx";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -67,7 +67,8 @@ export function App() {
     setFocus(state);
   }
   function activateAttempt(active: Attempt) {
-    if (active.deadlineAt && focus.endsAt !== null) changeFocus(toggleFocusTimer(focus, Date.now()));
+    const nextFocus = timerForAttempt(focus, active.mode, Boolean(active.deadlineAt), Date.now());
+    if (nextFocus !== focus) changeFocus(nextFocus);
     setAttempt(active);
   }
   const focusTimer = <FocusTimer state={focus} onChange={changeFocus} locale={locale} />;

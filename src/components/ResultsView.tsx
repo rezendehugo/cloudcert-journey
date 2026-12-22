@@ -1,3 +1,4 @@
+import { shouldSuggestExam } from "../simulation-readiness.ts";
 import { AnkiExport } from "./AnkiExport.tsx";
 import { questionCard } from "../anki-export.ts";
 import type { ReviewCard } from "../../shared/review.ts";
@@ -69,6 +70,10 @@ export function ResultsView({
               ? "A AWS informa uma pontuação escalonada de 100 a 1.000. Este resultado local é um percentual bruto de prática e não prevê a pontuação oficial."
               : "AWS reports a scaled 100–1,000 score. This local result is a raw practice percentage and does not predict an official score."}
           </small>
+          {shouldSuggestExam(result.mode, result.percentage) && <div className="schedule-encouragement">
+            <p>{pt ? "Você atingiu 65% nesta prática. Considere agendar sua prova e continue revisando seus pontos fracos." : "You reached 65% on this practice simulation. Consider scheduling your exam and keep reviewing your weak areas."}</p>
+            <a href="https://aws.amazon.com/certification/" target="_blank" rel="noreferrer">{pt ? "Explorar o agendamento da prova AWS" : "Explore AWS exam scheduling"}</a>
+          </div>}
           <div className="result-export-actions">
             <label className="export-notes-option"><input type="checkbox" data-testid="include-report-notes" checked={includeNotes} onChange={(event) => setIncludeNotes(event.target.checked)} />{pt ? "Incluir minhas anotações" : "Include my notes"}</label>
             <button
