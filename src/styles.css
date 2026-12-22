@@ -865,3 +865,8 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 
 .export-notes-option { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
 .export-notes-option input { accent-color: var(--green); }
+
+.study-today { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.study-today h2 { margin: 0; }
+.study-today p { margin-block: .4rem .75rem; }
+.study-today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
