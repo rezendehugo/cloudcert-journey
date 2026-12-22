@@ -52,7 +52,7 @@ export function questionCard(input: SafeQuestion & { feedback: QuestionFeedback 
     : question.options.map((option) => option.text);
   const attribution = question.provenance
     ? `${question.provenance.repository} · ${question.provenance.license} · ${question.provenance.commitSha}`
-    : certification.id === "aif-c01" || certification.id === "clf-c02" ? "CloudCertPrep · Copyright 2026 Alex Santonastaso · MIT" : "";
+    : question.packId.startsWith("cloudcertprep-") ? "CloudCertPrep · Copyright 2026 Alex Santonastaso · MIT" : "";
   const credits = "https://github.com/rezendehugo/cloudcert-journey/blob/main/docs/CONTENT-LICENSING.md";
   return {
     id: `cloudcert:${locale}:question:${certification.id}:${question.id}`,
