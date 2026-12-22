@@ -30,6 +30,11 @@ describe("static learner experience", () => {
     cy.get(".question-footer select").select("low");
     cy.get(".session-header").contains("button", /^Submit$/).click();
     cy.contains("button", "Submit now").click();
+    cy.contains("button", "Export to Anki").click();
+    cy.get(".anki-preview").should("contain.text", "Cards ready (1)");
+    cy.get(".anki-preview input[type=checkbox]").should("not.be.checked");
+    cy.contains("summary", "Preview one card").click();
+    cy.get(".anki-preview dd").should("have.length", 2);
     cy.contains("button", "Open review queue").click();
     cy.get(".study-today").should("contain.text", "1 due for review");
     cy.contains("button", "Start review").click();
@@ -55,6 +60,15 @@ describe("static learner experience", () => {
     cy.tick(24 * 60_000);
     cy.get(".focus-timer").contains("button", "Start break").click();
     cy.get(".focus-timer [role=timer]").should("have.text", "5:00");
+  });
+
+  it("previews lesson topic cards for Anki in Portuguese", () => {
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get("nav button[aria-label='Aprender']").click({ force: true });
+    cy.contains("button", "Exportar para o Anki").click();
+    cy.get(".anki-preview").contains(/Cartões disponíveis \([1-9][0-9]*\)/).should("be.visible");
+    cy.contains("summary", "Ver um cartão").click();
+    cy.get(".anki-preview dd").first().should("contain.text", "Como você explicaria");
   });
 
   it("saves answers and notes across reload, then scores a practice session", () => {

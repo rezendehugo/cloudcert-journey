@@ -1,3 +1,5 @@
+import { AnkiExport } from "./components/AnkiExport.tsx";
+import { questionCard } from "./anki-export.ts";
 import { FocusTimer } from "./components/FocusTimer.tsx";
 import { createFocusTimer, readFocusTimer, saveFocusTimer, toggleFocusTimer, type FocusState } from "./focus-timer.ts";
 import type { ReviewCard, ReviewItem } from "../shared/review.ts";
@@ -301,7 +303,12 @@ export function App() {
           onResume={activateAttempt}
           onSelectCertification={selectCertification}
           studyToday={<StudyToday cards={reviewCards.filter((card) => card.certificationId === certificationId)}
-            locale={locale} busy={busy} tools={focusTimer} onReview={() => void startReview(certificationId)}
+            locale={locale} busy={busy} tools={<>
+              {focusTimer}
+              {reviewCards.some((card) => card.certificationId === certificationId) &&
+                <AnkiExport key={certificationId} locale={locale} filename={`${certificationId}-review-${locale}.tsv`}
+                  loadCards={async () => (await api.reviewExportQuestions(certificationId)).map((question) => questionCard(question, locale, false))} />}
+            </>} onReview={() => void startReview(certificationId)}
             onPractice={() => void startAttempt({ mode: "practice", certificationId, questionCount: 10, mixed: true,
               domainIds: data.certifications.find((item) => item.id === certificationId)?.domains.map((domain) => domain.id) })} />}
         />

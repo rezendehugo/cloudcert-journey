@@ -1,3 +1,5 @@
+import { AnkiExport } from "./AnkiExport.tsx";
+import { topicCards } from "../anki-export.ts";
 import { useState } from "react";
 import type { DomainId } from "../../shared/types.ts";
 import type { StudyLocale } from "../../shared/types.ts";
@@ -82,6 +84,9 @@ export function LearnView({
           </span>
           <h2 lang={sectionLanguage}>{section.title}</h2>
           <p lang={sectionLanguage}>{section.overview}</p>
+          <AnkiExport key={`${section.id}:${locale}`} locale={locale}
+            filename={`${certification.id}-domain-${domain.id}-topics-${locale}.tsv`}
+            loadCards={() => topicCards(section, domainTitle, locale)} />
         </div>
         <div className="lesson-layout">
           <section lang={sectionLanguage}>

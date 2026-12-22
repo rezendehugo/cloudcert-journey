@@ -25,6 +25,14 @@ export const staticApi = {
     return (await store.allReviews()).filter((card) => card.certificationId === certificationId && questionBank.has(card.key))
       .sort((a, b) => a.dueAt - b.dueAt || a.key.localeCompare(b.key));
   },
+  async reviewExportQuestions(certificationId: CertificationId) {
+    const cards = await staticApi.listReviews(certificationId);
+    return cards.map((card, index) => {
+      const { correctAnswer, distractorExplanations, ...question } = questionBank.get(card.key)!;
+      return { ...question, position: index + 1, response: null, confidence: null, flagged: false,
+        feedback: { correct: false, correctAnswer, explanation: question.explanation, distractorExplanations } };
+    });
+  },
   async reviewBatch(certificationId: CertificationId): Promise<ReviewItem[]> {
     const cards = await staticApi.listReviews(certificationId);
     return cards.filter((card) => card.dueAt <= Date.now()).slice(0, 10).map((card, index) => {
