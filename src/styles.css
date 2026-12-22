@@ -874,6 +874,7 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .study-today h2 { margin: 0; }
 .study-today p { margin-block: .4rem .75rem; }
 .study-today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.main-content > .main-toolbar, .session-header { position: relative; z-index: 3; }
 .focus-timer { position: relative; flex: 0 0 auto; }
 .focus-timer-trigger {
   display: flex; align-items: center; gap: .55rem; min-height: 44px; padding-inline: .8rem;

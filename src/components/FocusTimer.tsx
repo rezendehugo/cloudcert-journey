@@ -45,14 +45,14 @@ export function FocusTimer({ state, onChange, locale }: {
     trigger.current?.focus();
   }}>
     <button ref={trigger} type="button" className="focus-timer-trigger" data-active={active}
-      aria-label={label} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+      aria-label={label} aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(!open)}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 7c2-2.5 5-.6 7 .8 2.1 1.7 3.2 4.2 2.5 6.9-.7 3.2-4 5.3-9.5 5.3s-8.8-2.1-9.5-5.3C1.8 12 2.9 9.5 5 7.8 7 6.4 10 4.5 12 7Z" />
         <path d="M12 7V3m0 4L8 4m4 3 4-3" />
       </svg>
       <span role="timer">{display}</span>
     </button>
-    <div className="focus-timer-panel" id={panelId} hidden={!open}>
+    {open && <div className="focus-timer-panel" id={panelId}>
       <strong>{phase}</strong>
       <label>{pt ? "Intervalo" : "Interval"} <select value={state.preset} disabled={active}
         onChange={(event) => onChange(createFocusTimer(Number(event.target.value) as FocusPreset))}>
@@ -65,7 +65,7 @@ export function FocusTimer({ state, onChange, locale }: {
         </button>
         <button className="text-button" onClick={() => onChange(createFocusTimer(state.preset))}>{pt ? "Reiniciar" : "Reset"}</button>
       </div>
-    </div>
+    </div>}
     {finished && <span className="sr-only" role="status">{pt ? "Tempo encerrado" : "Time is up"}</span>}
   </section>;
 }
