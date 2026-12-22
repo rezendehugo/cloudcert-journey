@@ -23,6 +23,26 @@ describe("static learner experience", () => {
     cy.get("button[aria-label='Close about and licenses']").click();
   });
 
+  it("queues a low-confidence answer and remembers the next review after reload", () => {
+    cy.get(".main-toolbar select[aria-label='Certification']").select("clf-c02");
+    cy.contains("button", /Mixed practice/).click();
+    answerCurrentQuestion();
+    cy.get(".question-footer select").select("low");
+    cy.get(".session-header").contains("button", /^Submit$/).click();
+    cy.contains("button", "Submit now").click();
+    cy.contains("button", "Open review queue").click();
+    cy.get(".study-today").should("contain.text", "1 due for review");
+    cy.contains("button", "Start review").click();
+    cy.get(".question-panel .answer-list").should("not.exist");
+    cy.contains("button", "Reveal answer controls").click();
+    answerCurrentQuestion();
+    cy.contains("button", "Check answer").click();
+    cy.contains("Next review on").should("be.visible");
+    cy.contains("button", "Finish review").click();
+    cy.reload();
+    cy.get(".study-today").should("contain.text", "Next review on");
+  });
+
   it("saves answers and notes across reload, then scores a practice session", () => {
     cy.visit(Cypress.config("baseUrl") as string);
     cy.get(".jump-back-grid").should("be.visible");

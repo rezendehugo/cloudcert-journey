@@ -25,12 +25,16 @@ export interface BootstrapData {
   recentResults: AttemptResult[];
 }
 
-type StudyApi = ReturnType<typeof import("../shared/study-service.ts").createStudyService>;
+type StudyApi = typeof import("./static-api.ts").staticApi;
 async function loadStudyApi(): Promise<StudyApi> {
   return (await import("./static-api.ts")).staticApi;
 }
 
 const localApi: StudyApi = {
+  listReviews: async (...args) => (await loadStudyApi()).listReviews(...args),
+  reviewBatch: async (...args) => (await loadStudyApi()).reviewBatch(...args),
+  addReview: async (...args) => (await loadStudyApi()).addReview(...args),
+  gradeReview: async (...args) => (await loadStudyApi()).gradeReview(...args),
   bootstrap: async () => (await loadStudyApi()).bootstrap(),
   clearGuestData: async () => (await loadStudyApi()).clearGuestData(),
   startAttempt: async (input: StartAttemptInput) => (await loadStudyApi()).startAttempt(input),
