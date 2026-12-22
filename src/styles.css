@@ -810,12 +810,16 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .language-control { display: inline-flex; align-items: center; position: relative; color: var(--green); }
 .language-control > svg { position: absolute; left: 12px; width: 18px; height: 18px; pointer-events: none; }
 .language-control .language-switch, .certification-selector select {
-  appearance: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-  color: var(--ink); font-size: 14px; font-weight: 700; min-height: 44px; padding: 8px 10px 8px 38px;
+  appearance: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--ink); font-size: 14px; font-weight: 700; min-height: 44px; padding: 8px 35px 8px 38px;
 }
 .certification-selector { position: relative; color: var(--green); }
 .certification-selector > .certification-icon { position: absolute; left: 9px; width: 22px; height: 22px; pointer-events: none; }
-.certification-selector select { padding-left: 38px; }
+.language-control::after, .certification-selector::after {
+  content: ""; position: absolute; inset-inline-end: 14px; inset-block-start: 50%;
+  width: 7px; height: 7px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-65%) rotate(45deg); pointer-events: none;
+}
 .main-toolbar { align-items: center; gap: 8px; }
 .main-toolbar .atmosphere-toggle { align-self: center; width: 44px; height: 44px; flex-basis: 44px; border-radius: 10px; }
 .session-header .language-control { color: #24796b; }
@@ -870,11 +874,34 @@ kbd { background: #fff; border: 1px solid #c8c8c2; border-bottom-width: 2px; bor
 .study-today h2 { margin: 0; }
 .study-today p { margin-block: .4rem .75rem; }
 .study-today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
-.focus-timer { display: grid; gap: .45rem; padding: .65rem; }
-.focus-timer label { display: flex; align-items: center; gap: .5rem; }
-.focus-timer [role="timer"] { font-variant-numeric: tabular-nums; min-width: 3ch; }
-.session-focus { max-width: 1040px; margin: .5rem auto; padding-inline: 1rem; }
+.main-content > .main-toolbar, .session-header { position: relative; z-index: 3; }
+.focus-timer { position: relative; flex: 0 0 auto; }
+.focus-timer-trigger {
+  display: flex; align-items: center; gap: .55rem; min-height: 44px; padding-inline: .8rem;
+  border: 1px solid var(--green); border-radius: 10px; color: var(--green);
+  background: var(--surface); font: inherit; font-weight: 750; cursor: pointer;
+}
+.focus-timer-trigger[data-active="true"], .focus-timer-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--green) 12%, var(--surface));
+}
+.focus-timer-trigger svg { width: 18px; height: 18px; }
+.focus-timer [role="timer"] { font-variant-numeric: tabular-nums; min-width: 4.5ch; }
+.focus-timer-panel {
+  position: absolute; z-index: 5; inset-block-start: calc(100% + 8px); inset-inline-end: 0;
+  width: min(220px, calc(100vw - 24px)); padding: 12px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 30px rgb(17 40 59 / 16%);
+}
+.focus-timer-panel label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-block: .65rem; }
+.focus-timer-panel select { max-width: 100%; font-size: .9rem; }
+@media (max-width: 650px) {
+  .focus-timer-panel { inset-inline-end: auto; inset-inline-start: 0; }
+}
 .anki-export { max-inline-size: 100%; }
 .anki-preview { max-inline-size: 33rem; margin-block-start: .6rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .anki-preview dd { margin: .25rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .anki-preview a { display: block; margin-block-start: .5rem; }
+.focus-timer-action {
+  min-height: 40px; padding-inline: .75rem; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); background: var(--surface); font: inherit; cursor: pointer;
+}

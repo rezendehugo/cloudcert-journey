@@ -50,12 +50,15 @@ describe("static learner experience", () => {
 
   it("restores the focus timer and starts the break after expiry", () => {
     cy.clock(Date.now(), ["Date", "setInterval", "clearInterval"]);
+    cy.get(".study-today .focus-timer").should("not.exist");
+    cy.get(".main-toolbar .focus-timer-trigger").should("have.attr", "aria-expanded", "false").click();
     cy.get(".focus-timer").contains("button", /^Start$/).click();
     cy.tick(60_000);
     cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
     cy.get(".focus-timer").contains("button", "Pause").click();
     cy.reload();
     cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
+    cy.get(".main-toolbar .focus-timer-trigger").click();
     cy.get(".focus-timer").contains("button", "Resume").click();
     cy.tick(24 * 60_000);
     cy.get(".focus-timer").contains("button", "Start break").click();
