@@ -19,3 +19,20 @@ test("Anki export preserves stable IDs, accents, and links while escaping HTML a
   assert.doesNotMatch(text, /javascript:/);
   assert.equal(text.trim().split("\n").at(-1)?.split("\t").length, 4);
 });
+
+test("Anki question cards credit the original pack and keep notes opt-in", async () => {
+  const { questionCard } = await import("../src/anki-export.ts");
+  const question = {
+    id: "example", certificationId: "aif-c01", packId: "original", domainId: 1,
+    objective: "1.1", type: "multiple_choice", difficulty: "application", stem: "Prompt",
+    options: [{ id: "a", text: "Correct text" }], explanation: "Reason", sources: [],
+    verifiedAt: "2026-01-01", flagged: false, position: 1, response: null, confidence: null,
+    note: "Private note", feedback: { correct: false, correctAnswer: ["a"], explanation: "Reason", distractorExplanations: {} },
+  } satisfies import("../shared/types.ts").SafeQuestion;
+  const original = questionCard(question, "en", false);
+  assert.doesNotMatch(original.back.join(" "), /Private note|CloudCertPrep/);
+  assert.match(original.back.join(" "), /Correct text/);
+  const upstream = questionCard({ ...question, packId: "cloudcertprep-aif-c01" }, "en", true);
+  assert.match(upstream.back.join(" "), /CloudCertPrep/);
+  assert.match(upstream.back.join(" "), /Private note/);
+});
