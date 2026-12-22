@@ -169,6 +169,27 @@ describe("responsive study layouts", () => {
   }
 });
 
+describe("Solutions Architect simulation layout", () => {
+  it("fits the simulation title and question count on a narrow screen in both languages", () => {
+    cy.viewport(320, 850);
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".jump-back-grid").contains("button", /simulation/i).click();
+    cy.contains(".exam-lockup h2", "Full SAA-C03 simulation").should("be.visible");
+    cy.get(".exam-question-count").should("contain.text", "65").and("contain.text", "questions");
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.contains(".exam-lockup h2", /Simulado completo.*SAA-C03/).should("be.visible");
+    cy.get(".exam-question-count").should("contain.text", "questões");
+    cy.get(".simulation-page").should(($page) => {
+      const page = $page[0]!;
+      for (const element of page.querySelectorAll<HTMLElement>(".page-header h1, .exam-lockup h2, .simulation-setup")) {
+        expect(element.scrollWidth).to.be.at.most(element.clientWidth + 1);
+        expect(element.getBoundingClientRect().right).to.be.at.most(page.getBoundingClientRect().right);
+      }
+    });
+  });
+});
+
 describe("upstream credits", () => {
   it("links to the original banks and their practice sites", () => {
     cy.visit(Cypress.config("baseUrl") as string);

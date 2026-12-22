@@ -61,7 +61,7 @@ export function SetupView({
   }
 
   return (
-    <div className="page narrow" lang={locale}>
+    <div className={simulation ? "page narrow simulation-page" : "page narrow"} lang={locale}>
       <header className="page-header">
         <span className="eyebrow">{simulation ? (pt ? "Simulado" : "Exam simulation") : (pt ? "Prática" : "Practice")}</span>
         <h1>
@@ -79,9 +79,11 @@ export function SetupView({
       {simulation ? (
         <section className="setup-card simulation-setup">
           <div className="exam-lockup">
-            <span>{pt ? `Simulado completo — ${certification.shortName}` : `Full ${certification.shortName} simulation`}</span>
-            <strong>{certification.examQuestionCount}</strong>
-            <small>{pt ? "questões" : "questions"}</small>
+            <h2>{pt ? `Simulado completo — ${certification.shortName}` : `Full ${certification.shortName} simulation`}</h2>
+            <div className="exam-question-count">
+              <strong>{certification.examQuestionCount}</strong>
+              <small>{pt ? "questões" : "questions"}</small>
+            </div>
           </div>
           <div className="simulation-facts">
             <div><strong>{certification.examDurationMinutes} {pt ? "min" : "min"}</strong><span>{pt ? "Cronômetro regressivo" : "Countdown timer"}</span></div>
