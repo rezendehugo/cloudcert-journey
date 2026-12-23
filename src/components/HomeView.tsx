@@ -159,7 +159,7 @@ export function HomeView({
       </section>
 
       <h2 className="study-overview-heading" ref={overviewHeading} tabIndex={-1}>
-        {locale === "pt-BR" ? `${copy.overview} — ${certification.shortName}` : `${certification.shortName} study overview`}
+        {locale === "pt-BR" ? `${copy.overview} — ${certification.name}` : `${certification.name} study overview`}
       </h2>
       {studyToday}
       <section className="jump-back-grid" aria-label={copy.nextActivity}>

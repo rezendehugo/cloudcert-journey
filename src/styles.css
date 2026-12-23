@@ -164,7 +164,7 @@ a { color: inherit; text-decoration: none; }
 .home-study-guide li, .home-disclosures p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .home-disclosures p { margin: 0; }
 .home-disclosures p + p { margin-top: 8px; }
-.study-overview-heading { scroll-margin-top: 20px; }
+.study-overview-heading { scroll-margin-top: 20px; overflow-wrap: anywhere; text-wrap: balance; }
 
 .study-weather { align-items: center; display: flex; flex: 0 0 240px; gap: 13px; padding: 10px 0 10px 14px; }
 .weather-orb { background: radial-gradient(circle at 32% 29%, #c8f7ff 0 5%, transparent 6%), radial-gradient(circle at 69% 72%, #f48b6d 0 16%, transparent 17%), radial-gradient(circle at 45% 45%, #4a8dc5, #183b59 68%); border-radius: 50%; box-shadow: 0 0 0 7px rgba(36, 121, 107, .08), 0 12px 24px rgba(16, 47, 72, .14); display: inline-block; height: 56px; overflow: hidden; position: relative; width: 56px; animation: weather-breathe 6s ease-in-out infinite; }

@@ -169,6 +169,20 @@ describe("responsive study layouts", () => {
   }
 });
 
+describe("certification overview heading", () => {
+  it("shows the full selected certification name in both languages on a narrow screen", () => {
+    cy.viewport(320, 850);
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("aib-c01");
+    cy.get(".study-overview-heading").should("contain.text", "AWS Certified AI Business Strategist");
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get(".study-overview-heading").should("contain.text", "AWS Certified AI Business Strategist").and(($heading) => {
+      const heading = $heading[0]!;
+      expect(heading.scrollWidth).to.be.at.most(heading.clientWidth + 1);
+    });
+  });
+});
+
 describe("Solutions Architect simulation layout", () => {
   it("fits the simulation title and question count on a narrow screen in both languages", () => {
     cy.viewport(320, 850);
