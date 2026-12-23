@@ -1,3 +1,9 @@
+import { AnkiExport } from "./components/AnkiExport.tsx";
+import { questionCard } from "./anki-export.ts";
+import { FocusTimer } from "./components/FocusTimer.tsx";
+import { createFocusTimer, readFocusTimer, saveFocusTimer, timerForAttempt, type FocusState } from "./focus-timer.ts";
+import type { ReviewCard, ReviewItem } from "../shared/review.ts";
+import { StudyToday, ReviewSession } from "./components/StudyToday.tsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   Attempt,
@@ -55,6 +61,21 @@ export function App() {
   const localizedContent = data ? localizeContentSections(data.content, locale) : [];
   const [view, setView] = useState<View>("home");
   const [attempt, setAttempt] = useState<Attempt | null>(null);
+  const [focus, setFocus] = useState(readFocusTimer);
+  function changeFocus(state: FocusState) {
+    saveFocusTimer(state);
+    setFocus(state);
+  }
+  function activateAttempt(active: Attempt) {
+    const nextFocus = timerForAttempt(focus, active.mode, Boolean(active.deadlineAt), Date.now());
+    if (nextFocus !== focus) changeFocus(nextFocus);
+    setAttempt(active);
+  }
+  const focusTimer = <FocusTimer state={focus} onChange={changeFocus} locale={locale} />;
+  const [reviewItems, setReviewItems] = useState<ReviewItem[]>([]);
+  const [reviewCards, setReviewCards] = useState<ReviewCard[]>([]);
+  const [resultReviewCards, setResultReviewCards] = useState<ReviewCard[]>([]);
+  const [reviewRefresh, setReviewRefresh] = useState(0);
   const [result, setResult] = useState<AttemptResult | null>(null);
   const historyRevision = useRef(0);
   const [busy, setBusy] = useState(false);
@@ -95,6 +116,42 @@ export function App() {
     return () => { active = false; };
   }, [locale]);
 
+  useEffect(() => {
+    let current = true;
+    const load = () => {
+      void api.listReviews(certificationId).then((cards) => { if (current) setReviewCards(cards); }).catch(() => {});
+      if (result) void api.listReviews(result.certificationId).then((cards) => { if (current) setResultReviewCards(cards); }).catch(() => {});
+    };
+    if (data) load();
+    window.addEventListener("focus", load);
+    return () => { current = false; window.removeEventListener("focus", load); };
+  }, [certificationId, data, result, reviewRefresh]);
+
+  async function startReview(id: CertificationId) {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const items = await api.reviewBatch(id);
+      selectCertification(id);
+      setView("home");
+      setReviewItems(items);
+      setReviewRefresh((value) => value + 1);
+    } catch (caught) {
+      reportError(caught, copy.startFailed);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function addReview(id: CertificationId, questionId: string) {
+    setError(null);
+    try {
+      if (!await api.addReview(id, questionId)) throw new Error("This question is no longer in the current bank.");
+      setReviewRefresh((value) => value + 1);
+    } catch (caught) { reportError(caught, copy.saveFailed); }
+  }
+
   function changeLocale(nextLocale: StudyLocale) {
     setLocalePreference((current) => ({ ...current, locale: nextLocale }));
   }
@@ -122,7 +179,7 @@ export function App() {
     setError(null);
     try {
       const next = await api.startAttempt(input);
-      setAttempt(next);
+      activateAttempt(next);
     } catch (caught) {
       setError(locale === "en" && caught instanceof Error ? caught.message : copy.startFailed);
     } finally {
@@ -195,6 +252,11 @@ export function App() {
     setData((current) => current && { ...current, activeAttempt: null, recentResults: [] });
     setAttempt(null);
     setResult(null);
+    setReviewItems([]);
+    saveFocusTimer(null);
+    setFocus(createFocusTimer());
+    setReviewCards([]);
+    setResultReviewCards([]);
     setError(null);
   }
 
@@ -203,10 +265,15 @@ export function App() {
     return <div className="fatal" lang={locale}><strong>{copy.fatal}</strong><p>{error}</p><button className="button primary" onClick={() => { setError(null); void refresh().catch((caught) => reportError(caught, copy.loadFailed)); }}>{copy.retry}</button></div>;
   }
   if (!data || !localeResourcesReady) return <div className="loading" lang={locale} role="status" aria-live="polite">{copy.loading}</div>;
+  if (reviewItems.length) return <ReviewSession items={reviewItems} tools={focusTimer} locale={locale} onExit={() => {
+    setReviewItems([]);
+    setReviewRefresh((value) => value + 1);
+  }} />;
   if (attempt) {
     return (
       <SessionView
         attempt={attempt}
+        focusTimer={attempt.deadlineAt ? undefined : focusTimer}
         domains={data.certifications.find((item) => item.id === attempt.certificationId)?.domains ?? []}
         onSave={saveResponse}
         onSaveNote={async (questionId, note) => { await api.saveNote(attempt.id, questionId, note); }}
@@ -220,7 +287,7 @@ export function App() {
   }
 
   return (
-    <Shell view={view} onNavigate={setView} certifications={data.certifications} certificationId={certificationId} onCertificationChange={selectCertification} atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} locale={locale} onLocaleChange={changeLocale} onClearHistory={clearHistory} studyActionPending={busy}>
+    <Shell view={view} onNavigate={setView} certifications={data.certifications} certificationId={certificationId} onCertificationChange={selectCertification} atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} locale={locale} onLocaleChange={changeLocale} onClearHistory={clearHistory} studyActionPending={busy} focusTimer={focusTimer}>
       {error && (
         <div className="error-banner" role="alert">
           <span>{error}</span>
@@ -234,8 +301,16 @@ export function App() {
           locale={locale}
           onNavigate={setView}
           onLearn={(domainId) => { setLearnDomainId(domainId); setView("learn"); }}
-          onResume={(active) => setAttempt(active)}
+          onResume={activateAttempt}
           onSelectCertification={selectCertification}
+          studyToday={<StudyToday cards={reviewCards.filter((card) => card.certificationId === certificationId)}
+            locale={locale} busy={busy} tools={<>
+              {reviewCards.some((card) => card.certificationId === certificationId) &&
+                <AnkiExport key={certificationId} locale={locale} filename={`${certificationId}-review-${locale}.tsv`}
+                  loadCards={async () => (await api.reviewExportQuestions(certificationId)).map((question) => questionCard(question, locale, false))} />}
+            </>} onReview={() => void startReview(certificationId)}
+            onPractice={() => void startAttempt({ mode: "practice", certificationId, questionCount: 10, mixed: true,
+              domainIds: data.certifications.find((item) => item.id === certificationId)?.domains.map((domain) => domain.id) })} />}
         />
       )}
       {view === "learn" && (
@@ -257,6 +332,9 @@ export function App() {
         <ResultsView
           result={result}
           history={data.recentResults}
+          reviewCards={resultReviewCards.filter((card) => card.certificationId === result?.certificationId)}
+          onAddReview={(id, questionId) => void addReview(id, questionId)}
+          onReview={(id) => { selectCertification(id); setView("home"); }}
           certifications={data.certifications}
           locale={locale}
           onSelect={(id) => void selectResult(id)}

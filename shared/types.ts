@@ -185,6 +185,7 @@ export interface StartAttemptInput {
   domainIds?: DomainId[];
   questionCount?: number;
   timed?: boolean;
+  mixed?: boolean;
   durationMinutes?: number;
 }
 

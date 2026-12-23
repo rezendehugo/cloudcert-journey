@@ -1,3 +1,7 @@
+import { shouldSuggestExam } from "../simulation-readiness.ts";
+import { AnkiExport } from "./AnkiExport.tsx";
+import { questionCard } from "../anki-export.ts";
+import type { ReviewCard } from "../../shared/review.ts";
 import { useState } from "react";
 import type { AttemptResult, CertificationId, DomainId, StudyLocale } from "../../shared/types.ts";
 import type { LearnerCertification } from "../api.ts";
@@ -7,6 +11,9 @@ import { hasLocalizedSafeQuestion, localizeSafeQuestion } from "../localization/
 
 export function ResultsView({
   result,
+  reviewCards,
+  onReview,
+  onAddReview,
   history,
   certifications,
   onSelect,
@@ -14,6 +21,9 @@ export function ResultsView({
   locale,
 }: {
   result: AttemptResult | null;
+  reviewCards: ReviewCard[];
+  onReview: (id: CertificationId) => void;
+  onAddReview: (id: CertificationId, questionId: string) => void;
   history: AttemptResult[];
   certifications: LearnerCertification[];
   onSelect: (id: string) => void;
@@ -36,6 +46,8 @@ export function ResultsView({
   }
   const certification = certifications.find((item) => item.id === result.certificationId);
   const flagged = flaggedFocus(result);
+  const reviewIds = new Set(reviewCards.map((card) => card.questionId));
+  const priority = result.questions.filter((question) => question.response !== null && (!question.feedback.correct || question.confidence === "low"));
   return (
     <div className="page" lang={locale}>
       <header className="result-hero">
@@ -58,6 +70,10 @@ export function ResultsView({
               ? "A AWS informa uma pontuação escalonada de 100 a 1.000. Este resultado local é um percentual bruto de prática e não prevê a pontuação oficial."
               : "AWS reports a scaled 100–1,000 score. This local result is a raw practice percentage and does not predict an official score."}
           </small>
+          {shouldSuggestExam(result.mode, result.percentage) && <div className="schedule-encouragement">
+            <p>{pt ? "Você atingiu 65% nesta prática. Considere agendar sua prova e continue revisando seus pontos fracos." : "You reached 65% on this practice simulation. Consider scheduling your exam and keep reviewing your weak areas."}</p>
+            <a href="https://aws.amazon.com/certification/" target="_blank" rel="noreferrer">{pt ? "Explorar o agendamento da prova AWS" : "Explore AWS exam scheduling"}</a>
+          </div>}
           <div className="result-export-actions">
             <label className="export-notes-option"><input type="checkbox" data-testid="include-report-notes" checked={includeNotes} onChange={(event) => setIncludeNotes(event.target.checked)} />{pt ? "Incluir minhas anotações" : "Include my notes"}</label>
             <button
@@ -66,10 +82,25 @@ export function ResultsView({
             >
               {pt ? "Baixar relatório de estudo" : "Download study report"}
             </button>
+            <AnkiExport key={`${result.attemptId}:${locale}`} locale={locale} allowNotes
+              filename={`${result.certificationId}-attempt-${result.attemptId.slice(0, 8)}-${locale}.tsv`}
+              loadCards={(notes) => result.questions.filter((question) => question.flagged ||
+                (question.response !== null && (!question.feedback.correct || question.confidence === "low")))
+                .map((question) => questionCard(question, locale, notes))} />
           </div>
         </div>
       </header>
 
+      <section className="study-today" aria-label={pt ? "Próxima revisão" : "Review next"}>
+        <div>
+          <h2>{pt ? "Próxima revisão" : "Review next"}</h2>
+          {certification?.domains.map((domain) => {
+            const count = priority.filter((question) => question.domainId === domain.id).length;
+            return count > 0 && <p key={domain.id}>{pt ? localizedDomainName(result.certificationId, domain.id, domain.title) : domain.title} · {count}</p>;
+          })}
+          <button className="button secondary" onClick={() => onReview(result.certificationId)}>{pt ? "Abrir fila de revisão" : "Open review queue"}</button>
+        </div>
+      </section>
       <div className="result-layout">
         <section>
           <div className="section-heading compact-heading">
@@ -156,6 +187,8 @@ export function ResultsView({
               </button>
               {expanded === question.id && (
                 <div className="review-detail">
+                  {reviewIds.has(question.id) ? <span>{pt ? "Revisão agendada" : "Review scheduled"}</span> :
+                    <button className="button secondary compact" onClick={() => onAddReview(result.certificationId, question.id)}>{pt ? "Adicionar à revisão" : "Add to review"}</button>}
                   <p lang={pt && hasLocalizedSafeQuestion(question) ? "pt-BR" : "en"}>{pt ? localizeSafeQuestion(question, locale).feedback?.explanation : question.feedback.explanation}</p>
                   <span>{pt ? "Fonte" : "Source"}: {question.sources.join(" · ")}</span>
                 </div>

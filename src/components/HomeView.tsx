@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import type { Attempt, AttemptResult, CertificationId, DomainId, StudyLocale } from "../../shared/types.ts";
 import type { BootstrapData } from "../api.ts";
@@ -62,6 +63,7 @@ const HOME_COPY = {
 
 export function HomeView({
   data,
+  studyToday,
   onNavigate,
   onLearn,
   onResume,
@@ -70,6 +72,7 @@ export function HomeView({
   locale,
 }: {
   data: BootstrapData;
+  studyToday?: ReactNode;
   onNavigate: (view: View) => void;
   onLearn: (domainId?: DomainId) => void;
   onResume: (attempt: Attempt) => void;
@@ -156,8 +159,9 @@ export function HomeView({
       </section>
 
       <h2 className="study-overview-heading" ref={overviewHeading} tabIndex={-1}>
-        {locale === "pt-BR" ? `${copy.overview} — ${certification.shortName}` : `${certification.shortName} study overview`}
+        {locale === "pt-BR" ? `${copy.overview} — ${certification.name}` : `${certification.name} study overview`}
       </h2>
+      {studyToday}
       <section className="jump-back-grid" aria-label={copy.nextActivity}>
         <button onClick={() => onNavigate("practice")}><span>{copy.practice}</span><strong>{copy.practiceBody}</strong></button>
         <button onClick={() => onNavigate("simulation")}><span>{copy.fullSimulation}</span><strong>{copy.simulationBody}</strong></button>
