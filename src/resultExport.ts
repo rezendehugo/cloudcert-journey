@@ -160,7 +160,23 @@ export function buildAiStudyBrief(result: AttemptResult, locale: StudyLocale = "
   const notes = (options.includeNotes === false ? [] : result.questions).filter((question) => question.note?.trim()).map((question) =>
     `### ${pt ? "Questão" : "Question"} ${question.position} · \`${question.id}\`\n\n${question.note!.split(/\r?\n/).map((line) => `> ${line}`).join("\n")}`,
   );
+  const priorityQuestions = result.questions.filter((question) => question.response !== null &&
+    (!question.feedback.correct || question.confidence === "low"));
+  const sections = localizeContentSections(PUBLIC_CONTENT, locale);
+  const reviewDomains = certification.domains.flatMap((domain) => {
+    const count = priorityQuestions.filter((question) => question.domainId === domain.id).length;
+    if (!count) return [];
+    const section = sections.find((item) => item.certificationId === certification.id && item.domainId === domain.id);
+    const title = pt ? localizedDomainName(certification.id, domain.id, domain.title) : domain.title;
+    const resources = uniqueText(section?.sources ?? []).filter((source) => /^https?:\/\/[^\s<>]+$/i.test(source)).slice(0, 3);
+    return [
+      `- **${title}** · ${count} ${pt ? "para revisar" : "to review"}`,
+      ...(section?.topics.slice(0, 3).map((topic) => `  - ${topic}`) ?? []),
+      ...resources.map((source) => `  - <${source}>`),
+    ];
+  });
   const optionalSections = [
+    reviewDomains.length > 0 && `## ${pt ? "O que revisar a seguir" : "What to review next"}\n\n${reviewDomains.join("\n")}`,
     recommendationText && `## ${pt ? "Prioridades recomendadas" : "Recommended priorities"}\n\n${recommendationText}`,
     communityAttribution(result, locale),
     flaggedCount > 0 && `## ${pt ? "Marcadas para revisão focada" : "Flagged for focused review"}\n\n${pt ? `Você marcou ${flaggedCount} ${flaggedCount === 1 ? "item" : "itens"} para revisar melhor no app.` : `You flagged ${flaggedCount} item${flaggedCount === 1 ? "" : "s"} for a closer review in the app.`}`,

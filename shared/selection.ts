@@ -36,6 +36,23 @@ function preferUnused(questions: Question[], usedIds: Set<string>): Question[] {
   return shuffle(questions).sort((a, b) => Number(usedIds.has(a.id)) - Number(usedIds.has(b.id)));
 }
 
+export function interleaveByDomain<T extends { domainId: number }>(items: T[]): T[] {
+  const domains = new Map<number, T[]>();
+  for (const item of items) {
+    const group = domains.get(item.domainId) ?? [];
+    group.push(item);
+    domains.set(item.domainId, group);
+  }
+  const ordered: T[] = [];
+  for (let index = 0; ordered.length < items.length; index += 1) {
+    for (const group of domains.values()) {
+      const item = group[index];
+      if (item) ordered.push(item);
+    }
+  }
+  return ordered;
+}
+
 export function selectQuestions(
   bank: Question[], input: StartAttemptInput, usedSimulationIds: Set<string> = new Set(),
 ): { selected: SelectedQuestion[]; durationSeconds: number | null } {
@@ -64,7 +81,7 @@ export function selectQuestions(
   const count = input.questionCount ?? 10;
   if (candidates.length < count) throw new RequestError(`Only ${candidates.length} questions match this practice selection`);
   return {
-    selected: candidates.slice(0, count).map((question) => ({ question, scored: true })),
+    selected: (input.mixed ? interleaveByDomain(candidates) : candidates).slice(0, count).map((question) => ({ question, scored: true })),
     durationSeconds: input.timed ? (input.durationMinutes ?? 30) * 60 : null,
   };
 }

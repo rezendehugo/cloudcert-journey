@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   Attempt,
@@ -43,6 +44,7 @@ const SESSION_COPY = {
 
 export function SessionView({
   attempt,
+  focusTimer,
   domains,
   onSave,
   onSaveNote,
@@ -53,6 +55,7 @@ export function SessionView({
   onLocaleChange,
 }: {
   attempt: Attempt;
+  focusTimer?: ReactNode;
   domains: Array<{ id: number; title: string }>;
   onSave: (input: SaveResponseInput) => Promise<Attempt>;
   onSaveNote: (questionId: string, note: string) => Promise<void>;
@@ -380,6 +383,7 @@ export function SessionView({
           <strong>{copy.question} {position + 1} {copy.of} {attempt.questionCount}</strong>
         </div>
         <div className="session-status">
+          {focusTimer}
           <div className="locale-toggle" lang={locale}><span>{locale === "pt-BR" ? "Idioma" : "Language"}</span><LanguageSwitch locale={locale} onChange={onLocaleChange} /></div>
           {attempt.deadlineAt && (
             <strong className={remaining <= 300 ? "timer urgent" : "timer"}>

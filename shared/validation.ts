@@ -129,6 +129,7 @@ export function validateStartAttempt(value: unknown): StartAttemptInput {
     questionCount,
     domainIds: [...new Set(domainIds)] as DomainId[],
     timed: value.timed === true,
+    mixed: value.mixed === true,
     durationMinutes,
   };
 }

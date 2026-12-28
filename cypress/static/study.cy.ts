@@ -23,6 +23,57 @@ describe("static learner experience", () => {
     cy.get("button[aria-label='Close about and licenses']").click();
   });
 
+  it("queues a low-confidence answer and remembers the next review after reload", () => {
+    cy.get(".main-toolbar select[aria-label='Certification']").select("clf-c02");
+    cy.contains("button", /Mixed practice/).click();
+    answerCurrentQuestion();
+    cy.get(".question-footer select").select("low");
+    cy.get(".session-header").contains("button", /^Submit$/).click();
+    cy.contains("button", "Submit now").click();
+    cy.contains("button", "Export to Anki").click();
+    cy.get(".anki-preview").should("contain.text", "Cards ready (1)");
+    cy.get(".anki-preview input[type=checkbox]").should("not.be.checked");
+    cy.contains("summary", "Preview one card").click();
+    cy.get(".anki-preview dd").should("have.length", 2);
+    cy.contains("button", "Open review queue").click();
+    cy.get(".study-today").should("contain.text", "1 due for review");
+    cy.contains("button", "Start review").click();
+    cy.get(".question-panel .answer-list").should("not.exist");
+    cy.contains("button", "Reveal answer controls").click();
+    answerCurrentQuestion();
+    cy.contains("button", "Check answer").click();
+    cy.contains("Next review on").should("be.visible");
+    cy.contains("button", "Finish review").click();
+    cy.reload();
+    cy.get(".study-today").should("contain.text", "Next review on");
+  });
+
+  it("restores the focus timer and starts the break after expiry", () => {
+    cy.clock(Date.now(), ["Date", "setInterval", "clearInterval"]);
+    cy.get(".study-today .focus-timer").should("not.exist");
+    cy.get(".main-toolbar .focus-timer-trigger").should("have.attr", "aria-expanded", "false").click();
+    cy.get(".focus-timer").contains("button", /^Start$/).click();
+    cy.tick(60_000);
+    cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
+    cy.get(".focus-timer").contains("button", "Pause").click();
+    cy.reload();
+    cy.get(".focus-timer [role=timer]").should("have.text", "24:00");
+    cy.get(".main-toolbar .focus-timer-trigger").click();
+    cy.get(".focus-timer").contains("button", "Resume").click();
+    cy.tick(24 * 60_000);
+    cy.get(".focus-timer").contains("button", "Start break").click();
+    cy.get(".focus-timer [role=timer]").should("have.text", "5:00");
+  });
+
+  it("previews lesson topic cards for Anki in Portuguese", () => {
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get("nav button[aria-label='Aprender']").click({ force: true });
+    cy.contains("button", "Exportar para o Anki").click();
+    cy.get(".anki-preview").contains(/Cartões disponíveis \([1-9][0-9]*\)/).should("be.visible");
+    cy.contains("summary", "Ver um cartão").click();
+    cy.get(".anki-preview dd").first().should("contain.text", "Como você explicaria");
+  });
+
   it("saves answers and notes across reload, then scores a practice session", () => {
     cy.visit(Cypress.config("baseUrl") as string);
     cy.get(".jump-back-grid").should("be.visible");
@@ -116,6 +167,41 @@ describe("responsive study layouts", () => {
       cy.get(".map-close").click();
     });
   }
+});
+
+describe("certification overview heading", () => {
+  it("shows the full selected certification name in both languages on a narrow screen", () => {
+    cy.viewport(320, 850);
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("aib-c01");
+    cy.get(".study-overview-heading").should("contain.text", "AWS Certified AI Business Strategist");
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.get(".study-overview-heading").should("contain.text", "AWS Certified AI Business Strategist").and(($heading) => {
+      const heading = $heading[0]!;
+      expect(heading.scrollWidth).to.be.at.most(heading.clientWidth + 1);
+    });
+  });
+});
+
+describe("Solutions Architect simulation layout", () => {
+  it("fits the simulation title and question count on a narrow screen in both languages", () => {
+    cy.viewport(320, 850);
+    cy.visit(Cypress.config("baseUrl") as string);
+    cy.get(".main-toolbar select[aria-label='Certification']").select("saa-c03");
+    cy.get(".jump-back-grid").contains("button", /simulation/i).click();
+    cy.contains(".simulation-page h1", "AWS Certified Solutions Architect – Associate").should("be.visible");
+    cy.get(".exam-question-count").should("contain.text", "65").and("contain.text", "questions");
+    cy.get(".main-toolbar select.language-switch").select("pt-BR");
+    cy.contains(".simulation-page h1", "AWS Certified Solutions Architect – Associate").should("be.visible");
+    cy.get(".exam-question-count").should("contain.text", "questões");
+    cy.get(".simulation-page").should(($page) => {
+      const page = $page[0]!;
+      for (const element of page.querySelectorAll<HTMLElement>(".page-header h1, .simulation-setup")) {
+        expect(element.scrollWidth).to.be.at.most(element.clientWidth + 1);
+        expect(element.getBoundingClientRect().right).to.be.at.most(page.getBoundingClientRect().right);
+      }
+    });
+  });
 });
 
 describe("upstream credits", () => {

@@ -78,6 +78,7 @@ export function Shell({
   onLocaleChange,
   onClearHistory,
   studyActionPending,
+  focusTimer,
 }: {
   view: View;
   onNavigate: (view: View) => void;
@@ -91,6 +92,7 @@ export function Shell({
   onLocaleChange: (value: StudyLocale) => void;
   onClearHistory: () => Promise<void>;
   studyActionPending: boolean;
+  focusTimer?: ReactNode;
 }) {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [clearStatus, setClearStatus] = useState<"pending" | "cleared" | "failed" | null>(null);
@@ -147,6 +149,7 @@ export function Shell({
           <span className="sky-haze" /><span className="sky-halo" /><span className="sky-far-clouds" /><span className="sky-cloud-bank" /><span className="sky-cloud-bank-two" /><span className="sky-cloud-drift" /><span className="sky-near-cloud" />
         </div>
         <header className="main-toolbar">
+          {focusTimer}
           <LanguageSwitch locale={locale} onChange={onLocaleChange} />
           <span className="certification-selector"><CertificationIcon id={certificationId} /><select aria-label={copy.certification} value={certificationId} onChange={(event) => onCertificationChange(event.target.value as CertificationId)}>{certifications.map((item) => <option key={item.id} value={item.id}>{item.shortName}</option>)}</select></span>
           <button
